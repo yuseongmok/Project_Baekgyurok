@@ -39,7 +39,10 @@ namespace Baekgyurok.Editor
             }
             static readonly SwordShape Hwando=new SwordShape(37,2.3f,2.645f);
             void Blade(int x,int y,float angle,bool smoke=false)
-                =>DrawSword(ProjectedBlade,x,y,angle,smoke);
+            {
+                if(club) DrawClub(x,y,angle,smoke);
+                else DrawSword(ProjectedBlade,x,y,angle,smoke);
+            }
 
             void DrawSword(SwordShape shape,int x,int y,float angle,bool smoke)
             {

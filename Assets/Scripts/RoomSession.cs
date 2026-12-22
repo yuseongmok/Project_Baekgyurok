@@ -11,7 +11,7 @@ namespace Baekgyurok
     public struct PlayerCommand : INetworkInput
     {
         public int Direction;
-        public NetworkBool Jump, Hold, Dash, Attack, Reset;
+        public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset;
     }
 
     public sealed class RoomSession : MonoBehaviour
@@ -110,6 +110,7 @@ namespace Baekgyurok
             if (keys.spaceKey.wasPressedThisFrame) pending.Jump = true;
             if (keys.shiftKey.wasPressedThisFrame) pending.Dash = true;
             if (keys.aKey.wasPressedThisFrame) pending.Attack = true;
+            if (keys.bKey.wasPressedThisFrame) pending.Drop = true;
             if (Host && keys.rKey.wasPressedThisFrame) pending.Reset = true;
             if (keys.escapeKey.wasPressedThisFrame) Leave();
         }
@@ -117,7 +118,7 @@ namespace Baekgyurok
         void SendInput(NetworkRunner source, NetworkInput input)
         {
             input.Set(pending);
-            pending.Jump = pending.Dash = pending.Attack = pending.Reset = false;
+            pending.Jump = pending.Dash = pending.Attack = pending.Drop = pending.Reset = false;
         }
 
         async void Disconnected(NetworkRunner source, ShutdownReason reason)

@@ -18,6 +18,7 @@ namespace Baekgyurok.Editor
         // Batch rebuild: keep the original shared backdrop, pointer and dash FX.
         public static void Build56()
         {
+            BuildClub();
             Build();
             BuildRuns();
             BuildAir();
@@ -207,6 +208,7 @@ namespace Baekgyurok.Editor
             var pointer=Marker();
             rig.actors=new SpriteRenderer[2];
             rig.hwando=new Texture2D[2];
+            rig.yukmo=new Texture2D[2];
             rig.markers=new Transform[2];
             for(int i=0;i<2;i++)
             {
@@ -231,6 +233,7 @@ namespace Baekgyurok.Editor
                 }
                 var actor=rig.actors[i]=Make(n,(Sprite)keys[0].value,2);
                 rig.hwando[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(SwordFolder+n+".png");
+                rig.yukmo[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(ClubFolder+n+".png");
                 actor.transform.position=new Vector3(i==0?-1.75f:1.75f,-3.25f,0);
                 actor.gameObject.AddComponent<Animator>().runtimeAnimatorController=ctrl;
                 var mark=Make("P"+(i+1),pointer,5,actor.transform);

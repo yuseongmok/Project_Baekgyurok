@@ -47,7 +47,7 @@ namespace Baekgyurok.Editor
                 }
             }
 
-            public static void BakeMovement(Texture2D atlas,string name,Color32[] pixels)
+            public static void BakeMovement(Texture2D atlas,string name,Color32[] pixels,bool club=false)
             {
                 var body=SwordBase(name,pixels,true);
                 var runningBody=SwordBase(name,pixels,false);
@@ -70,6 +70,7 @@ namespace Baekgyurok.Editor
                     }else if(state=="Run"){
                         int head=Part("Run","Head",k+1).top;
                         pose=new RunDrawing(name,runningBody,k,head);
+                        pose.club=club;
                         pose.bottomPadding=HwandoTraining.BottomPadding(slot);
                         frame=pose.Draw(bottoms,true);
                         Object.DestroyImmediate(frame);
@@ -109,6 +110,7 @@ namespace Baekgyurok.Editor
                         else if(state=="Rise")angle=-35+5*k;
                         else angle=state=="Apex"?-16+10*k:new[]{3,7,9,5}[k];
                     }
+                    pose.club=club;
                     int x=RoundToInt(pose.grip.x),y=RoundToInt(pose.grip.y);
                     // Read the posed body, including the somersault transform and dash shading.
                     frame.GetPixels32().CopyTo(pose.image,0);

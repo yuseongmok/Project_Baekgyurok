@@ -674,6 +674,9 @@ MonoBehaviour:
   hwando:
   - {fileID: 2800000, guid: 9c9a831022b7aa54cbfbf27db4887e18, type: 3}
   - {fileID: 2800000, guid: 44bc0944aecc1604f8e7d439c1a8f9b0, type: 3}
+  yukmo:
+  - {fileID: 2800000, guid: 9126f162f163ff0459ea086b4bac5cb7, type: 3}
+  - {fileID: 2800000, guid: 8f0aea878b778674ca5b35112df4213b, type: 3}
   speed: 5
   jump: 9
   gravity: 26

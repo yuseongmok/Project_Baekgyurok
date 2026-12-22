@@ -23,7 +23,8 @@ namespace Baekgyurok.Playground
         public float Advance(int i,float dt){
             if(!GroundedStrike(i))return 0;
             var f=combat[i];
-            int Offset(float t)=>Mathf.RoundToInt(stepPixels[f.move]*Mathf.InverseLerp(.17f,.37f,t/duration[f.move]));
+            if(f.move==3)return 0;
+            int Offset(float t)=>Mathf.RoundToInt((f.club?6:stepPixels[f.move])*Mathf.InverseLerp(f.club?.36f:.17f,f.club?.51f:.37f,t/f.Length));
             return (Offset(f.clock+dt)-Offset(f.clock))/32f;
         }
         // Animator updates the unarmed sprite after Update. Match its exact frame here.
@@ -33,10 +34,11 @@ namespace Baekgyurok.Playground
                 if(!combat[i].armed || combat[i].move>=0 || !f.actor.gameObject.activeSelf)continue;
                 var src=f.actor.sprite;
                 if(!src)continue;
-                if(!f.cache.TryGetValue(src,out var armed)){
-                    if(!f.motion.TryGetValue(src.name,out armed))armed=f.frames[40];
-                    f.cache[src]=armed;
+                if(!f.cache.TryGetValue(src,out int index)){
+                    if(!f.motion.TryGetValue(src.name,out index))index=40;
+                    f.cache[src]=index;
                 }
+                var armed=(combat[i].club?f.clubs:f.frames)[index];
                 f.overlay.sprite=armed;
                 f.overlay.enabled=f.actor.forceRenderingOff=true;
             }
@@ -45,17 +47,20 @@ namespace Baekgyurok.Playground
         sealed class Fighter
         {
             public readonly Sprite[] frames=new Sprite[112];
-            public readonly System.Collections.Generic.Dictionary<string,Sprite> motion=new();
-            public readonly System.Collections.Generic.Dictionary<Sprite,Sprite> cache=new();
+            public readonly Sprite[] clubs=new Sprite[112];
+            public readonly System.Collections.Generic.Dictionary<string,int> motion=new();
+            public readonly System.Collections.Generic.Dictionary<Sprite,int> cache=new();
             public SpriteRenderer actor,overlay;
         }
         // All mutable gameplay data is restored from Fusion before each simulation tick.
         public struct Combat : INetworkStruct
         {
-            public NetworkBool queued,airUsed;
+            public NetworkBool queued,airUsed,landed;
             public int weapon,queuedFacing,bridge,move,hits,frame;
             public float clock,stop;
             public bool armed => weapon!=0;
+            public bool club=>weapon>=3;
+            public float Length=>club?(move==0?.8f:move==1?1f:.6f):duration[move];
             public static Combat Empty => new Combat { move=-1, bridge=-1, frame=-1 };
         }
         public struct Impact : INetworkStruct
@@ -71,15 +76,18 @@ namespace Baekgyurok.Playground
         }
         readonly Fighter[] fighters={new Fighter(),new Fighter()};
         readonly Target[] targets={new Target(),new Target()};
-        readonly SpriteRenderer[] pickups=new SpriteRenderer[2];
+        readonly SpriteRenderer[] pickups;
+        static readonly float[] clubTiming={.12f,.26f,.40f,.49f,.60f,.74f,.87f,1f};
         static readonly float[] duration={.35f,.35f,.5f,.32f};
         static readonly int[] power={9,10,15,10};
 
-        static float PickupX(int i)=>i==0?-2.75f:2.75f;
+        public static readonly Vector4 InitialPickups=new Vector4(-2.75f,2.75f,-.75f,.75f);
+        public Vector4 pickupPositions=InitialPickups;
         static float TargetX(int i)=>i==0?-4.5f:4.5f;
-
-        public HwandoTraining(Transform root,SpriteRenderer[] actors,Texture2D[] sheets,float floor)
+        public HwandoTraining(Transform root,SpriteRenderer[] actors,Texture2D[] sheets,float floor,Texture2D[] clubs=null)
         {
+            bool hasClubs=clubs?.Length==2 && clubs[0] && clubs[1];
+            pickups=new SpriteRenderer[hasClubs?4:2];
             SpriteRenderer Place(string name,float x,int order){
                 var r=new GameObject(name).AddComponent<SpriteRenderer>();
                 r.transform.SetParent(root,false);
@@ -92,15 +100,22 @@ namespace Baekgyurok.Playground
                 for(int j=0;j<f.frames.Length;j++){
                     var rect=new Rect(j%8*144,j/8*128,144,128);
                     f.frames[j]=Sprite.Create(sheets[i],rect,new Vector2(.5f,BottomPadding(j)/128f),32,0,SpriteMeshType.FullRect);
+                    if(hasClubs && (j<16 || j>=24 && j<=32 || j>=40 && j<96 || j>=104))
+                        f.clubs[j]=Sprite.Create(clubs[i],rect,new Vector2(.5f,BottomPadding(j)/128f),32,0,SpriteMeshType.FullRect);
                 }
                 int slot=40;
                 foreach(var action in Actions)
                     for(int k=1;k<=action.count;k++)
-                        f.motion.Add(actors[i].name+"_"+action.name+"_"+k.ToString("00"),f.frames[slot++]);
+                        f.motion.Add(actors[i].name+"_"+action.name+"_"+k.ToString("00"),slot++);
                 f.actor=actors[i];
                 f.overlay=Place("Hwando "+actors[i].name,0,4);
-                pickups[i]=Place("Hwando pickup",PickupX(i),1);
+
+                pickups[i]=Place("Hwando pickup",pickupPositions[i],1);
                 pickups[i].sprite=f.frames[32];
+                if(hasClubs){
+                    pickups[i+2]=Place("Yukmo pickup",pickupPositions[i+2],1);
+                    pickups[i+2].sprite=f.clubs[32];
+                }
                 targets[i].body=Place("Straw target",TargetX(i),-1);
                 targets[i].body.sprite=f.frames[34];
                 targets[i].spark=Place("Impact",TargetX(i),6);
@@ -108,8 +123,10 @@ namespace Baekgyurok.Playground
             }
         }
         public void Dispose(){
-            foreach(var f in fighters)
+            foreach(var f in fighters){
                 foreach(var sprite in f.frames)Object.Destroy(sprite);
+                foreach(var sprite in f.clubs)if(sprite)Object.Destroy(sprite);
+            }
         }
         bool Available(int slot)=>combat[0].weapon!=slot+1 && combat[1].weapon!=slot+1;
 
@@ -122,9 +139,15 @@ namespace Baekgyurok.Playground
                 f.overlay.transform.position=f.actor.transform.position;
                 f.overlay.flipX=f.actor.flipX;
                 f.overlay.sortingOrder=f.actor.sortingOrder;
-                if(c.move>=0)f.overlay.sprite=f.frames[c.frame+(!showWake && c.frame<32?80:0)];
+                if(c.move>=0)f.overlay.sprite=(c.club?f.clubs:f.frames)[c.frame+(!showWake && c.frame<32?80:0)];
             }
-            pickups[i].enabled=Available(i);
+            for(int slot=i;slot<pickups.Length;slot+=2){
+                var p=pickups[slot];
+                p.enabled=Available(slot);
+                var pos=p.transform.position;
+                pos.x=pickupPositions[slot];
+                p.transform.position=pos;
+            }
             var target=targets[i];
             var hit=impacts[i];
             target.body.color=hit.flash>.27f ? new Color(1,.45f,.35f):Color.white;
@@ -140,7 +163,15 @@ namespace Baekgyurok.Playground
             return combat[i].armed && f.overlay.sprite ? f.overlay.sprite : f.actor.sprite;
         }
         public bool Attacking(int i)=>combat[i].move>=0;
-        public bool GroundedStrike(int i)=>Attacking(i) && combat[i].move<3;
+        public bool GroundedStrike(int i)=>Attacking(i) && (combat[i].move<3 || combat[i].landed);
+        public bool Diving(int i)=>combat[i].club && combat[i].move==3 && !combat[i].landed;
+        public float DiveVelocity(int i)=>combat[i].clock<.15f?0f:-16f;
+        public void Drop(int i,float x){
+            ref var f=ref combat[i];
+            if(!f.armed || Attacking(i))return;
+            pickupPositions[f.weapon-1]=x;
+            f.weapon=0;
+        }
         public void Cancel(int i){
             ref var f=ref combat[i];
             f.move=-1;
@@ -154,7 +185,7 @@ namespace Baekgyurok.Playground
             ref var f=ref combat[i];
             // Read raw input before ground movement is locked, including hit stop.
             // Releasing a tapped direction keeps it buffered until the next cut.
-            if(f.move==0 || f.move==1){
+            if(f.move==0 || f.move==1 && !f.club){
                 if(tap)f.queued=true;
                 if(f.queued && dir!=0)f.queuedFacing=dir;
             }
@@ -163,12 +194,17 @@ namespace Baekgyurok.Playground
             return true;
         }
         int Nearby(float x){
-            for(int j=0;j<2;j++)
-                if(Available(j) && Mathf.Abs(x-PickupX(j))<=1.15f)return j;
-            return -1;
+            int slot=-1;
+            float best=1.151f;
+            for(int j=0;j<pickups.Length;j++){
+                float distance=Mathf.Abs(x-pickupPositions[j]);
+                if(Available(j) && distance<best){slot=j;best=distance;}
+            }
+            return slot;
         }
         static void Begin(ref Combat f,int move,float elapsed=0){
             f.move=move;
+            f.landed=false;
             f.clock=elapsed;
             f.hits=0;
             f.queued=false;
@@ -179,7 +215,11 @@ namespace Baekgyurok.Playground
             ref var f=ref combat[i];
             if(y==0){
                 f.airUsed=false;
-                if(f.move==3)Cancel(i);
+                if(f.move==3 && !f.club)Cancel(i);
+                if(Diving(i)){
+                    f.landed=true;
+                    f.clock=.49f*f.Length;
+                }
             }
             if(dash)tap=false;
             if(tap && !f.armed){
@@ -192,13 +232,14 @@ namespace Baekgyurok.Playground
             if(!f.armed)return;
             if(Attacking(i)){
                 f.clock+=dt;
-                float length=duration[f.move];
+                float length=f.Length;
+                if(Diving(i))f.clock=Mathf.Min(f.clock,.48f*length);
                 if(f.clock>=length){
                     if(f.queued){
                         // If recovery has already begun, retrace its intermediate
                         // pose instead of teleporting from guard to full extension.
                         int recovery=35+2*f.move;
-                        bool late=f.frame==recovery+1;
+                        bool late=!f.club && f.frame==recovery+1;
                         bool turn=f.queuedFacing!=0 && f.queuedFacing!=facing;
                         if(turn)facing=f.queuedFacing;
                         Begin(ref f,f.move+1,f.clock-length);
@@ -208,13 +249,13 @@ namespace Baekgyurok.Playground
                 }
             }
             if(!Attacking(i))return;
-            float phase=f.clock/duration[f.move];
+            float phase=f.clock/f.Length;
             int key=0;
-            var timing=followTiming[f.move] ?? keyEnds;
+            var timing=f.club?clubTiming:followTiming[f.move] ?? keyEnds;
             while(key<7 && phase>=timing[key])key++;
-            bool recover=f.move<2 && !f.queued && key>=6;
+            bool recover=!f.club && f.move<2 && !f.queued && key>=6;
             int frameSlot=recover?35+2*f.move+key-6:f.move*8+key;
-            if(f.move<2 && key>=6 && f.queued){
+            if(!f.club && f.move<2 && key>=6 && f.queued){
                 int start=35+2*f.move;
                 if(f.frame==start || f.frame==start+1)frameSlot=f.frame;
             }
@@ -225,20 +266,20 @@ namespace Baekgyurok.Playground
             f.frame=frameSlot;
             // The high extension on cuts 1 and 3 precedes contact. Keep the
             // collision window and hit stop on the actual crossing frame.
-            int firstContact=f.move==0 || f.move==2?4:3;
+            int firstContact=f.club || f.move==0 || f.move==2?4:3;
             if(key<firstContact || key>4)return;
             for(int j=0;j<targets.Length;j++){
                 ref var target=ref impacts[j];
                 float ahead=(TargetX(j)-x)*facing;
-                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>2.25f || y>.99f)continue;
+                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>(f.club?1.85f:2.25f) || y>.99f)continue;
                 f.hits|=1<<j;
-                target.damage=power[f.move];
+                target.damage=f.club?(f.move==0?20:28):power[f.move];
                 target.flash=.36f;
                 target.attacker=i;
                 target.spark=f.move<2?33:39;
                 target.height=y;
                 target.facing=facing;
-                f.stop=f.move==2?.06f:.03f;
+                f.stop=f.club?.075f:f.move==2?.06f:.03f;
             }
         }
         public bool showWake=true;
@@ -252,11 +293,14 @@ namespace Baekgyurok.Playground
                 var f=combat[i];
                 string key=selected==i?"A":"K";
                 string action=f.armed?"Attack":"Pick up";
-                if(!online || selected==i)GUI.Box(new Rect(285+170*i,48,160,23),$"{i+1}P   [{key}] {action}  Hwando");
+                string weapon=f.armed?(f.club?"Yukmo":"Hwando"):"";
+                if(!online || selected==i)GUI.Box(new Rect(285+170*i,48,160,23),$"{i+1}P   [{key}] {action}  {weapon}");
                 var target=targets[i];
                 if(impacts[i].flash>0)Label(target.body.transform.position,"-"+impacts[i].damage,2.5f-impacts[i].flash);
-                if(pickups[i].enabled)Label(pickups[i].transform.position,"HWANDO",.7f);
             }
+            GUI.Box(new Rect(140,48,135,23),"[B] Drop weapon");
+            for(int j=0;j<pickups.Length;j++)
+                if(pickups[j].enabled)Label(pickups[j].transform.position,j<2?"HWANDO":"YUKMO",.7f);
         }
     }
 }

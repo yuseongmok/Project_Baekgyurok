@@ -13,6 +13,7 @@ namespace Baekgyurok.Playground
         public Sprite[] dashSmoke;
         public Sprite[] dashDust;
         public Texture2D[] hwando;
+        public Texture2D[] yukmo;
         HwandoTraining training;
         public float speed = 5, jump = 9, gravity = 26, dashSpeed = 14;
         const float Floor = -3.25f;
@@ -43,7 +44,7 @@ namespace Baekgyurok.Playground
         void Awake()
         {
             if(hwando?.Length==2 && hwando[0] && hwando[1])
-                training=new HwandoTraining(transform,actors,hwando,Floor);
+                training=new HwandoTraining(transform,actors,hwando,Floor,yukmo);
             for (int i=0; i<2; i++)
             {
                 animators[i]=actors[i].GetComponent<Animator>();
@@ -56,6 +57,8 @@ namespace Baekgyurok.Playground
         [Networked] public PlayerRef Guest { get; set; }
         [Networked] public HwandoTraining.Impact LeftHit { get; set; }
         [Networked] public HwandoTraining.Impact RightHit { get; set; }
+
+        [Networked] public Vector4 PickupPositions { get; set; }
 
         int selected;
         bool showHelp = true;
@@ -86,6 +89,7 @@ namespace Baekgyurok.Playground
             {
                 Gangrim=Initial(0);
                 Ihyeon=Initial(1);
+                PickupPositions=HwandoTraining.InitialPickups;
             }
             else Runner.SetIsSimulated(Object,true);
         }
@@ -115,6 +119,7 @@ namespace Baekgyurok.Playground
                 {
                     Gangrim=Initial(0);
                     Ihyeon=Initial(1);
+                    PickupPositions=HwandoTraining.InitialPickups;
                     LeftHit=RightHit=default;
                     return;
                 }
@@ -127,6 +132,7 @@ namespace Baekgyurok.Playground
                 Simulate(1,guest,dt);
                 Ihyeon=state[1];
             }
+            PickupPositions=training.pickupPositions;
             LeftHit=training.impacts[0];
             RightHit=training.impacts[1];
         }
@@ -136,6 +142,7 @@ namespace Baekgyurok.Playground
             state[0]=Gangrim;
             state[1]=Ihyeon;
             for (int i=0;i<2;i++) training.combat[i]=state[i].combat;
+            training.pickupPositions=PickupPositions;
             training.impacts[0]=LeftHit;
             training.impacts[1]=RightHit;
         }
@@ -157,6 +164,7 @@ namespace Baekgyurok.Playground
         public void ResetActors()
         {
             if (online) return;
+            if(training!=null) training.pickupPositions=HwandoTraining.InitialPickups;
             for (int i=0; i<2; i++)
             {
                 state[i]=Initial(i);
@@ -200,6 +208,7 @@ namespace Baekgyurok.Playground
                     input.Jump=key.wasPressedThisFrame;
                     input.Hold=key.isPressed;
                     input.Dash=(main?k.shiftKey:k.uKey).wasPressedThisFrame;
+                    input.Drop=main && k.bKey.wasPressedThisFrame;
                     input.Attack=(main?k.aKey:k.kKey).wasPressedThisFrame;
                 }
                 Simulate(i,input,dt);
@@ -213,10 +222,18 @@ namespace Baekgyurok.Playground
             int dir=Mathf.Clamp(input.Direction,-1,1);
             bool press=input.Jump,hold=input.Hold,dash=input.Dash,attack=input.Attack;
             if(training!=null){
+                if(input.Drop && m.y==0 && m.dash<=0){
+                    training.Drop(i,m.x);
+                    attack=false;
+                }
                 if(m.dash<=0 && (dash && m.charges>0 || press && m.jumps<2)) training.Cancel(i);
                 if(training.Paused(i,dt,attack,dir)){
                     m.combat=training.combat[i];
                     return;
+                }
+                if(training.Diving(i)){
+                    dir=0;
+                    m.vy=training.DiveVelocity(i);
                 }
                 if(training.GroundedStrike(i)){
                     dir=0;

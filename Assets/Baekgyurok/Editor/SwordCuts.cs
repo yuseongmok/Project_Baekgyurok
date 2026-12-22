@@ -251,9 +251,11 @@ namespace Baekgyurok.Editor
                 TurnHead(x,y+1,yaw,wind);
                 if(front)SwordArm();else SpareArm();
                 CleanBody(image);
-                if(effects)Wake(track,m,k,false);
+                if(effects && club)ClubWake(track,k);
+                if(effects && !club)Wake(track,m,k,false);
                 FinishSword(hand,h,swordAngle,!front);
-                if(effects)Wake(track,m,k,true);
+                if(effects && !club)Wake(track,m,k,true);
+                if(effects && club)ClubImpact(m,k,hand,h);
                 return cell;
             }
 
