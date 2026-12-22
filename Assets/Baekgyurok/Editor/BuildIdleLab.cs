@@ -118,7 +118,7 @@ namespace Baekgyurok.Editor
             var keys=AnimationUtility.GetObjectReferenceCurve(src,binding);
             if(keys.Length!=7 || src.frameRate!=10) throw new Exception("Unexpected source idle");
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var rig=new GameObject("Local controls").AddComponent<IdlePlayground>();
+            var rig=new GameObject("Room controls", typeof(Fusion.NetworkObject)).AddComponent<IdlePlayground>();
             rig.view=new GameObject("Main Camera").AddComponent<Camera>();
             rig.view.tag="MainCamera";
             rig.view.orthographic=true;
@@ -129,8 +129,9 @@ namespace Baekgyurok.Editor
             var bg=Read(Base+"Art/FestivalIdle/FestivalConcept.jpg");
             Make("Festival - concept backdrop",Save(bg,"Festival",bg.width/20f),-10).transform.position=new Vector3(0,-5.625f,0);
             var pointer=Marker();
-            rig.actors=new SpriteRenderer[2];
-            rig.markers=new Transform[2];
+            if (!AssetDatabase.IsValidFolder("Assets/Prefabs"))
+                AssetDatabase.CreateFolder("Assets", "Prefabs");
+            rig.actorPrefabs=new SpriteRenderer[2];
             for(int i=0;i<2;i++)
             {
                 string n=i==0?"Gangrim":"Ihyeon";
@@ -153,24 +154,30 @@ namespace Baekgyurok.Editor
                     ctrl=AnimatorController.CreateAnimatorControllerAtPath(path+".controller");
                     ctrl.AddMotion(clip);
                 }
-                var actor=rig.actors[i]=Make(n,(Sprite)keys[0].value,2);
-                actor.transform.position=new Vector3(i==0?-1.75f:1.75f,-3.25f,0);
+                var actor=Make(n,(Sprite)keys[0].value,2);
                 actor.gameObject.AddComponent<Animator>().runtimeAnimatorController=ctrl;
                 var mark=Make("P"+(i+1),pointer,5,actor.transform);
                 mark.color=i==0?new Color32(255,186,82,255):new Color32(96,229,255,255);
-                rig.markers[i]=mark.transform;
                 mark.transform.localPosition=new Vector3(0,2.22f,0);
+                var prefab=PrefabUtility.SaveAsPrefabAsset(actor.gameObject,"Assets/Prefabs/"+n+".prefab");
+                rig.actorPrefabs[i]=prefab.GetComponent<SpriteRenderer>();
+                UnityEngine.Object.DestroyImmediate(actor.gameObject);
             }
             AssetDatabase.SaveAssets();
             if(!EditorSceneManager.SaveScene(scene,ScenePath)) throw new Exception("Save failed");
             EditorSceneManager.OpenScene(ScenePath);
             var saved=UnityEngine.Object.FindFirstObjectByType<IdlePlayground>();
-            foreach(var actor in saved.actors){
-                var clip=actor.GetComponent<Animator>().runtimeAnimatorController.animationClips.Single();
-                if(!clip.isLooping || Math.Abs(clip.length-.7f)>.001f)throw new Exception("Clip timing "+clip.length);
-                for(int i=0;i<7;i++){
-                    clip.SampleAnimation(actor.gameObject,i*.1f+.01f);
-                    if(!actor.sprite || !actor.sprite.name.EndsWith((i+1).ToString("00"))) throw new Exception("Sprite key "+i);
+            foreach(var prefab in saved.actorPrefabs){
+                var actor=UnityEngine.Object.Instantiate(prefab);
+                try {
+                    var clip=actor.GetComponent<Animator>().runtimeAnimatorController.animationClips.Single(c=>c.name==prefab.name+"Idle");
+                    if(!clip.isLooping || Math.Abs(clip.length-.7f)>.001f)throw new Exception("Clip timing "+clip.length);
+                    for(int i=0;i<7;i++){
+                        clip.SampleAnimation(actor.gameObject,i*.1f+.01f);
+                        if(!actor.sprite || !actor.sprite.name.EndsWith((i+1).ToString("00"))) throw new Exception("Sprite key "+i);
+                    }
+                } finally {
+                    UnityEngine.Object.DestroyImmediate(actor.gameObject);
                 }
             }
             Debug.Log("IDLE LAB VERIFIED");

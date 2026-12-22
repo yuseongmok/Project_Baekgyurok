@@ -1,13 +1,20 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using Fusion;
 
 namespace Baekgyurok.Playground
 {
-    // Local sandbox only. No network ownership or gameplay state.
-    public sealed class IdlePlayground : MonoBehaviour
+
+    public sealed class IdlePlayground : NetworkBehaviour
     {
-        public SpriteRenderer[] actors;
-        public Transform[] markers;
+        public SpriteRenderer[] actorPrefabs;
+        readonly SpriteRenderer[] actors = new SpriteRenderer[2];
+        readonly Transform[] markers = new Transform[2];
+        readonly GameObject[] roots = new GameObject[2];
+        PlayerRef displayedGuest;
+        float guestNoticeUntil;
+        Font noticeFont;
+        GUIStyle noticeStyle;
+        string GuestNotice => Time.unscaledTime < guestNoticeUntil ? "게스트가 방을 나갔습니다." : null;
         public Camera view;
         public Sprite[] dashSmoke;
         public Sprite[] dashDust;
@@ -16,10 +23,10 @@ namespace Baekgyurok.Playground
         const float Limit = 8.6f;
         public const float DashTime = .2f;
         const float Recharge = 1.5f;
-        struct Motion
+        public struct Motion : INetworkStruct
         {
             public float x, y, vy, dash, cooldown, airTime, landing;
-            public int jumps, charges, facing;
+            public int jumps, charges, facing, dashCount, direction;
         }
         readonly Motion[] state = new Motion[2];
         readonly Animator[] animators = new Animator[2];
@@ -34,60 +41,104 @@ namespace Baekgyurok.Playground
         static readonly int Fall = Animator.StringToHash("Base Layer.Fall");
         static readonly int Land = Animator.StringToHash("Base Layer.Land");
         static readonly int Running = Animator.StringToHash("Running");
-        void Awake()
+        // Keep presentation outside simulation so Fusion rollback cannot duplicate instances.
+        void CreateActor(int i)
         {
-            for (int i=0; i<2; i++)
-            {
-                animators[i]=actors[i].GetComponent<Animator>();
-                trails[i]=new DashTrail(transform,actors[i],dashSmoke,dashDust);
-                idleState[i]=Animator.StringToHash("Base Layer."+actors[i].name+"Idle");
-            }
+            var prefab = actorPrefabs[i];
+            var root = roots[i] = new GameObject(i == 0 ? "Host" : "Guest");
+            root.transform.SetParent(transform, false);
+            var actor = actors[i] = Instantiate(prefab, root.transform);
+            actor.name = prefab.name;
+            markers[i] = actor.transform.Find(i == 0 ? "P1" : "P2");
+            animators[i] = actor.GetComponent<Animator>();
+            trails[i] = new DashTrail(root.transform, actor, dashSmoke, dashDust);
+            idleState[i] = Animator.StringToHash("Base Layer." + prefab.name + "Idle");
+            airState[i] = 0;
+            Present(i);
         }
+
+        void RemoveActor(int i)
+        {
+            if (!roots[i]) return;
+            roots[i].SetActive(false);
+            Destroy(roots[i]);
+            roots[i] = null;
+            actors[i] = null;
+            markers[i] = null;
+            animators[i] = null;
+            trails[i] = null;
+        }
+
+        void SyncGuest()
+        {
+            if (displayedGuest == Guest) return;
+            guestNoticeUntil = HasStateAuthority && displayedGuest != PlayerRef.None && Guest == PlayerRef.None
+                ? Time.unscaledTime + 4f : 0f;
+            RemoveActor(1);
+            displayedGuest = Guest;
+            if (displayedGuest != PlayerRef.None) CreateActor(1);
+        }
+
+        public override void Despawned(NetworkRunner runner, bool hasState)
+        {
+            RemoveActor(0);
+            RemoveActor(1);
+            displayedGuest = PlayerRef.None;
+            guestNoticeUntil = 0f;
+            if (noticeFont) Destroy(noticeFont);
+            noticeStyle = null;
+        }
+        [Networked] public Motion Gangrim { get; set; }
+        [Networked] public Motion Ihyeon { get; set; }
+        [Networked] public PlayerRef Guest { get; set; }
         int selected;
-        bool showHelp = true;
-        void Start() => ResetActors();
 
-        public void ResetActors()
+        static Motion Initial(int index) => new Motion
         {
-            for (int i=0; i<2; i++)
+            x = index == 0 ? -1.75f : 1.75f, facing = 1, charges = 2
+        };
+
+        public override void Spawned()
+        {
+            selected = HasStateAuthority ? 0 : 1;
+            if (HasStateAuthority)
             {
-                state[i] = new Motion { x = i==0 ? -1.75f : 1.75f, facing = 1, charges = 2 };
-                trails[i].Clear();
-                animators[i].Play(idleState[i],0,0);
-                Present(i);
+                Gangrim = Initial(0);
+                Ihyeon = Initial(1);
             }
+            else Runner.SetIsSimulated(Object, true);
+            state[0] = Gangrim;
+            state[1] = Ihyeon;
+            displayedGuest = PlayerRef.None;
+            CreateActor(0);
+            SyncGuest();
         }
 
-        void Update()
+        public override void FixedUpdateNetwork()
         {
-            var k = Keyboard.current;
-            if (k != null)
+            if (HasStateAuthority)
             {
-                if (k.tabKey.wasPressedThisFrame) selected = 1-selected;
-                if (k.hKey.wasPressedThisFrame) showHelp = !showHelp;
-                if (k.rKey.wasPressedThisFrame) { ResetActors(); return; }
-            }
-            for (int i=0; i<2; i++)
-            {
-                bool main = i==selected;
-                int dir=0;
-                bool press=false, hold=false, dash=false;
-                if (k!=null)
+                var other = PlayerRef.None;
+                foreach (var player in Runner.ActivePlayers)
+                    if (player != Runner.LocalPlayer) other = player;
+                if (Guest != other)
                 {
-                    dir = ((main ? k.rightArrowKey : k.dKey).isPressed ? 1:0)
-                        - ((main ? k.leftArrowKey : k.aKey).isPressed ? 1:0);
-                    var key=main ? k.spaceKey : k.wKey;
-                    press=key.wasPressedThisFrame;
-                    hold=key.isPressed;
-                    dash=(main ? k.shiftKey : k.fKey).wasPressedThisFrame;
+                    Guest = other;
+                    Ihyeon = Initial(1);
                 }
-                Step(i,dir,press,hold,dash,Mathf.Min(Time.deltaTime,.05f));
+                Gangrim = Simulate(Gangrim, Runner.LocalPlayer);
             }
+            // The guest predicts only their own motion. The host supplies both authoritative states.
+            if (Guest != PlayerRef.None && (HasStateAuthority || Guest == Runner.LocalPlayer))
+                Ihyeon = Simulate(Ihyeon, Guest);
         }
 
-        internal void Step(int i,int dir,bool press,bool hold,bool dash,float dt)
+        Motion Simulate(Motion m, PlayerRef player)
         {
-            ref Motion m=ref state[i];
+            Runner.TryGetInputForPlayer(player, out PlayerCommand input);
+            int dir = Mathf.Clamp(input.Direction, -1, 1);
+            float dt = Runner.DeltaTime;
+            bool press = input.Jump, hold = input.Hold, dash = input.Dash;
             bool wasAboveFloor=m.y>0;
             m.airTime+=dt;
             m.landing=Mathf.Max(0,m.landing-dt);
@@ -103,7 +154,7 @@ namespace Baekgyurok.Playground
                 {
                     if (m.charges==2) m.cooldown=Recharge;
                     m.charges--;
-                    trails[i].Start(actors[i].sprite, actors[i].transform.position, m.facing, m.y<=0);
+                    m.dashCount++;
                     m.dash=DashTime;
                     m.airTime=.25f;
                     m.landing=0;
@@ -118,7 +169,7 @@ namespace Baekgyurok.Playground
             }
             float burst=Mathf.Min(m.dash,dt);
             float elapsed=DashTime-m.dash;
-            float tick=dt;
+
             m.dash-=burst;
             if(m.dash<.00001f)m.dash=0;
             dt-=burst;
@@ -135,9 +186,28 @@ namespace Baekgyurok.Playground
                 m.y=m.vy=0;
                 m.jumps=0;
             }
-            float dashSample=burst>0 ? (elapsed+burst*.5f)/DashTime : -1;
-            Present(i, m.x!=oldX && dir!=0 && burst==0, dashSample);
-            trails[i].Tick(tick,burst>0,actors[i].transform.position);
+            m.direction = m.x != oldX && burst == 0 ? dir : 0;
+            if (m.direction != 0) m.landing = 0;
+            return m;
+        }
+
+        public override void Render()
+        {
+            var previous0 = state[0];
+            var previous1 = state[1];
+            state[0] = Gangrim;
+            state[1] = Ihyeon;
+            SyncGuest();
+            for (int i = 0; i < 2; i++)
+            {
+                if (!actors[i]) continue;
+                var m = state[i];
+                var previous = i == 0 ? previous0 : previous1;
+                if (m.dashCount != previous.dashCount && m.dash > 0)
+                    trails[i].Start(actors[i].sprite, actors[i].transform.position, m.facing, m.y <= 0);
+                Present(i, m.direction != 0, m.dash > 0 ? 1 - m.dash / DashTime : -1);
+                trails[i].Tick(Time.deltaTime, m.dash > 0, actors[i].transform.position);
+            }
         }
 
         void Present(int i, bool moving=false, float dashSample=-1)
@@ -159,9 +229,9 @@ namespace Baekgyurok.Playground
                 else pose=m.vy < -1.65f ? Fall : Apex;
             }
             else if (m.landing>0 && !moving) pose=Land;
-            if (moving) state[i].landing=0;
+
             animator.SetBool(Running,pose==0 && moving);
-            // Sample the movement interval directly, including its last partial step.
+
             if (pose==Dash)
             {
                 animator.speed=0;
@@ -174,8 +244,11 @@ namespace Baekgyurok.Playground
                 airState[i]=pose;
             }
             if(pose!=Dash) animator.speed=pose==0 && moving ? speed/5f : 1;
-            bool overlap=Mathf.Abs(state[0].x-state[1].x)<.55f;
-            markers[i].localPosition=new Vector3(overlap ? (i==0 ? -.22f:.22f):0,2.22f,0);
+            if (markers[i])
+            {
+                bool overlap=actors[1] && Mathf.Abs(state[0].x-state[1].x)<.55f;
+                markers[i].localPosition=new Vector3(overlap ? (i==0 ? -.22f:.22f):0,2.22f,0);
+            }
         }
 
         void LateUpdate()
@@ -187,14 +260,32 @@ namespace Baekgyurok.Playground
 
         void OnGUI()
         {
-            if (!showHelp) return;
-            var area=view.pixelRect;
-            var old=GUI.matrix;
-            GUI.matrix=Matrix4x4.TRS(new Vector3(area.x,area.y,0),Quaternion.identity,Vector3.one*(area.width/900));
-            GUI.Box(new Rect(12,10,876,32),"");
-            string main=selected==0 ? "1P Gangrim" : "2P Ihyeon";
-            GUI.Label(new Rect(24,16,854,24),$"{main}   Arrows / Space / Shift     |     Other   A D / W / F     |     Tab  Swap     R  Reset     H  Hide      |      Dash   1P {state[0].charges}/2    2P {state[1].charges}/2");
-            GUI.matrix=old;
+            var room = RoomSession.Current;
+            if (!room) return;
+            var area = view.pixelRect;
+            var old = GUI.matrix;
+            GUI.matrix = Matrix4x4.TRS(new Vector3(area.x,area.y,0), Quaternion.identity, Vector3.one * (area.width / 960));
+            GUI.Box(new Rect(12,10,936,40), "");
+            if (GUI.Button(new Rect(20,16,170,28), $"ROOM   {room.Code}   [Copy]"))
+                GUIUtility.systemCopyBuffer = room.Code;
+            string role = room.Host ? "Host / Gangrim" : "Guest / Ihyeon";
+            string players = Object && Object.IsValid && Guest != PlayerRef.None ? "2/2" : "1/2";
+            GUI.Label(new Rect(204,20,740,26), $"{role}   {players}     |     Left / Right     Space  Jump     Shift  Dash  {state[selected].charges}/2     |     Esc  Leave");
+            if (room.Host && GuestNotice != null)
+            {
+                if (noticeStyle == null)
+                {
+                    noticeFont = Font.CreateDynamicFontFromOSFont(
+                        new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Arial" }, 18);
+                    noticeStyle = new GUIStyle(GUI.skin.box)
+                    {
+                        font = noticeFont, fontSize = 18, alignment = TextAnchor.MiddleCenter
+                    };
+                    noticeStyle.normal.textColor = Color.white;
+                }
+                GUI.Box(new Rect(320, 62, 320, 44), GuestNotice, noticeStyle);
+            }
+            GUI.matrix = old;
         }
     }
 }
