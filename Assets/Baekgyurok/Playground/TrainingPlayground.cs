@@ -42,17 +42,76 @@ namespace Baekgyurok.Playground
         static readonly int Fall = Animator.StringToHash("Base Layer.Fall");
         static readonly int Land = Animator.StringToHash("Base Layer.Land");
         static readonly int Running = Animator.StringToHash("Running");
-        void Awake()
+        Transform runtimeRoot;
+        void Awake() => BuildRuntime();
+
+        void BuildRuntime()
         {
+            runtimeRoot=new GameObject("Training runtime").transform;
+            runtimeRoot.SetParent(transform,false);
             if(hwando?.Length==2 && hwando[0] && hwando[1])
-                training=new HwandoTraining(transform,actors,hwando,Floor,yukmo,jukjang,mokgung,hosinbu,eunjangdo,drawCut,windStrike,flameRush);
+                training=new HwandoTraining(runtimeRoot,actors,hwando,Floor,yukmo,jukjang,mokgung,hosinbu,eunjangdo,drawCut,windStrike,flameRush);
             for (int i=0; i<2; i++)
             {
                 animators[i]=actors[i].GetComponent<Animator>();
-                trails[i]=new DashTrail(transform,actors[i],dashSmoke,dashDust);
+                trails[i]=new DashTrail(runtimeRoot,actors[i],dashSmoke,dashDust);
                 idleState[i]=Animator.StringToHash("Base Layer."+actors[i].name+"Idle");
             }
         }
+#if UNITY_EDITOR
+        // Unity restores these value fields across a script reload, but skips Awake
+        // and discards the non-serializable renderer pools and readonly caches.
+        Vector4 savedPickups;
+        Vector2 savedSpears,savedBows,savedCharms,savedKnives;
+        Vector2Int savedWeapons;
+        bool savedLocal;
+
+        void BeforeReload()
+        {
+            if(!this || !runtimeRoot)return;
+            savedLocal=!online && training!=null;
+            if(savedLocal){
+                savedWeapons=new Vector2Int(training.combat[0].weapon,training.combat[1].weapon);
+                savedPickups=training.pickupPositions;
+                savedSpears=training.spearPositions;
+                savedBows=training.bowPositions;
+                savedCharms=training.charmPositions;
+                savedKnives=training.knifePositions;
+            }
+            runtimeRoot.gameObject.SetActive(false);
+            training?.Dispose();
+            training=null;
+            Destroy(runtimeRoot.gameObject);
+        }
+
+        void OnEnable()
+        {
+            if(!Application.isPlaying)return;
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload+=BeforeReload;
+            if(animators[0])return;
+            BuildRuntime();
+            if(online)return; // Fusion supplies the authoritative state in Restore.
+            if(savedLocal && training!=null){
+                training.pickupPositions=savedPickups;
+                training.spearPositions=savedSpears;
+                training.bowPositions=savedBows;
+                training.charmPositions=savedCharms;
+                training.knifePositions=savedKnives;
+            }
+            for(int i=0;i<2;i++){
+                var m=Initial(i);
+                var actor=actors[i];
+                m.x=actor.transform.position.x;
+                m.y=Mathf.Max(0,actor.transform.position.y-Floor);
+                m.facing=actor.flipX?-1:1;
+                if(savedLocal)m.combat.weapon=savedWeapons[i];
+                state[i]=m;
+                if(training!=null)training.combat[i]=m.combat;
+            }
+            DrawActors();
+        }
+#endif
         [Networked] public Motion Gangrim { get; set; }
         [Networked] public Motion Ihyeon { get; set; }
         [Networked] public PlayerRef Guest { get; set; }
@@ -191,6 +250,7 @@ namespace Baekgyurok.Playground
         {
             if (online) return;
             training?.ClearTrails();
+            if(training!=null)training.showWake=true;
             if(training!=null) training.pickupPositions=HwandoTraining.InitialPickups;
             if(training!=null) training.spearPositions=HwandoTraining.InitialSpears;
             if(training!=null) training.bowPositions=HwandoTraining.InitialBows;
@@ -221,7 +281,7 @@ namespace Baekgyurok.Playground
         {
             var k=Keyboard.current;
             if(k!=null){
-                if(k.vKey.wasPressedThisFrame && training!=null) training.showWake=!training.showWake;
+                if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
                 if(k.hKey.wasPressedThisFrame) showHelp=!showHelp;
             }
             if(online)return;
@@ -455,6 +515,9 @@ namespace Baekgyurok.Playground
         }
         void OnDestroy()
         {
+#if UNITY_EDITOR
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;
+#endif
             training?.Dispose();
             if(noticeFont)Destroy(noticeFont);
         }

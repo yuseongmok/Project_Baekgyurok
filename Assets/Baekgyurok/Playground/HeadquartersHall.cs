@@ -1,0 +1,202 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Baekgyurok.Playground
+{
+    // The headquarters is a local exploration scene. No Fusion runner or training UI.
+    public sealed class HeadquartersHall : MonoBehaviour
+    {
+        public Camera view;
+        public Transform[] planes;
+        public float[] scroll;
+        public SpriteRenderer[] players;
+        public Transform[] markers;
+        public Sprite[] smoke,dust;
+        public GuimunPortal portal;
+        public const float Floor=-109f/32;
+        public const int Steps=10,Rise=9,LandingY=289-Steps*Rise,GateY=LandingY-58;
+        public const int Width=1536,Pan=(Width-640)/2;
+        const float Limit=(Width/2-36)/32f, DashTime=.2f;
+        public Transform[] stations;
+        static readonly string[] Facilities={
+            "무철의 훈련장   ·   조작과 전투 연습",
+            "철산의 지옥불 대장간   ·   무기 관리와 개조",
+            "서겸의 명부관리소   ·   백귀록과 요괴 기록",
+            "태겸의 사령부   ·   임무 관리와 귀문 출격",
+            "덕수의 행정보급소   ·   공적과 영구 성장",
+            "연화의 의무실   ·   생존 능력 성장"
+        };
+        bool showSigns=true;
+        Font font;
+        GUIStyle caption;
+        int selected;
+        float cameraPixel;
+        Transform pool;
+        class Walker {
+            public float x,y,vy,dash,cooldown,landing,air,idle,stairs;
+            public int climb;
+            public int dir,jumps,charges=2;
+            public Animator animator;
+            public DashTrail trail;
+            public string pose;
+        }
+        readonly Walker[] walkers=new Walker[2];
+
+        void OnEnable(){
+            if(walkers[0]!=null)return;
+            if(pool)Destroy(pool.gameObject);
+            pool=new GameObject("Dash particles").transform;
+            pool.SetParent(transform,false);
+            ResetHall();
+        }
+        public void ResetHall(){
+            selected=0;
+            cameraPixel=0;
+            if(portal)portal.ResetGate();
+            for(int i=0;i<2;i++){
+                var actor=players[i];
+                var trail=walkers[i]?.trail ?? new DashTrail(pool,actor,smoke,dust);
+                trail.Clear();
+                walkers[i]=new Walker{x=(i==0?-53:53)/32f,dir=i==0?1:-1,
+                    animator=actor.GetComponent<Animator>(),trail=trail};
+                Pose(i,false,-1);
+            }
+            FrameView(0);
+        }
+        void Update(){
+            var keys=Keyboard.current;
+            if(keys!=null && keys.rKey.wasPressedThisFrame){ResetHall();return;}
+            if(keys!=null && keys.tabKey.wasPressedThisFrame)selected=1-selected;
+            if(keys!=null && keys.hKey.wasPressedThisFrame)showSigns=!showSigns;
+            float dt=Mathf.Min(.05f,Time.deltaTime);
+            for(int i=0;i<2;i++){
+                bool main=i==selected;
+                if(keys==null){walkers[i].climb=0;Step(i,0,false,false,false,dt);continue;}
+                walkers[i].climb=((main?keys.upArrowKey:keys.oKey).isPressed?1:0)
+                    -((main?keys.downArrowKey:keys.kKey).isPressed?1:0);
+                var jump=main?keys.spaceKey:keys.iKey;
+                int move=((main?keys.rightArrowKey:keys.lKey).isPressed?1:0)
+                         -((main?keys.leftArrowKey:keys.jKey).isPressed?1:0);
+                Step(i,move,jump.wasPressedThisFrame,jump.isPressed,
+                    (main?keys.shiftKey:keys.uKey).wasPressedThisFrame,dt);
+            }
+            FrameView(dt);
+        }
+        void Step(int i,int move,bool jump,bool hold,bool dash,float dt){
+            var p=walkers[i];
+            var other=walkers[1-i];
+            p.idle=move==0 && p.climb==0 && !jump && !hold && !dash && p.dash==0?p.idle+dt:0;
+            // A solo explorer can cross the entire hall. Manual input always wins.
+            float separation=other.x-p.x;
+            if(p.idle>.75f && other.idle<.75f && Mathf.Abs(separation)>7.5f)
+                move=separation>0?1:-1;
+            float previous=p.stairs;
+            if(p.y==0 && p.dash==0 && !dash && !jump && p.climb!=0 && Mathf.Abs(p.x)*32<=80){
+                p.stairs=Mathf.Clamp01(p.stairs+p.climb*dt*12.6f/Steps);
+                if(previous==0 && p.stairs>0)p.dir=p.x>0?-1:1;
+            }
+            p.air+=dt;
+            p.landing=Mathf.Max(0,p.landing-dt);
+            if(p.charges<2 && (p.cooldown-=dt)<=0){p.charges++;p.cooldown+=1.5f;}
+            if(p.dash<=0){
+                if(move!=0)p.dir=move;
+                if(dash && p.charges>0){
+                    if(p.charges--==2)p.cooldown=1.5f;
+                    p.vy=p.landing=0;p.dash=DashTime;p.air=.25f;
+                    p.trail.Start(players[i].sprite,players[i].transform.position,p.dir,p.y==0);
+                }else if(jump && p.jumps<2){
+                    p.jumps++;p.vy=9;p.landing=p.air=0;
+                }
+            }
+            float burst=Mathf.Min(dt,p.dash),elapsed=DashTime-p.dash;
+            float time=dt-burst,old=p.x;
+            p.dash=Mathf.Max(0,p.dash-burst);
+            if(p.dash<.00001f)p.dash=0;
+            float travel=burst*(1.55f-.55f*(2*elapsed+burst)/DashTime);
+            p.x=Mathf.Clamp(p.x+p.dir*14*travel+move*5*time,
+                Mathf.Max(-Limit,other.x-17.5f),Mathf.Min(Limit,other.x+17.5f));
+            float edge=(80-48*p.stairs)/32;
+            if(p.stairs>0 && Mathf.Abs(p.x)>edge){
+                if(move==0 && burst==0)p.x=Mathf.Clamp(p.x,-edge,edge);
+                else{
+                    // Leaving the side of a tread converts its height into a fall.
+                    p.y+=StairHeight(p.stairs);
+                    p.stairs=0;
+                    p.jumps=Mathf.Max(1,p.jumps);
+                }
+            }
+            if(!hold && p.vy>4.5f)p.vy=4.5f;
+            bool inAir=p.y>0;
+            p.vy-=26*time;p.y+=p.vy*time;
+            if(p.y<=0){
+                if(inAir)p.landing=2f/12;
+                p.y=p.vy=0;p.jumps=0;
+            }
+            bool running=(move!=0 && old!=p.x || p.stairs!=previous) && burst==0;
+            if(running)p.landing=0;
+            Pose(i,running,burst>0?(elapsed+burst*.5f)/DashTime:-1);
+            p.trail.Tick(dt,burst>0,players[i].transform.position);
+        }
+        static float StairHeight(float progress)=>Mathf.Round(progress*Steps)*Rise/32;
+        void Pose(int i,bool running,float dash){
+            var p=walkers[i];var a=players[i];
+            a.transform.position=new Vector3(Mathf.Round(p.x*32)/32,Floor+StairHeight(p.stairs)+Mathf.Round(p.y*32)/32,0);
+            a.flipX=p.dir<0;a.sortingOrder=i==selected?3:2;
+            string pose=dash>=0?"Dash":p.y>0?
+                (p.jumps==2 && p.air<.25f?"DoubleJump":p.vy>1.65f?"Rise":p.vy< -1.65f?"Fall":"Apex"):
+                p.landing>0?"Land":running?"Run":i==0?"GangrimIdle":"IhyeonIdle";
+            p.animator.SetBool("Running",pose=="Run");
+            p.animator.speed=dash>=0?0:1;
+            if(p.pose!=pose || dash>=0)p.animator.Play("Base Layer."+pose,0,Mathf.Max(0,dash));
+            p.pose=pose;
+        }
+        void FrameView(float dt){
+            if(portal)portal.Advance(walkers[0].stairs,walkers[1].stairs,dt);
+            float a=walkers[0].x*32,b=walkers[1].x*32;
+            float target=Mathf.Clamp((a+b)*.5f,-Pan,Pan);
+            cameraPixel=Mathf.Lerp(cameraPixel,target,1-Mathf.Exp(-8*dt));
+            cameraPixel=Mathf.Clamp(cameraPixel,Mathf.Max(a,b)-288,Mathf.Min(a,b)+288);
+            int px=Mathf.RoundToInt(cameraPixel);
+            view.transform.position=new Vector3(px/32f,0,-10);
+            for(int j=0;j<planes.Length;j++)
+                planes[j].localPosition=Vector3.right*((px-Mathf.Round(px*scroll[j]))/32f);
+            bool overlap=Mathf.Abs(a-b)<18;
+            for(int i=0;i<2;i++)markers[i].localPosition=new Vector3(
+                overlap?(i==0?-7:7)/32f:0,63/32f,0);
+            float aspect=Screen.width/(float)Mathf.Max(1,Screen.height)*9/16;
+            view.rect=aspect>1?new Rect((1-1/aspect)/2,0,1/aspect,1):new Rect(0,(1-aspect)/2,1,aspect);
+        }
+        void OnGUI(){
+            if(!showSigns || stations==null || walkers[0]==null)return;
+            var area=view.pixelRect;
+            if(area.width<1)return;
+            int first=-1,second=-1;
+            for(int i=0;i<stations.Length;i++){
+                float sx=stations[i].position.x;
+                bool atGate=i==3 && (Mathf.Abs(walkers[0].x)<=2.5f || Mathf.Abs(walkers[1].x)<=2.5f);
+                if(!atGate && Mathf.Min(Mathf.Abs(walkers[0].x-sx),Mathf.Abs(walkers[1].x-sx))>1.5f)continue;
+                if(first<0)first=i;else second=i;
+            }
+            for(int i=0;i<stations.Length;i++){
+                if(i!=first && i!=second)continue;
+                float x=stations[i].position.x;
+                bool gate=i==3 && (Mathf.Abs(walkers[0].x)<=2.5f || Mathf.Abs(walkers[1].x)<=2.5f);
+                if(gate)x=0;
+                if(caption==null){
+                    font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},18);
+                    caption=new GUIStyle(GUI.skin.box){font=font,alignment=TextAnchor.MiddleCenter};
+                    caption.normal.textColor=new Color(1,.88f,.67f);
+                }
+                float scale=area.width/640;
+                caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(9*scale));
+                float left=second>=0?(i==first?114:338):Mathf.Clamp((x-view.transform.position.x)*32+320-94,3,449);
+                string text=!gate?Facilities[i]:
+                    walkers[0].stairs>=1 && walkers[1].stairs>=1?"귀문   ·   전야제와 공명 중":
+                    "귀문 계단   ↑ ↓   /   O K";
+                GUI.Box(new Rect(area.x+left*scale,Screen.height-area.yMax+319*scale,
+                    188*scale,21*scale),text,caption);
+            }
+        }
+        void OnDestroy(){if(font)Destroy(font);}
+    }
+}
