@@ -8,14 +8,24 @@ using static UnityEngine.Mathf;
 
 namespace Baekgyurok.Editor
 {
-    public static partial class BuildIdleLab
+    public static partial class BuildTrainingLab
     {
         // Separate DeadRevolver layers supply cadence, vertical motion and foot contact.
-        // Joint offsets below are retargeted to the longer legs and sleeves of the 64px cast.
+        // Joint offsets below are retargeted to the 56px team silhouettes.
         partial class RunDrawing
         {
             readonly Color32[] image=new Color32[96*84];
             readonly Color32[] palette, source;
+            static Color32[] LoadPalette(string file) =>
+                File.ReadLines("Docs/Art/"+file+".gpl").Skip(4).Select(line=>{
+                    if(!ColorUtility.TryParseHtmlString("#"+line.Split(' ').Last(),out var c))
+                        throw new InvalidDataException(file);
+                    return (Color32)c;
+                }).ToArray();
+            static readonly Color32[] colors=LoadPalette("TeamIdleApplied56");
+            static readonly Color32[] gangrimWeapon=LoadPalette("Gangrim");
+            static readonly Color32[] ihyeonWeapon=LoadPalette("Ihyeon");
+            Color32[] weaponColors => veteran ? gangrimWeapon : ihyeonWeapon;
             readonly bool veteran;
             readonly int phase, bob;
 
@@ -25,10 +35,9 @@ namespace Baekgyurok.Editor
                 source=pixels;
                 phase=frame;
                 bob=headY-46;
-                palette=File.ReadLines("Docs/Art/"+name+".gpl").Skip(4).Select(line=>{
-                    ColorUtility.TryParseHtmlString("#"+line.Split(' ').Last(),out var c);
-                    return (Color32)c;
-                }).ToArray();
+                // Map the drawing roles to the team palette. Slots 27/28 are sleeve reds.
+                string roles="45678EBIFHKKMONOQSTUVW"+(veteran?"9G9GG":"0123C")+"DJ";
+                palette=roles.Select(id=>colors["0123456789ABCDEFGHIJKLMNOPQRSTUVW".IndexOf(id)]).ToArray();
             }
             void Dot(int x,int y,int color)
             {
@@ -47,26 +56,25 @@ namespace Baekgyurok.Editor
             // knee, ankle, toe. Plant travels 13.33px per key at 5 units/s, 32 PPU.
             static readonly int[,] legs={
                 {38,70,28,65,25,70},{48,70,36,75,39,80},
-                {61,61,55,74,60,77},{61,61,66,74,72,75},
-                {58,66,60,81,66,81},{53,70,47,81,53,81},
+                {57,69,53,74,58,77},{59,69,64,74,70,75},
+                {57,70,60,81,66,81},{53,70,47,81,53,81},
                 {44,69,34,79,39,81},{35,65,23,60,21,66}};
             void Leg(int k,bool near,int bottom)
             {
                 int x=legs[k,0],y=legs[k,1],a=legs[k,2],b=legs[k,3],u=legs[k,4],v=legs[k,5];
+                // Recover close to the ground, then reach forward before contact.
+                if(k==2 || k==3) bottom=Min(81,bottom+(k==2?3:2));
                 int adjust=bottom-2-Max(b,v);
                 b+=adjust;v+=adjust;
                 DrawLeg(x,y,a,b,u,v,near,bottom);
             }
             void DrawLeg(int x,int y,int a,int b,int u,int v,bool near,int bottom)
             {
-                Stroke(47,55+bob,x,y,4,0);
-                Stroke(47,54+bob,x,y-1,3,near?3:1);
-                Stroke(x,y,a,b,3,0);
-                Stroke(x,y,a,b,2,near?2:1);
-                Stroke(x,y-1,(a+x)/2,(b+y)/2,2,near?3:2);
                 // The boot pivots around the ankle. Keep the original sole and toe.
-                int x0=veteran?54:53;
-                int length=veteran?9:8;
+                // The leading boot of the idle reference includes the gold toe.
+                // Gangrim's leading sole is one pixel above his trailing sole.
+                const int length=8;
+                int bootTop=veteran?77:78;
                 float angle=Atan2(v-b,u-a);
                 float cs=Cos(angle),sn=Sin(angle);
                 int lowest=-10;
@@ -74,15 +82,35 @@ namespace Baekgyurok.Editor
                 for(int t=-9;t<=9;t++){
                     int sx=RoundToInt(t*cs+j*sn)+2;
                     int sy=RoundToInt(j*cs-t*sn)+3;
-                    if(sx>=0 && sx<length && sy>=0 && sy<6 && Pixel(x0+sx,78+sy).a>0)
+                    if(sx>=0 && sx<length && sy>=0 && sy<6 && Pixel(51+sx,bootTop+sy).a!=0)
                         lowest=Max(lowest,j);
+                }
+                b=bottom-lowest;
+                var hip=SolveLeg(ref x,ref y,ref a,b);
+                int hx=RoundToInt(hip.x),hy=RoundToInt(hip.y);
+                Stroke(hx,hy,x,y,3,0);
+                Stroke(hx,hy,x,y,2,near?3:1);
+                if(cutKey>=0){
+                    // Keep the visible shin as slim as the idle sock. The two
+                    // hems follow the solved legs, not the swinging cape.
+                    Stroke(x,y,a,b,1,0);
+                    Stroke(x+1,y,a+1,b,1,0);
+                    Stroke(x,y,a,b,0,near?3:2);
+                    Stroke(x+1,y,a+1,b,0,near?2:1);
+                    var cuff=Vector2.MoveTowards(new Vector2(a,b),new Vector2(x,y),5);
+                    if(near)frontCuff=cuff;else rearCuff=cuff;
+                }else{
+                    Stroke(x,y,a,b,2,0);
+                    Stroke(x,y,a,b,1,near?2:1);
+                    Stroke(x,y-1,(a+x)/2,(b+y)/2,1,near?3:2);
                 }
                 for(int j=-9;j<=9;j++)
                 for(int t=-9;t<=9;t++){
                     int sx=RoundToInt(t*cs+j*sn)+2;
                     int sy=RoundToInt(j*cs-t*sn)+3;
-                    if(sx>=0 && sx<length && sy>=0 && sy<6)
-                        Copy(x0+sx,78+sy,a+t,bottom-lowest+j);
+                    if(sx>=0 && sx<length && sy>=0 && sy<6){
+                        Copy(51+sx,bootTop+sy,a+t,bottom-lowest+j);
+                    }
                 }
             }
 
@@ -94,21 +122,14 @@ namespace Baekgyurok.Editor
                 if(c.a!=0)image[(83-y)*96+x]=c;
             }
 
-            // Two integer shears around the belt keep the source pixels on-grid.
-            // Limit the head offset so the crown stays aligned with the neck.
-            const int HeadOffset = 12;
-            static int Pitch(int x) => Clamp(RoundToInt((x-48)*.18f),-2,4);
-            void UpperBody()
+            // Exclude both hands and cuffs from the wind-driven cloth layer.
+            // The idle source also contains the lifted fist and the sash hand.
+            bool FabricPixel(int x,int y)
             {
-                for(int sy=20;sy<=59;sy++){
-                    int shift=Clamp(RoundToInt((51-sy)*.7f),0,HeadOffset);
-                    for(int sx=28;sx<64;sx++){
-                        if(sy>=33 && sy<=41 && sx<(veteran?39-(sy-36)*2:43-(sy-36)))continue;
-                        if(sy>41 && sx<(veteran?32:34))continue;
-                        int x=sx+shift;
-                        Copy(sx,sy,x,sy+3+bob+Pitch(x));
-                    }
-                }
+                if(x>=(veteran?55:54) && y<=66)return false;
+                if(y<64 && x<46 && !veteran)return false;
+                if(x<46 && y<(veteran && x<34?53:61))return false;
+                return true;
             }
 
             void Tails()
@@ -118,54 +139,63 @@ namespace Baekgyurok.Editor
                 if(veteran){
                     // Shadow fold behind the bent elbow joins the trailing cape to the shoulder.
                     for(int x=23;x<=40;x++){
-                        int top=49-(x-23)/2+RoundToInt(Sin(time-2));
-                        for(int y=top;y<55;y++)
+                        int top=56-(x-23)/3+RoundToInt(Sin(time-2));
+                        for(int y=top;y<60;y++)
                             Dot(x,y+3+bob,y==top?2:y<top+3?22:1);
                     }
                 }
                 for(int x=5;x<=58;x++){
                     float trail=Clamp01((44-x)/34f);
-                    int sx=RoundToInt(x+trail*(veteran?8:18));
+                    int sx=RoundToInt(x+trail*(veteran?6:15));
                     int sway=RoundToInt(trail*2*Sin(time-4*trail));
                     int lift=RoundToInt(trail*(veteran?9:12))+sway;
-                    int start=veteran?48:53;
-                    for(int y=37;y<78;y++){
+                    int start=veteran?53:59;
+                    for(int y=42;y<78;y++){
                         int sy=RoundToInt(start+(y-start+lift)*(1+trail*.22f));
-                        if(sy<start || sy>(veteran?74:70) || sx>44)continue;
-                        if(veteran && sy>70 && sx>33)continue;
-                        if(veteran && sy<53 && sx>33)continue;
-                        Copy(sx,sy,x,y+3+bob-Clamp((y-57)/2,0,4));
+                        if(sy<start || sy>(veteran?75:74) || sx>44)continue;
+                        if(!FabricPixel(sx,sy))continue;
+                        if(veteran && sy>72 && sx>33)continue;
+                        if(veteran && sy<57 && sx>33)continue;
+                        Copy(sx,sy,x,y+3+bob-Clamp((y-61)/2,0,4));
                     }
                 }
                 // Front split and embroidered edge, raised over the advancing knee.
                 for(int x=33;x<=62;x++){
                     int lift=Max(0,x-50)/2;
-                    int end=veteran?69:70;
+                    int end=veteran?73:74;
                     int hem=end-lift-3;
-                    for(int y=57;y<=hem;y++){
-                        int sy=RoundToInt(57+(y-57)*(end-57f)/(hem-57));
+                    for(int y=61;y<=hem;y++){
+                        int sy=RoundToInt(61+(y-61)*(end-61f)/(hem-61));
                         int sx=x-Max(0,x-50)/3;
-                        Copy(sx,sy,x,y+3+bob);
+                        if(FabricPixel(sx,sy))Copy(sx,sy,x,y+3+bob);
                     }
                 }
                 // Two narrow strands with delayed tips, matched to the idle ribbon colors.
-                int knot=44+HeadOffset;
+                int knot=RoundToInt(chin.x)-4,previous=0;
                 for(int d=0;d<=23;d++){
-                    int y=37+bob+Pitch(knot)-d/9+RoundToInt(1.4f*Sin(time-d*.25f));
-                    Dot(knot-d,y,veteran?2:23);
-                    if(d<20)Dot(knot-d,y-1,veteran?3:24);
-                    if(d>2 && d<22)Dot(knot-d,y+1+d/5,veteran?2:23);
+                    int y=RoundToInt(chin.y)-2-d/9+RoundToInt(1.4f*Sin(time-d*.25f));
+                    Dot(knot-d,y,veteran?21:23);
+                    if(d<20)Dot(knot-d,y-1,veteran?16:24);
+                    if(veteran && d<17)Dot(knot-d,y+1,10);
+                    if(d>2 && d<22){
+                        int strand=y+1+d/5;
+                        if(d>3)Stroke(knot-d+1,previous,knot-d,strand,0,veteran?10:23);
+                        previous=strand;
+                    }
                 }
             }
 
-            public Texture2D Draw(int[] bottoms)
+            public Texture2D Draw(int[] bottoms,bool carrying=false)
             {
+                SetStance(3+bob,10);
+                if(carrying) RunSword();
                 int far=(phase+4)%8;
                 Leg(far,false,bottoms[far]);
                 Leg(phase,true,bottoms[phase]);
                 Tails();
-                UpperBody();
+                DrawUpper();
                 var tex=new Texture2D(96,84,TextureFormat.RGBA32,false);
+                CleanBody(image);
                 tex.SetPixels32(image);
                 tex.Apply();
                 return tex;
@@ -190,7 +220,7 @@ namespace Baekgyurok.Editor
                 UnityEngine.Object.DestroyImmediate(leg);
             }
             foreach(string name in new[]{"Gangrim","Ihyeon"}){
-                var tex=Read(Base+"Art/FestivalSturdy/"+name+"_Idle64_01.png");
+                var tex=Read(Base+"Art/TeamIdle56/"+name+"_Idle56_01.png");
                 var pixels=tex.GetPixels32();
                 UnityEngine.Object.DestroyImmediate(tex);
                 for(int k=0;k<8;k++){

@@ -7,7 +7,7 @@ using static UnityEngine.Mathf;
 
 namespace Baekgyurok.Editor
 {
-    public static partial class BuildIdleLab
+    public static partial class BuildTrainingLab
     {
         // Screen coordinates, y down. Boot contacts and the rotation track come
         // from the separate DeadRevolver sprites; cloth follows the air phase.
@@ -19,7 +19,7 @@ namespace Baekgyurok.Editor
 
         static Bounds2D Part(string action,string layer,int key)
         {
-            var tex=Read(Ref+"Sprites/SpritesSeparated/"+action+"/"+layer+"/"+action+key.ToString("00")+".png");
+            var tex=Read(Ref+"Sprites/SpritesSeparated/"+action+"/"+layer+"/"+System.IO.Path.GetFileName(action)+key.ToString("00")+".png");
             var pixels=tex.GetPixels32();
             int lo=84,hi=0,count=0;
             Vector2 sum=Vector2.zero;
@@ -36,31 +36,32 @@ namespace Baekgyurok.Editor
 
         partial class RunDrawing
         {
-            void AirTop(int drop,int lean,int wind)
+            void AirTop(int wind)
             {
-                // Use the approved tunic and hands, including the different guard poses.
-                for(int y=20;y<=58;y++){
-                    int dx=RoundToInt(lean*Clamp01((51-y)/17f));
-                    for(int x=28;x<64;x++){
-                        if(y>=33 && y<=41 && x<(veteran?39-(y-36)*2:43-(y-36)))continue;
-                        if(y>41 && x<(veteran?32:34))continue;
-                        int pitch=RoundToInt((x+dx-48)*lean/95f);
-                        Copy(x,y,x+dx,y+drop+pitch);
-                    }
-                }
-                int root=44+lean;
+                DrawUpper();
+                int root=RoundToInt(chin.x)-4,previous=0;
                 for(int d=0;d<17;d++){
                     float f=d/16f;
-                    int y=34+drop+RoundToInt(f*(4-wind*.49f)+f*1.6f*Sin(d*.35f-phase*PI/2));
-                    Dot(root-d,y,veteran?2:23);
-                    if(d<14)Dot(root-d,y+1,veteran?1:24);
-                    if(d>2 && d<15)Dot(root-d,y+2+d/5,veteran?3:23);
+                    int y=RoundToInt(chin.y)-2+RoundToInt(f*(4-wind*.49f)+f*1.6f*Sin(d*.35f-phase*PI/2));
+                    Dot(root-d,y,veteran?21:23);
+                    if(d<14)Dot(root-d,y+1,veteran?16:24);
+                    if(veteran && d<12)Dot(root-d,y-1,10);
+                    if(d>2 && d<15){
+                        int strand=y+2+d/5;
+                        if(d>3){
+                            Stroke(root-d+1,previous,root-d,strand,0,veteran?10:23);
+                            // A two-pixel strand stays connected through the somersault.
+                            if(!veteran)Stroke(root-d+1,previous-1,root-d,strand-1,0,23);
+                        }else Stroke(root-d,y+1,root-d,strand,0,veteran?10:23);
+                        previous=strand;
+                    }
                 }
             }
 
             void AirFabric(int drop,int wind,int tuck)
             {
                 // The outer panels lift sooner than the heavy embroidered front panel.
+                int lastHemX=-1,lastHemY=0;
                 for(int x=10;x<=68;x++){
                     float back=Clamp01((43-x)/(veteran?28f:16f));
                     float front=Clamp01((x-52)/12f);
@@ -70,18 +71,32 @@ namespace Baekgyurok.Editor
                     if(sx<15 || sx>60)continue;
                     float tail=Clamp01((43-sx)/(veteran?26f:12f));
                     int offset=RoundToInt(tail*(wind+flutter*2)+front*wind*.45f);
-                    int start=sx<34 && veteran?48:53;
-                    int end=veteran?(sx<34?74:69):70;
+                    int start=sx<34 && veteran?53:59;
+                    int end=veteran?(sx<34?75:73):74;
+                    int hem=-1;
                     for(int y=start;y<=end;y++){
-                        if(!veteran && sx>51 && y<58)continue;
+                        if(!FabricPixel(sx,y) || (!veteran && sx>51 && y<65))continue;
                         float weight=veteran?Clamp01((43-sx)/9f):0;
-                        int lift=RoundToInt(offset*Lerp(Clamp01((y-50)/18f),1,weight)+tuck*Clamp01((y-54)/14f));
+                        int lift=RoundToInt(offset*Lerp(Clamp01((y-56)/15f),1,weight)+tuck*Clamp01((y-59)/13f));
                         int dest=y+drop-lift;
+                        if(!veteran && sx<43 && y>=67 && Pixel(sx,y).a!=0)hem=dest;
                         Copy(sx,y,x,dest);
-                        if(offset<0 && y>50 && y<65)Copy(sx,y,x,dest+1);
+                        if(offset<0 && y>55 && y<68)Copy(sx,y,x,dest+1);
+                    }
+                    // Keep the airborne white hem connected across fast changes of lift.
+                    if(hem>=0){
+                        if(lastHemX>=0 && x-lastHemX<=3 && Abs(hem-lastHemY)>1){
+                            Stroke(lastHemX,lastHemY-1,x,hem-1,1,2);
+                            Stroke(lastHemX,lastHemY,x,hem,0,14);
+                        }
+                        lastHemX=x;
+                        lastHemY=hem;
                     }
                 }
             }
+
+            // Share the compression and rebound with the sword grip.
+            public static int LandingDrop(int top,int frame)=>frame==0?Min(top-44,7):3;
 
             public Texture2D Air(string stage, int top, int near, int far, float angle)
             {
@@ -90,11 +105,12 @@ namespace Baekgyurok.Editor
                 bool fall=stage=="Fall";
                 bool apex=stage=="Apex";
                 int wave=new[]{0,1,0,-1}[phase%4];
-                int drop=land?top-44:flip?3:Clamp(top-44,0,4);
+                int drop=land?LandingDrop(top,phase):flip?3:Clamp(top-44,0,4);
                 if(stage=="Rise")drop=2-phase;
-                int lean=land?(phase==0?9:3):flip?7:fall?2:apex?4:6;
-                int wind=land?(phase==0?10:3):flip?8:fall?18+wave*2:apex?5+phase*4:phase;
+                int lean=land?(phase==0?7:3):flip?7:fall?2:apex?4:6;
+                int wind=land?(phase==0?10:3):flip?8:fall?15+wave*2:apex?6+phase*5:phase*2;
                 int tuck=land?drop/2:flip?9:apex?5:fall?3:4;
+                SetStance(drop,lean);
                 if(land){
                     DrawLeg(57,69+drop,55,81,60,81,false,83);
                     DrawLeg(44,69+drop,37,81,42,81,true,83);
@@ -112,7 +128,7 @@ namespace Baekgyurok.Editor
                     DrawLeg(43,68-phase,37-phase,77,40-phase,81,true,near-phase);
                 }
                 AirFabric(drop,wind,tuck);
-                AirTop(drop,lean,wind);
+                AirTop(wind);
                 var tex=new Texture2D(96,84,TextureFormat.RGBA32,false);
                 if(flip){
                     // Rotate the tucked pose about its centre of mass, without filtering.
@@ -120,13 +136,17 @@ namespace Baekgyurok.Editor
                     float cs=Cos(angle),sn=Sin(angle);
                     for(int y=0;y<84;y++)
                     for(int x=0;x<96;x++){
-                        int sx=48+RoundToInt((x-48)*cs+(y-51)*sn);
-                        int sy=49+RoundToInt((y-51)*cs-(x-48)*sn);
+                        int sx=48+RoundToInt((x-48)*cs+(y-55)*sn);
+                        int sy=55+RoundToInt((y-55)*cs-(x-48)*sn);
                         if(sx>=0 && sx<96 && sy>=0 && sy<84)
                             dst[(83-y)*96+x]=PixelAt(sx,sy);
                     }
+                    CleanBody(dst);
                     tex.SetPixels32(dst);
-                }else tex.SetPixels32(image);
+                }else{
+                    CleanBody(image);
+                    tex.SetPixels32(image);
+                }
                 tex.Apply();
                 return tex;
             }
@@ -140,7 +160,7 @@ namespace Baekgyurok.Editor
             var spin=AssetDatabase.LoadAssetAtPath<AnimationClip>(Ref+"Animations/FrontFlip.anim");
             var landing=AssetDatabase.LoadAssetAtPath<AnimationClip>(Ref+"Animations/Land.anim");
             foreach(string name in new[]{"Gangrim","Ihyeon"}){
-                var tex=Read(Base+"Art/FestivalSturdy/"+name+"_Idle64_01.png");
+                var tex=Read(Base+"Art/TeamIdle56/"+name+"_Idle56_01.png");
                 var pixels=tex.GetPixels32();
                 UnityEngine.Object.DestroyImmediate(tex);
                 var ctrl=AssetDatabase.LoadAssetAtPath<AnimatorController>(Out+name+"Idle.controller");

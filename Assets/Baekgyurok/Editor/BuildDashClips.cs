@@ -9,7 +9,7 @@ using static UnityEngine.Mathf;
 
 namespace Baekgyurok.Editor
 {
-    public static partial class BuildIdleLab
+    public static partial class BuildTrainingLab
     {
         partial class RunDrawing
         {
@@ -18,6 +18,7 @@ namespace Baekgyurok.Editor
                 bool blur=phase>=1 && phase<=4;
                 int drop=RoundToInt(headDrop*1.16f);
                 int lean=Clamp(reach+headDrop/2,4,21);
+                SetStance(drop,lean);
                 if(blur){
                     DrawLeg(58,70,50,77,55,80,false,footFar);
                     DrawLeg(37,72,25,81,30,81,true,foot);
@@ -26,7 +27,7 @@ namespace Baekgyurok.Editor
                     DrawLeg(42,70,35,81,40,81,true,foot);
                 }
                 AirFabric(drop,blur?14:5,blur?6:4);
-                AirTop(drop,lean,blur?12:6);
+                AirTop(blur?12:6);
                 if(blur){
                     // Sweep the trailing edge into ink; the hat remains legible.
                     int strength=phase==1 || phase==4 ? 1 : 2;
@@ -42,16 +43,16 @@ namespace Baekgyurok.Editor
                             if(strength==2 || x<50)
                                 Dot(x,y,trim && light>235?(veteran?23:24):ink);
                         }
-                        if(start==96 || y<45 || y>78)continue;
+                        if(start==96 || y<51 || y>78)continue;
                         int length=(y*17+phase*7)%11;
                         if((y+phase)%5==0)length+=12;
                         for(int step=1;step<=length*strength/2;step++)
                             if(start-step>1)Dot(start-step,y,step==length?3:0);
                     }
-                    int end=(veteran?49:51)+lean;
-                    int eye=32+drop+RoundToInt((end-48)*lean/95f);
+                    int end=RoundToInt(chin.x)+3;
+                    int eye=RoundToInt(chin.y)-3;
                     // Pick out the leading rim against dark festival stalls.
-                    for(int y=20+drop-3;y<=eye+6;y++){
+                    for(int y=28+drop-3;y<=eye+6;y++){
                         for(int x=90;x>=end-10;x--){
                             if(PixelAt(x,y).a==0)continue;
                             Dot(x,y,y<eye?11:6);
@@ -63,6 +64,7 @@ namespace Baekgyurok.Editor
                         Dot(end-x,eye,x<2?21:x<5?(veteran?18:26):veteran?23:24);
                 }
                 var t=new Texture2D(96,84,TextureFormat.RGBA32,false);
+                CleanBody(image);
                 t.SetPixels32(image);
                 t.Apply();
                 return t;
@@ -136,11 +138,11 @@ namespace Baekgyurok.Editor
             var bind=AnimationUtility.GetObjectReferenceCurveBindings(src).Single(b=>b.propertyName=="m_Sprite");
             int[] poses={2,3,4,5,4,6};
             foreach(string name in new[]{"Gangrim","Ihyeon"}){
-                var tex=Read(Base+"Art/FestivalSturdy/"+name+"_Idle64_01.png");
+                var tex=Read(Base+"Art/TeamIdle56/"+name+"_Idle56_01.png");
                 var pixels=tex.GetPixels32();
                 UnityEngine.Object.DestroyImmediate(tex);
                 var keys=new ObjectReferenceKeyframe[poses.Length];
-                float rate=keys.Length/IdlePlayground.DashTime;
+                float rate=keys.Length/TrainingPlayground.DashTime;
                 int standingTop=Part("Dash","Head",1).top;
                 for(int k=0;k<keys.Length;k++){
                     int f=poses[k];
@@ -159,7 +161,7 @@ namespace Baekgyurok.Editor
                 AnimationUtility.SetObjectReferenceCurve(clip,bind,keys);
                 var settings=AnimationUtility.GetAnimationClipSettings(clip);
                 settings.loopTime=false;
-                settings.stopTime=IdlePlayground.DashTime;
+                settings.stopTime=TrainingPlayground.DashTime;
                 AnimationUtility.SetAnimationClipSettings(clip,settings);
                 var ctrl=AssetDatabase.LoadAssetAtPath<AnimatorController>(Out+name+"Idle.controller");
                 var sm=ctrl.layers[0].stateMachine;
@@ -169,7 +171,7 @@ namespace Baekgyurok.Editor
                 EditorUtility.SetDirty(ctrl);
             }
             var scene=EditorSceneManager.OpenScene(ScenePath);
-            var rig=UnityEngine.Object.FindFirstObjectByType<IdlePlayground>();
+            var rig=UnityEngine.Object.FindFirstObjectByType<TrainingPlayground>();
             rig.dashSmoke=Enumerable.Range(0,11).Select(k=>Save(SmokeFrame(k),"ShadeSmoke_"+(k+1).ToString("00"))).ToArray();
             rig.dashDust=Enumerable.Range(1,7).Select(Dust).ToArray();
             EditorUtility.SetDirty(rig);

@@ -6,9 +6,10 @@ namespace Baekgyurok.Editor
     public sealed class FestivalIdlePreview : EditorWindow
     {
         const string Root = "Assets/Baekgyurok/Art/";
-        static readonly string[] Styles = { "기본", "강조색", "강조색 · 다부진 체형" };
-        static readonly string[] Folders = { "FestivalIdle/", "FestivalAccent/", "FestivalSturdy/" };
-        int style = 2;
+        static readonly string[] Styles = { "기본", "강조색", "강조색 · 다부진 체형", "C안 · 56px", "팀 대기 · 56px" };
+        static readonly string[] Folders = { "FestivalIdle/", "FestivalAccent/", "FestivalSturdy/", "Festival56/", "TeamIdle56/" };
+        const int Approved = 4;
+        int style = Approved;
         bool markers = true;
         Color first = new Color32(255, 186, 82, 255);
         Color second = new Color32(96, 229, 255, 255);
@@ -17,6 +18,7 @@ namespace Baekgyurok.Editor
         static void Open()
         {
             var window = GetWindow<FestivalIdlePreview>("전야제 대기 자세");
+            window.style = Approved;
             window.minSize = new Vector2(480, 340);
         }
 
@@ -45,14 +47,16 @@ namespace Baekgyurok.Editor
         void DrawPlayer(string namePrefix, float x, float s, Color color)
         {
             string folder = Folders[style];
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + folder + namePrefix + "_Idle64_01.png");
+            string suffix = style >= 3 ? "_Idle56_01.png" : "_Idle64_01.png";
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + folder + namePrefix + suffix);
             if (!tex) return;
             GUI.DrawTexture(new Rect(x - 48 * s, 24 - 2 * s, 96 * s, 84 * s), tex);
             if (!markers) return;
+            int offset = style >= 3 ? 8 : 0;
             for (int i = 0; i < 5; i++)
-                EditorGUI.DrawRect(new Rect(x - (5-i)*s, 24 + (6+i)*s, (11-2*i)*s, 3*s), Color.black);
+                EditorGUI.DrawRect(new Rect(x - (5-i)*s, 24 + (6+offset+i)*s, (11-2*i)*s, 3*s), Color.black);
             for (int i = 0; i < 4; i++)
-                EditorGUI.DrawRect(new Rect(x - (4-i)*s, 24 + (7+i)*s, (9-2*i)*s, s), color);
+                EditorGUI.DrawRect(new Rect(x - (4-i)*s, 24 + (7+offset+i)*s, (9-2*i)*s, s), color);
         }
     }
 }
