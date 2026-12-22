@@ -194,7 +194,7 @@ namespace Baekgyurok.Editor
             var keys=AnimationUtility.GetObjectReferenceCurve(src,binding);
             if(keys.Length!=7 || src.frameRate!=10) throw new Exception("Unexpected source idle");
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var rig=new GameObject("Local controls").AddComponent<TrainingPlayground>();
+            var rig=new GameObject("Training controls", typeof(Fusion.NetworkObject)).AddComponent<TrainingPlayground>();
             rig.view=new GameObject("Main Camera").AddComponent<Camera>();
             rig.view.tag="MainCamera";
             rig.view.orthographic=true;

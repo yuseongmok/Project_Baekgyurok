@@ -11,7 +11,7 @@ namespace Baekgyurok
     public struct PlayerCommand : INetworkInput
     {
         public int Direction;
-        public NetworkBool Jump, Hold, Dash;
+        public NetworkBool Jump, Hold, Dash, Attack, Reset;
     }
 
     public sealed class RoomSession : MonoBehaviour
@@ -80,7 +80,7 @@ namespace Baekgyurok
                 {
                     var scenes = new NetworkSceneInfo();
                     scenes.AddSceneRef(SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(
-                        "Assets/Scenes/BaekgyurokIdle.unity")), LoadSceneMode.Single);
+                        "Assets/Scenes/BaekgyurokTraining.unity")), LoadSceneMode.Single);
                     args.Scene = scenes;
                 }
                 var result = await runner.StartGame(args);
@@ -109,13 +109,15 @@ namespace Baekgyurok
             pending.Hold = keys.spaceKey.isPressed;
             if (keys.spaceKey.wasPressedThisFrame) pending.Jump = true;
             if (keys.shiftKey.wasPressedThisFrame) pending.Dash = true;
+            if (keys.aKey.wasPressedThisFrame) pending.Attack = true;
+            if (Host && keys.rKey.wasPressedThisFrame) pending.Reset = true;
             if (keys.escapeKey.wasPressedThisFrame) Leave();
         }
 
         void SendInput(NetworkRunner source, NetworkInput input)
         {
             input.Set(pending);
-            pending.Jump = pending.Dash = false;
+            pending.Jump = pending.Dash = pending.Attack = pending.Reset = false;
         }
 
         async void Disconnected(NetworkRunner source, ShutdownReason reason)
