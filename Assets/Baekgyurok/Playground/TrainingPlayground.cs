@@ -12,8 +12,9 @@ namespace Baekgyurok.Playground
         public Camera view;
         public Sprite[] dashSmoke;
         public Sprite[] dashDust;
-        public Texture2D[] hwando;
+        public Texture2D[] hwando,drawCut,windStrike,flameRush;
         public Texture2D[] yukmo;
+        public Texture2D[] jukjang,mokgung,hosinbu,eunjangdo;
         HwandoTraining training;
         public float speed = 5, jump = 9, gravity = 26, dashSpeed = 14;
         const float Floor = -3.25f;
@@ -44,7 +45,7 @@ namespace Baekgyurok.Playground
         void Awake()
         {
             if(hwando?.Length==2 && hwando[0] && hwando[1])
-                training=new HwandoTraining(transform,actors,hwando,Floor,yukmo);
+                training=new HwandoTraining(transform,actors,hwando,Floor,yukmo,jukjang,mokgung,hosinbu,eunjangdo,drawCut,windStrike,flameRush);
             for (int i=0; i<2; i++)
             {
                 animators[i]=actors[i].GetComponent<Animator>();
@@ -59,6 +60,10 @@ namespace Baekgyurok.Playground
         [Networked] public HwandoTraining.Impact RightHit { get; set; }
 
         [Networked] public Vector4 PickupPositions { get; set; }
+        [Networked] public Vector2 SpearPositions { get; set; }
+        [Networked] public Vector2 BowPositions { get; set; }
+        [Networked] public Vector2 CharmPositions { get; set; }
+        [Networked] public Vector2 KnifePositions { get; set; }
 
         int selected;
         bool showHelp = true;
@@ -90,6 +95,10 @@ namespace Baekgyurok.Playground
                 Gangrim=Initial(0);
                 Ihyeon=Initial(1);
                 PickupPositions=HwandoTraining.InitialPickups;
+                SpearPositions=HwandoTraining.InitialSpears;
+                BowPositions=HwandoTraining.InitialBows;
+                CharmPositions=HwandoTraining.InitialCharms;
+                KnifePositions=HwandoTraining.InitialKnives;
             }
             else Runner.SetIsSimulated(Object,true);
         }
@@ -120,6 +129,10 @@ namespace Baekgyurok.Playground
                     Gangrim=Initial(0);
                     Ihyeon=Initial(1);
                     PickupPositions=HwandoTraining.InitialPickups;
+                    SpearPositions=HwandoTraining.InitialSpears;
+                    BowPositions=HwandoTraining.InitialBows;
+                    CharmPositions=HwandoTraining.InitialCharms;
+                    KnifePositions=HwandoTraining.InitialKnives;
                     LeftHit=RightHit=default;
                     return;
                 }
@@ -132,7 +145,16 @@ namespace Baekgyurok.Playground
                 Simulate(1,guest,dt);
                 Ihyeon=state[1];
             }
+            // A ward cast by the guest can also change the host's shield this tick.
+            if(HasStateAuthority){
+                state[0].combat=training.combat[0];
+                Gangrim=state[0];
+            }
             PickupPositions=training.pickupPositions;
+            SpearPositions=training.spearPositions;
+            BowPositions=training.bowPositions;
+            CharmPositions=training.charmPositions;
+            KnifePositions=training.knifePositions;
             LeftHit=training.impacts[0];
             RightHit=training.impacts[1];
         }
@@ -143,6 +165,10 @@ namespace Baekgyurok.Playground
             state[1]=Ihyeon;
             for (int i=0;i<2;i++) training.combat[i]=state[i].combat;
             training.pickupPositions=PickupPositions;
+            training.spearPositions=SpearPositions;
+            training.bowPositions=BowPositions;
+            training.charmPositions=CharmPositions;
+            training.knifePositions=KnifePositions;
             training.impacts[0]=LeftHit;
             training.impacts[1]=RightHit;
         }
@@ -164,7 +190,12 @@ namespace Baekgyurok.Playground
         public void ResetActors()
         {
             if (online) return;
+            training?.ClearTrails();
             if(training!=null) training.pickupPositions=HwandoTraining.InitialPickups;
+            if(training!=null) training.spearPositions=HwandoTraining.InitialSpears;
+            if(training!=null) training.bowPositions=HwandoTraining.InitialBows;
+            if(training!=null) training.charmPositions=HwandoTraining.InitialCharms;
+            if(training!=null) training.knifePositions=HwandoTraining.InitialKnives;
             for (int i=0; i<2; i++)
             {
                 state[i]=Initial(i);
@@ -209,6 +240,7 @@ namespace Baekgyurok.Playground
                     input.Hold=key.isPressed;
                     input.Dash=(main?k.shiftKey:k.uKey).wasPressedThisFrame;
                     input.Drop=main && k.bKey.wasPressedThisFrame;
+                    input.Skill=(main?k.sKey:k.oKey).wasPressedThisFrame;
                     input.Attack=(main?k.aKey:k.kKey).wasPressedThisFrame;
                 }
                 Simulate(i,input,dt);
@@ -226,10 +258,27 @@ namespace Baekgyurok.Playground
                     training.Drop(i,m.x);
                     attack=false;
                 }
-                if(m.dash<=0 && (dash && m.charges>0 || press && m.jumps<2)) training.Cancel(i);
+                if(training.Attacking(i)){
+                    press=false;
+                    if(dash && m.dash<=0 && m.charges>0)training.Cancel(i);
+                }
                 if(training.Paused(i,dt,attack,dir)){
                     m.combat=training.combat[i];
                     return;
+                }
+                if(training.StepSkill(i,input.Skill && !input.Drop && !dash && !press && m.dash<=0,
+                    dir,ref m.facing,ref m.x,Limit,dt,m.y)){
+                    dir=0;
+                    dash=press=attack=false;
+                    if(training.PoisonVolley(i)){
+                        hold=true;
+                        if(training.combat[i].clock<=dt){
+                            m.vy=7.7f;
+                            m.jumps=Mathf.Max(1,m.jumps);
+                            m.airTime=m.landing=0;
+                        }
+                    }
+                    if(m.y>0 && training.WindStrike(i))m.vy=Mathf.Min(m.vy,-24f);
                 }
                 if(training.Diving(i)){
                     dir=0;
@@ -279,7 +328,8 @@ namespace Baekgyurok.Playground
             float distance=burst*(1.55f-.55f*(2*elapsed+burst)/DashTime);
             m.x=Mathf.Clamp(m.x+m.facing*dashSpeed*distance+dir*speed*dt,-Limit,Limit);
             if (!hold && m.vy>0) m.vy=Mathf.Min(m.vy,jump*.5f);
-            m.vy-=gravity*dt;
+            if(m.y>0 && training!=null && (training.DrawGlide(i) || training.FlameGlide(i) || training.WardGlide(i) || training.BoltGlide(i)))m.vy=0;
+            else m.vy-=gravity*dt;
             m.y+=m.vy*dt;
             if (m.y<=0)
             {
@@ -349,9 +399,19 @@ namespace Baekgyurok.Playground
             markers[i].localPosition=new Vector3(overlap ? (i==0 ? -.22f:.22f):0,MarkerHeight,0);
         }
 
+        Vector3 appliedKick;
+        void OnDisable(){
+            if(view)view.transform.position-=appliedKick;
+            appliedKick=Vector3.zero;
+        }
+
         void LateUpdate()
         {
             training?.Sync();
+            training?.RenderTrails(Time.deltaTime);
+            var kick=training?.ImpactKick()??Vector3.zero;
+            view.transform.position+=kick-appliedKick;
+            appliedKick=kick;
             // Keep a 16:9 playfield without cropping either end of the floor.
             float ratio=(float)Screen.width/Mathf.Max(1,Screen.height)*9/16;
             view.rect=ratio>1 ? new Rect((1-1/ratio)/2,0,1/ratio,1) : new Rect(0,(1-ratio)/2,1,ratio);
@@ -383,14 +443,14 @@ namespace Baekgyurok.Playground
                         }
                         GUI.Box(new Rect(290,78,320,40),"게스트가 방을 나갔습니다.",noticeStyle);
                     }
-                    training?.Hints(selected,view,true);
+                    training?.Hints(selected,view,state,true);
                 }
                 GUI.matrix=old;
                 return;
             }
             string main=selected==0 ? "1P Gangrim" : "2P Ihyeon";
             GUI.Label(new Rect(24,16,854,24),$"{main}   Arrows / Space / Shift / A     |     Other   J L / I / U / K     |     Tab  Swap     R  Reset     H  Hide      |      Dash   1P {state[0].charges}/2    2P {state[1].charges}/2");
-            training?.Hints(selected,view);
+            training?.Hints(selected,view,state);
             GUI.matrix=old;
         }
         void OnDestroy()

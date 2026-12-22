@@ -47,10 +47,12 @@ namespace Baekgyurok.Editor
                 }
             }
 
-            public static void BakeMovement(Texture2D atlas,string name,Color32[] pixels,bool club=false)
+            public static void BakeMovement(Texture2D atlas,string name,Color32[] pixels,bool club=false,bool spear=false,bool bow=false,bool charm=false,bool knife=false)
             {
-                var body=SwordBase(name,pixels,true);
+                var body=knife?KnifeBody(name,pixels):charm?CharmBody(name,pixels):bow?BowBody(name,pixels):spear?SpearBody(name,pixels,55):SwordBase(name,pixels,true);
                 var runningBody=SwordBase(name,pixels,false);
+                var sprint=knife||charm||bow?body:spear?SpearBody(name,pixels,51):null;
+                var dashBody=spear?SpearBody(name,pixels,49):null;
                 int[] bottoms=new int[8];
                 for(int k=0;k<8;k++)bottoms[k]=Part("Run","RightLeg",k+1).bottom;
                 int slot=40;
@@ -59,6 +61,7 @@ namespace Baekgyurok.Editor
                     string state=action.name;
                     int angle;
                     bool smoke=false;
+                    float spin=0;
                     Texture2D frame;
                     var pose=new RunDrawing(name,body,k,46);
                     if(state=="Idle"){
@@ -69,12 +72,16 @@ namespace Baekgyurok.Editor
                         angle=new[]{-22,-22,-23,-24,-23,-22,-21}[k];
                     }else if(state=="Run"){
                         int head=Part("Run","Head",k+1).top;
-                        pose=new RunDrawing(name,runningBody,k,head);
+                        pose=new RunDrawing(name,spear||bow||charm||knife?sprint:runningBody,k,head);
                         pose.club=club;
                         pose.bottomPadding=HwandoTraining.BottomPadding(slot);
-                        frame=pose.Draw(bottoms,true);
+                        frame=pose.Draw(bottoms,!spear&&!bow&&!charm&&!knife);
                         Object.DestroyImmediate(frame);
-                        for(int n=0;n<pose.image.Length;n++)
+                        if(knife)pose.CarryKnife(0,false);
+                        else if(charm)pose.CarryCharm(0,false);
+                        else if(bow)pose.CarryBow(0,false);
+                        else if(spear)pose.CarrySpear(51,0,false);
+                        else for(int n=0;n<pose.image.Length;n++)
                             pose.cell[n%96+24+(pose.bottomPadding+n/96)*144]=pose.image[n];
                         atlas.SetPixels32(slot%8*144,slot/8*128,144,128,pose.SealGrip());
                         slot++;
@@ -84,18 +91,18 @@ namespace Baekgyurok.Editor
                         var head=Part("Dash","Head",index);
                         int drop=head.top-Part("Dash","Head",1).top;
                         int reach=RoundToInt(head.center.x-47);
-                        pose=new RunDrawing(name,body,k,46+drop);
+                        pose=new RunDrawing(name,spear?dashBody:body,k,46+drop);
                         frame=pose.DashPose(drop,reach,Part("Dash","RightLeg",index).bottom,
                             Part("Dash","LeftLeg",index).bottom);
 
-                        angle=new[]{-166,-176,-178,-178,-175,-161}[k];
+                        // Lift the trailing edge enough to clear the floor during the low dash.
+                        angle=new[]{179,169,166,166,169,178}[k];
                         smoke=k>=1 && k<=4;
                     }else{
                         bool roll=state=="DoubleJump",land=state=="Land";
                         string clip=roll?"FrontFlip":land?"Land":"Jump";
                         int f=roll?k+5:land?k+1:state=="Rise"?1:state=="Apex"?2:3;
                         var head=Part(clip,"Head",f);
-                        float spin=0;
                         if(roll){
                             var axis=head.center-Part(clip,"Torso",f).center;
                             spin=Atan2(axis.x,-axis.y)-.4f;
@@ -112,11 +119,19 @@ namespace Baekgyurok.Editor
                     }
                     pose.club=club;
                     int x=RoundToInt(pose.grip.x),y=RoundToInt(pose.grip.y);
+                    if(state=="Dash" && k==1 && !club && !spear && !bow && !knife && !charm)y--;
                     // Read the posed body, including the somersault transform and dash shading.
                     frame.GetPixels32().CopyTo(pose.image,0);
                     Object.DestroyImmediate(frame);
                     pose.bottomPadding=HwandoTraining.BottomPadding(slot);
-                    atlas.SetPixels32(slot%8*144,slot/8*128,144,128,pose.FinishSword(x,y,angle,true,smoke));
+                    if(spear || bow || charm || knife){
+                        if(state=="Idle")pose.belt.y+=y-60;
+                        if(knife)pose.CarryKnife(spin,smoke,state=="Dash");
+                        else if(charm)pose.CarryCharm(spin,smoke);
+                        else if(bow)pose.CarryBow(spin,smoke);
+                        else pose.CarrySpear(state=="Dash"?49:55,spin,smoke);
+                        atlas.SetPixels32(slot%8*144,slot/8*128,144,128,pose.SealGrip());
+                    }else atlas.SetPixels32(slot%8*144,slot/8*128,144,128,pose.FinishSword(x,y,angle,true,smoke));
                     slot++;
                 }
             }

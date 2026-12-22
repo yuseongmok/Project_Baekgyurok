@@ -251,11 +251,29 @@ namespace Baekgyurok.Editor
                 TurnHead(x,y+1,yaw,wind);
                 if(front)SwordArm();else SpareArm();
                 CleanBody(image);
-                if(effects && club)ClubWake(track,k);
+                if(drawCut || windStrike){
+                    FinishSword(hand,h,swordAngle,!front);
+                    return cell;
+                }
+                if(knife){
+                    RenderKnife(new Vector2(hand,h),P(7)*Deg2Rad,k,false);
+                    return cell;
+                }
+                if(charm){
+                    RenderCharm(new Vector2(hand,h),P(7)*Deg2Rad,k,false);
+                    return cell;
+                }
+                if(bow){
+                    RenderBow(new Vector2(hand,h),new Vector2(free,fy),P(7)*Deg2Rad,k,false);
+                    return cell;
+                }
+                if(spear){
+                    RenderSpear(new Vector2(hand,h),new Vector2(free,fy),m,k,false);
+                    return cell;
+                }
                 if(effects && !club)Wake(track,m,k,false);
                 FinishSword(hand,h,swordAngle,!front);
                 if(effects && !club)Wake(track,m,k,true);
-                if(effects && club)ClubImpact(m,k,hand,h);
                 return cell;
             }
 

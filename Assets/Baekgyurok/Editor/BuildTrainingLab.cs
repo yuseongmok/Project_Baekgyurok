@@ -19,6 +19,13 @@ namespace Baekgyurok.Editor
         public static void Build56()
         {
             BuildClub();
+            BuildSpear();
+            BuildBow();
+            BuildCharm();
+            BuildKnife();
+            BuildDrawCut();
+            BuildWindStrike();
+            BuildFlameRush();
             Build();
             BuildRuns();
             BuildAir();
@@ -207,8 +214,15 @@ namespace Baekgyurok.Editor
             Make("Festival - concept backdrop",Save(bg,"Festival",bg.width/20f),-10).transform.position=new Vector3(0,-5.625f,0);
             var pointer=Marker();
             rig.actors=new SpriteRenderer[2];
+            rig.flameRush=new Texture2D[2];
+            rig.windStrike=new Texture2D[2];
+            rig.drawCut=new Texture2D[2];
             rig.hwando=new Texture2D[2];
             rig.yukmo=new Texture2D[2];
+            rig.eunjangdo=new Texture2D[2];
+            rig.hosinbu=new Texture2D[2];
+            rig.mokgung=new Texture2D[2];
+            rig.jukjang=new Texture2D[2];
             rig.markers=new Transform[2];
             for(int i=0;i<2;i++)
             {
@@ -232,8 +246,15 @@ namespace Baekgyurok.Editor
                     ctrl.AddMotion(clip);
                 }
                 var actor=rig.actors[i]=Make(n,(Sprite)keys[0].value,2);
+                rig.flameRush[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(FlameFolder+n+".png");
+                rig.windStrike[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(WindFolder+n+".png");
+                rig.drawCut[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(DrawCutFolder+n+".png");
                 rig.hwando[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(SwordFolder+n+".png");
                 rig.yukmo[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(ClubFolder+n+".png");
+                rig.eunjangdo[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(KnifeFolder+n+".png");
+                rig.hosinbu[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(CharmFolder+n+".png");
+                rig.mokgung[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(BowFolder+n+".png");
+                rig.jukjang[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(SpearFolder+n+".png");
                 actor.transform.position=new Vector3(i==0?-1.75f:1.75f,-3.25f,0);
                 actor.gameObject.AddComponent<Animator>().runtimeAnimatorController=ctrl;
                 var mark=Make("P"+(i+1),pointer,5,actor.transform);

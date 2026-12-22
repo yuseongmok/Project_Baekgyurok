@@ -52,17 +52,26 @@ namespace Baekgyurok.Editor
                 for(int j=-extent;j<=extent;j++){
                     float u=i*c+j*s,v=j*c-i*s;
                     if(u< -11 || u>shape.length)continue;
-                    float d=Abs(v-Pow(Clamp01((u/shape.length-.38f)/.62f),2)*shape.curve);
+                    float cross=v-Pow(Clamp01((u/shape.length-.38f)/.62f),2)*shape.curve;
+                    float d=Abs(cross);
                     int color=-1;
-                    if(u<2 && d<2.2f)color=d>1.3f?0:u< -9?18:(int)u%2==0?7:2;
-                    if(u>=2 && d<Min(shape.width,(shape.length+1-u)*.47f))
-                        color=d>shape.width-.8f?0:v<0?11:21;
+                    if(u<2 && d<2.1f)color=d>1.25f?0:v>0?23:1;
+                    float ring=Sqrt((u+9)*(u+9)+v*v);
+                    if(u< -6.8f && ring<=2.5f)color=ring<1f?0:v>0?18:13;
+                    if(u>=2){
+                        float w=Min(shape.width+.18f,(shape.length+1-u)*.61f);
+                        if(d<w)color=d>w-.88f && w>1?0:cross<.42f?21:11;
+                        if(u<6 && d<w-.8f)color=v>0?18:12;
+                        if(u>=6 && u<shape.length*.64f && cross>.47f && cross<w-.88f)
+                            color=u<8?13:4;
+                    }
                     if(brightEdge && u>6 && u<=shape.length){
                         float halo=Sin(PI*(u-6)/(shape.length-6));
                         if(d<shape.width+1.9f*halo)
                             color=d<1.8f+halo?HwandoFx.Edge:HwandoFx.Glow;
                     }
-                    if(Abs(u-2)<1.6f && Abs(v)<5)color=Abs(v)>4?0:u>2?18:12;
+                    float guard=Abs(u-2-.065f*v*v);
+                    if(guard<1.85f && Abs(v)<5)color=guard>1.2f?0:Abs(v)<1?23:v>0?18:13;
                     if(color>=0)Ink(x+i,y+j,smoke?(d>1?0:u>28?HwandoFx.Rim:2):color);
                 }
             }

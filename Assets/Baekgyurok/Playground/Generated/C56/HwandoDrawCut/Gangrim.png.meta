@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: dc65a7c23af5470469fa5b24ad7d25b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2989374573452835849
+    second: Gangrim_0
+  - first:
+      213: 4435734842049444365
+    second: Gangrim_1
+  - first:
+      213: -1368924052794295272
+    second: Gangrim_2
+  - first:
+      213: 8546266560112311003
+    second: Gangrim_3
+  - first:
+      213: -1108567795212770655
+    second: Gangrim_4
+  - first:
+      213: 4997128680219606849
+    second: Gangrim_5
+  - first:
+      213: -8628080357504056322
+    second: Gangrim_6
+  - first:
+      213: 7557258980053160989
+    second: Gangrim_7
+  - first:
+      213: 3989674814926692036
+    second: Gangrim_8
+  - first:
+      213: 4993811588691164441
+    second: Gangrim_9
+  - first:
+      213: 8766038306784344884
+    second: Gangrim_10
+  - first:
+      213: -266346176579617451
+    second: Gangrim_11
+  - first:
+      213: -3975173201236943043
+    second: Gangrim_12
+  - first:
+      213: -5307162408756874504
+    second: Gangrim_13
+  - first:
+      213: -2629833847193985836
+    second: Gangrim_14
+  - first:
+      213: -7046200178618283506
+    second: Gangrim_15
+  - first:
+      213: 5628100913090312920
+    second: Gangrim_16
+  - first:
+      213: 7657749290201902352
+    second: Gangrim_17
+  - first:
+      213: 1110870302531766637
+    second: Gangrim_18
+  - first:
+      213: 2153843978801297293
+    second: Gangrim_19
+  - first:
+      213: -820619606701742884
+    second: Gangrim_20
+  - first:
+      213: 6082819612704133062
+    second: Gangrim_21
+  - first:
+      213: -6388423994421135510
+    second: Gangrim_22
+  - first:
+      213: -390210162930206835
+    second: Gangrim_23
+  - first:
+      213: 9095911275099887417
+    second: Gangrim_24
+  - first:
+      213: 7320697960258756256
+    second: Gangrim_25
+  - first:
+      213: -5257953077922854528
+    second: Gangrim_26
+  - first:
+      213: -2099347867227814186
+    second: Gangrim_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gangrim_0
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 655
+        width: 82
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f342c0f9ab9386d0800000000000000
+      internalID: -2989374573452835849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_1
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 655
+        width: 83
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a3e2a5655ee8d30800000000000000
+      internalID: 4435734842049444365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_2
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 655
+        width: 79
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c35bca3da900de0800000000000000
+      internalID: -1368924052794295272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_3
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 655
+        width: 77
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda3b4708207a9670800000000000000
+      internalID: 8546266560112311003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_4
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 527
+        width: 97
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2a7e4b6739d90f0800000000000000
+      internalID: -1108567795212770655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 527
+        width: 92
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ff7690f0e595540800000000000000
+      internalID: 4997128680219606849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_6
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 527
+        width: 85
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3027dd0a6e24880800000000000000
+      internalID: -8628080357504056322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_7
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 527
+        width: 81
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1413b59007c0e860800000000000000
+      internalID: 7557258980053160989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_8
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 399
+        width: 76
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce17012b1c2e5730800000000000000
+      internalID: 3989674814926692036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_9
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 399
+        width: 52
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d7a2b7e259d4540800000000000000
+      internalID: 4993811588691164441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_10
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 399
+        width: 61
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43bf853456937a970800000000000000
+      internalID: 8766038306784344884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_11
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 399
+        width: 61
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d30b5409fbd4cf0800000000000000
+      internalID: -266346176579617451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_12
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 271
+        width: 146
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f9e9be80955d8c0800000000000000
+      internalID: -3975173201236943043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_13
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 299
+        width: 80
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f27db468eb2956b0800000000000000
+      internalID: -5307162408756874504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_14
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 299
+        width: 48
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc14b7ac04f08bd0800000000000000
+      internalID: -2629833847193985836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_15
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 271
+        width: 113
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ac929154ed63e90800000000000000
+      internalID: -7046200178618283506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_16
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 271
+        width: 79
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dabcc426f70b1e40800000000000000
+      internalID: 5628100913090312920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_17
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 271
+        width: 77
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01deb7d286ac54a60800000000000000
+      internalID: 7657749290201902352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_18
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 274
+        width: 69
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69cfed87aa9a6f00800000000000000
+      internalID: 1110870302531766637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_19
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 274
+        width: 37
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87b01aefadf3ed10800000000000000
+      internalID: 2153843978801297293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_20
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 143
+        width: 181
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd462d6c0d29c94f0800000000000000
+      internalID: -820619606701742884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_21
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 143
+        width: 201
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf4208a5348a6450800000000000000
+      internalID: 6082819612704133062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_22
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 143
+        width: 198
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6732f17932c757a0800000000000000
+      internalID: -6388423994421135510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_23
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 143
+        width: 172
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d873cca9ce1b59af0800000000000000
+      internalID: -390210162930206835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_24
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 15
+        width: 76
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9379ccccc1b2b3e70800000000000000
+      internalID: 9095911275099887417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_25
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 15
+        width: 52
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae56251208589560800000000000000
+      internalID: 7320697960258756256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_26
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 15
+        width: 61
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0898cb0988ff707b0800000000000000
+      internalID: -5257953077922854528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gangrim_27
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 15
+        width: 82
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d689e1dc3e9dd2e0800000000000000
+      internalID: -2099347867227814186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gangrim_0: -2989374573452835849
+      Gangrim_1: 4435734842049444365
+      Gangrim_10: 8766038306784344884
+      Gangrim_11: -266346176579617451
+      Gangrim_12: -3975173201236943043
+      Gangrim_13: -5307162408756874504
+      Gangrim_14: -2629833847193985836
+      Gangrim_15: -7046200178618283506
+      Gangrim_16: 5628100913090312920
+      Gangrim_17: 7657749290201902352
+      Gangrim_18: 1110870302531766637
+      Gangrim_19: 2153843978801297293
+      Gangrim_2: -1368924052794295272
+      Gangrim_20: -820619606701742884
+      Gangrim_21: 6082819612704133062
+      Gangrim_22: -6388423994421135510
+      Gangrim_23: -390210162930206835
+      Gangrim_24: 9095911275099887417
+      Gangrim_25: 7320697960258756256
+      Gangrim_26: -5257953077922854528
+      Gangrim_27: -2099347867227814186
+      Gangrim_3: 8546266560112311003
+      Gangrim_4: -1108567795212770655
+      Gangrim_5: 4997128680219606849
+      Gangrim_6: -8628080357504056322
+      Gangrim_7: 7557258980053160989
+      Gangrim_8: 3989674814926692036
+      Gangrim_9: 4993811588691164441
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

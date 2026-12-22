@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: a2b0ca5bb3df7a34384f34ee3ec5bc5b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1566491984830768515
+    second: Ihyeon_0
+  - first:
+      213: 8046546932833903465
+    second: Ihyeon_1
+  - first:
+      213: 2055287490355643544
+    second: Ihyeon_2
+  - first:
+      213: 621185171605604084
+    second: Ihyeon_3
+  - first:
+      213: -5729321867016656443
+    second: Ihyeon_4
+  - first:
+      213: -7689742410168124062
+    second: Ihyeon_5
+  - first:
+      213: -7206419704504199027
+    second: Ihyeon_6
+  - first:
+      213: -5414731275096310827
+    second: Ihyeon_7
+  - first:
+      213: -605074717218584947
+    second: Ihyeon_8
+  - first:
+      213: -3552849090028952186
+    second: Ihyeon_9
+  - first:
+      213: 2203961490826625107
+    second: Ihyeon_10
+  - first:
+      213: -6092540762839572937
+    second: Ihyeon_11
+  - first:
+      213: -431903279220101475
+    second: Ihyeon_12
+  - first:
+      213: -980247372304689016
+    second: Ihyeon_13
+  - first:
+      213: 1940349507285819384
+    second: Ihyeon_14
+  - first:
+      213: 4636752223567191292
+    second: Ihyeon_15
+  - first:
+      213: 7335223726347460219
+    second: Ihyeon_16
+  - first:
+      213: 6008319905719400817
+    second: Ihyeon_17
+  - first:
+      213: -7915821660049279308
+    second: Ihyeon_18
+  - first:
+      213: 2265834144873872496
+    second: Ihyeon_19
+  - first:
+      213: 1647686933732496359
+    second: Ihyeon_20
+  - first:
+      213: -4310926786429854728
+    second: Ihyeon_21
+  - first:
+      213: 7342971649772946127
+    second: Ihyeon_22
+  - first:
+      213: 1117091089226718962
+    second: Ihyeon_23
+  - first:
+      213: -421490728148203601
+    second: Ihyeon_24
+  - first:
+      213: -4079258905895577167
+    second: Ihyeon_25
+  - first:
+      213: 2484544335839565580
+    second: Ihyeon_26
+  - first:
+      213: -4107327326174601513
+    second: Ihyeon_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ihyeon_0
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 655
+        width: 71
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385a55b192c4db510800000000000000
+      internalID: 1566491984830768515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_1
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 655
+        width: 70
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963e2109dc31baf60800000000000000
+      internalID: 8046546932833903465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_2
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 655
+        width: 66
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894c3f54519d58c10800000000000000
+      internalID: 2055287490355643544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_3
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 655
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6ca455f94ee9800800000000000000
+      internalID: 621185171605604084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_4
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 527
+        width: 87
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c928900e1c5d70b0800000000000000
+      internalID: -5729321867016656443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_5
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 527
+        width: 82
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d3cab150c884590800000000000000
+      internalID: -7689742410168124062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_6
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 527
+        width: 74
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88d6a2c577adfb90800000000000000
+      internalID: -7206419704504199027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_7
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 527
+        width: 70
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbbfa108920bd4b0800000000000000
+      internalID: -5414731275096310827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_8
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 399
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86cd9120c75a97f0800000000000000
+      internalID: -605074717218584947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_9
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 399
+        width: 52
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6852140939eb1bec0800000000000000
+      internalID: -3552849090028952186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_10
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 399
+        width: 61
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3508c5f7c4b069e10800000000000000
+      internalID: 2203961490826625107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_11
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 399
+        width: 61
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e1c53b472f27ba0800000000000000
+      internalID: -6092540762839572937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_12
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 271
+        width: 146
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e62c08142910af0800000000000000
+      internalID: -431903279220101475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_13
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 299
+        width: 80
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888d4cd55367562f0800000000000000
+      internalID: -980247372304689016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_14
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 299
+        width: 48
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff10e1b8918dea10800000000000000
+      internalID: 1940349507285819384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_15
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 271
+        width: 113
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc993da49d095040800000000000000
+      internalID: 4636752223567191292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_16
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 271
+        width: 66
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e15fc8d13fbc560800000000000000
+      internalID: 7335223726347460219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_17
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 271
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179305dee17d16350800000000000000
+      internalID: 6008319905719400817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_18
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 274
+        width: 69
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b67b67d32a552290800000000000000
+      internalID: -7915821660049279308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_19
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 274
+        width: 37
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c782d562cd17f10800000000000000
+      internalID: 2265834144873872496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_20
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 143
+        width: 181
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e39d225982cdd610800000000000000
+      internalID: 1647686933732496359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_21
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 143
+        width: 201
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbd1229de28c24c0800000000000000
+      internalID: -4310926786429854728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_22
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 143
+        width: 198
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc20b7c8fc977e560800000000000000
+      internalID: 7342971649772946127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_23
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 143
+        width: 172
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fedc135d64b08f00800000000000000
+      internalID: 1117091089226718962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_24
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 15
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa70b987a60962af0800000000000000
+      internalID: -421490728148203601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_25
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 15
+        width: 52
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9de3f43af8367c0800000000000000
+      internalID: -4079258905895577167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_26
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 15
+        width: 61
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c071d66e8efda7220800000000000000
+      internalID: 2484544335839565580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ihyeon_27
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 15
+        width: 82
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de9b13fe87dff6c0800000000000000
+      internalID: -4107327326174601513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ihyeon_0: 1566491984830768515
+      Ihyeon_1: 8046546932833903465
+      Ihyeon_10: 2203961490826625107
+      Ihyeon_11: -6092540762839572937
+      Ihyeon_12: -431903279220101475
+      Ihyeon_13: -980247372304689016
+      Ihyeon_14: 1940349507285819384
+      Ihyeon_15: 4636752223567191292
+      Ihyeon_16: 7335223726347460219
+      Ihyeon_17: 6008319905719400817
+      Ihyeon_18: -7915821660049279308
+      Ihyeon_19: 2265834144873872496
+      Ihyeon_2: 2055287490355643544
+      Ihyeon_20: 1647686933732496359
+      Ihyeon_21: -4310926786429854728
+      Ihyeon_22: 7342971649772946127
+      Ihyeon_23: 1117091089226718962
+      Ihyeon_24: -421490728148203601
+      Ihyeon_25: -4079258905895577167
+      Ihyeon_26: 2484544335839565580
+      Ihyeon_27: -4107327326174601513
+      Ihyeon_3: 621185171605604084
+      Ihyeon_4: -5729321867016656443
+      Ihyeon_5: -7689742410168124062
+      Ihyeon_6: -7206419704504199027
+      Ihyeon_7: -5414731275096310827
+      Ihyeon_8: -605074717218584947
+      Ihyeon_9: -3552849090028952186
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

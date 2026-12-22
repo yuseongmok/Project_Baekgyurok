@@ -674,13 +674,36 @@ MonoBehaviour:
   hwando:
   - {fileID: 2800000, guid: 9c9a831022b7aa54cbfbf27db4887e18, type: 3}
   - {fileID: 2800000, guid: 44bc0944aecc1604f8e7d439c1a8f9b0, type: 3}
+  drawCut:
+  - {fileID: 2800000, guid: dc65a7c23af5470469fa5b24ad7d25b1, type: 3}
+  - {fileID: 2800000, guid: a2b0ca5bb3df7a34384f34ee3ec5bc5b, type: 3}
+  windStrike:
+  - {fileID: 2800000, guid: 80d7d2c771121ad42a0b019e4ebb9b8b, type: 3}
+  - {fileID: 2800000, guid: 4eee699b4113c88419a5717f16210883, type: 3}
+  flameRush:
+  - {fileID: 2800000, guid: 5f3faee665b18314e9cd05557880dcd2, type: 3}
+  - {fileID: 2800000, guid: e5d50c6188e9e244aba2969b77eb0ae4, type: 3}
   yukmo:
   - {fileID: 2800000, guid: 9126f162f163ff0459ea086b4bac5cb7, type: 3}
   - {fileID: 2800000, guid: 8f0aea878b778674ca5b35112df4213b, type: 3}
+  jukjang:
+  - {fileID: 2800000, guid: 919cbf0d112029a418960622cdedcfca, type: 3}
+  - {fileID: 2800000, guid: e912d63f5ab95594e8e8a57b159804ad, type: 3}
+  mokgung:
+  - {fileID: 2800000, guid: bf65426f23fb93a4987513ddfb5984db, type: 3}
+  - {fileID: 2800000, guid: 78f6f2f731a7a7548a12a252cf1a6042, type: 3}
+  hosinbu:
+  - {fileID: 2800000, guid: 42514365012963e41875d3269a7e55df, type: 3}
+  - {fileID: 2800000, guid: 5ab2f768b17e1a94fbd147d536824bcf, type: 3}
+  eunjangdo:
+  - {fileID: 2800000, guid: ef6f48e51dd6a094993a44094c71347a, type: 3}
+  - {fileID: 2800000, guid: 5c230bc011239bf4085542b2ecd3487b, type: 3}
   speed: 5
   jump: 9
   gravity: 26
   dashSpeed: 14
+  _PickupPositions: {x: 0, y: 0, z: 0, w: 0}
+  _SpearPositions: {x: 0, y: 0}
 --- !u!4 &1861336141
 Transform:
   m_ObjectHideFlags: 0
@@ -696,6 +719,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1861336142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861336139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 379006591
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 1861336140}
+  ForceRemoteRenderTimeframe: 0
 --- !u!1 &2081524388
 GameObject:
   m_ObjectHideFlags: 0
@@ -787,26 +830,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1861336142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861336139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
-  SortKey: 374210844
-  SendPriority: 1
-  EnableInterpolation: 1
-  Flags: 262146
-  NestedObjects: []
-  NetworkedBehaviours:
-  - {fileID: 1861336140}
-  ForceRemoteRenderTimeframe: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
