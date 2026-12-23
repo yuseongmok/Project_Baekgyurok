@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 417b6bcc84aa03146bf0735860a20dd3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2423884199226243875
+    second: Stores_0
+  - first:
+      213: -4562446710072012545
+    second: Stores_1
+  - first:
+      213: 7888265565095353193
+    second: Stores_2
+  - first:
+      213: -7424633517503713783
+    second: Stores_3
+  - first:
+      213: -1648819195685719964
+    second: Stores_4
+  - first:
+      213: -5648254133227758323
+    second: Stores_5
+  - first:
+      213: 1437776737483368310
+    second: Stores_6
+  - first:
+      213: -9191680859032289590
+    second: Stores_7
+  - first:
+      213: -6863988598402167167
+    second: Stores_8
+  - first:
+      213: -8175152181336782653
+    second: Stores_9
+  - first:
+      213: -1378909571551993918
+    second: Stores_10
+  - first:
+      213: -7153175678081713931
+    second: Stores_11
+  - first:
+      213: -340084705049530919
+    second: Stores_12
+  - first:
+      213: 850785547389879528
+    second: Stores_13
+  - first:
+      213: -2456189809250161546
+    second: Stores_14
+  - first:
+      213: 1838226279121069733
+    second: Stores_15
+  - first:
+      213: -5980245495516133487
+    second: Stores_16
+  - first:
+      213: 8148558574979079429
+    second: Stores_17
+  - first:
+      213: 880366727429986030
+    second: Stores_18
+  - first:
+      213: -6857198554473096210
+    second: Stores_19
+  - first:
+      213: -7565170845336386966
+    second: Stores_20
+  - first:
+      213: -6442208854473930764
+    second: Stores_21
+  - first:
+      213: -6912623781614159169
+    second: Stores_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stores_0
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 72
+        width: 124
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32bff8f36dd53a120800000000000000
+      internalID: 2423884199226243875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_1
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 136
+        width: 88
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0128bd3eeeea0c0800000000000000
+      internalID: -4562446710072012545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_2
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 167
+        width: 105
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b5475dcbfb87d60800000000000000
+      internalID: 7888265565095353193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_3
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 74
+        width: 82
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e6bb9372766f890800000000000000
+      internalID: -7424633517503713783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 75
+        width: 39
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460be466da73e19e0800000000000000
+      internalID: -1648819195685719964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_5
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 75
+        width: 39
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0dd3d3aace5d91b0800000000000000
+      internalID: -5648254133227758323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_6
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 75
+        width: 39
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6772408335204f310800000000000000
+      internalID: 1437776737483368310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_7
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 98
+        width: 110
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace7f9455f6907080800000000000000
+      internalID: -9191680859032289590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_8
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 74
+        width: 82
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e48e99cb63eb0a0800000000000000
+      internalID: -6863988598402167167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_9
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 74
+        width: 89
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c849a6a7660c8e80800000000000000
+      internalID: -8175152181336782653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_10
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 127
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfd14aec012ddce0800000000000000
+      internalID: -1378909571551993918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_11
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 104
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f8b9f3be90dabc90800000000000000
+      internalID: -7153175678081713931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_12
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 75
+        width: 137
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ddaaf933c6c74bf0800000000000000
+      internalID: -340084705049530919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_13
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 75
+        width: 62
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4c53c92f89ecb00800000000000000
+      internalID: 850785547389879528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_14
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 75
+        width: 110
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ca5b6c16cd9edd0800000000000000
+      internalID: -2456189809250161546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_15
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 73
+        width: 350
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6accfbf01b28910800000000000000
+      internalID: 1838226279121069733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_16
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 75
+        width: 58
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19781221866e10da0800000000000000
+      internalID: -5980245495516133487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_17
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 75
+        width: 58
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d571dd9de751170800000000000000
+      internalID: 8148558574979079429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_18
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 75
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6998ccfd0b73c00800000000000000
+      internalID: 880366727429986030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_19
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 75
+        width: 58
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb1f46ee3656d0a0800000000000000
+      internalID: -6857198554473096210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_20
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 75
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62459ab23d130790800000000000000
+      internalID: -7565170845336386966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_21
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 75
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7843cdd2da896a0800000000000000
+      internalID: -6442208854473930764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stores_22
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 81
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba78f69b4d6110a0800000000000000
+      internalID: -6912623781614159169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stores_0: 2423884199226243875
+      Stores_1: -4562446710072012545
+      Stores_10: -1378909571551993918
+      Stores_11: -7153175678081713931
+      Stores_12: -340084705049530919
+      Stores_13: 850785547389879528
+      Stores_14: -2456189809250161546
+      Stores_15: 1838226279121069733
+      Stores_16: -5980245495516133487
+      Stores_17: 8148558574979079429
+      Stores_18: 880366727429986030
+      Stores_19: -6857198554473096210
+      Stores_2: 7888265565095353193
+      Stores_20: -7565170845336386966
+      Stores_21: -6442208854473930764
+      Stores_22: -6912623781614159169
+      Stores_3: -7424633517503713783
+      Stores_4: -1648819195685719964
+      Stores_5: -5648254133227758323
+      Stores_6: 1437776737483368310
+      Stores_7: -9191680859032289590
+      Stores_8: -6863988598402167167
+      Stores_9: -8175152181336782653
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 namespace Baekgyurok.Playground
 {
     // The headquarters is a local exploration scene. No Fusion runner or training UI.
-    public sealed class HeadquartersHall : MonoBehaviour
+    public sealed partial class HeadquartersHall : MonoBehaviour
     {
         public Camera view;
         public Transform[] planes;
@@ -14,8 +14,8 @@ namespace Baekgyurok.Playground
         public Sprite[] smoke,dust;
         public GuimunPortal portal;
         public const float Floor=-109f/32;
-        public const int Steps=10,Rise=9,LandingY=289-Steps*Rise,GateY=LandingY-58;
-        public const int Width=1536,Pan=(Width-640)/2;
+        public const int Steps=10,Rise=9,CommandOffset=7,LandingY=289-Steps*Rise+CommandOffset,GateY=LandingY-58;
+        public const int Width=2304,Pan=(Width-640)/2;
         const float Limit=(Width/2-36)/32f, DashTime=.2f;
         public Transform[] stations;
         static readonly string[] Facilities={
@@ -50,7 +50,7 @@ namespace Baekgyurok.Playground
             ResetHall();
         }
         public void ResetHall(){
-            selected=0;
+            ResetObjects(); selected=0;
             cameraPixel=0;
             if(portal)portal.ResetGate();
             for(int i=0;i<2;i++){
@@ -77,6 +77,7 @@ namespace Baekgyurok.Playground
                 var jump=main?keys.spaceKey:keys.iKey;
                 int move=((main?keys.rightArrowKey:keys.lKey).isPressed?1:0)
                          -((main?keys.leftArrowKey:keys.jKey).isPressed?1:0);
+                if(HandleStrike(i, main?keys.aKey.wasPressedThisFrame:keys.pKey.wasPressedThisFrame, (main?keys.shiftKey:keys.uKey).wasPressedThisFrame,move,dt))continue;
                 Step(i,move,jump.wasPressedThisFrame,jump.isPressed,
                     (main?keys.shiftKey:keys.uKey).wasPressedThisFrame,dt);
             }
@@ -137,7 +138,7 @@ namespace Baekgyurok.Playground
             Pose(i,running,burst>0?(elapsed+burst*.5f)/DashTime:-1);
             p.trail.Tick(dt,burst>0,players[i].transform.position);
         }
-        static float StairHeight(float progress)=>Mathf.Round(progress*Steps)*Rise/32;
+        static float StairHeight(float progress)=>Mathf.Max(0,Mathf.Round(progress*Steps)*Rise-CommandOffset)/32f;
         void Pose(int i,bool running,float dash){
             var p=walkers[i];var a=players[i];
             a.transform.position=new Vector3(Mathf.Round(p.x*32)/32,Floor+StairHeight(p.stairs)+Mathf.Round(p.y*32)/32,0);
@@ -173,6 +174,8 @@ namespace Baekgyurok.Playground
             int first=-1,second=-1;
             for(int i=0;i<stations.Length;i++){
                 float sx=stations[i].position.x;
+                if (i == 5 && medic && Mathf.Min(Mathf.Abs(walkers[0].x - medic.transform.position.x), Mathf.Abs(walkers[1].x - medic.transform.position.x)) <= 1.5f) sx = medic.transform.position.x;
+                if(i==1 && smith && Mathf.Min(Mathf.Abs(walkers[0].x-smith.transform.position.x),Mathf.Abs(walkers[1].x-smith.transform.position.x))<=1.5f)sx=smith.transform.position.x;
                 bool atGate=i==3 && (Mathf.Abs(walkers[0].x)<=2.5f || Mathf.Abs(walkers[1].x)<=2.5f);
                 if(!atGate && Mathf.Min(Mathf.Abs(walkers[0].x-sx),Mathf.Abs(walkers[1].x-sx))>1.5f)continue;
                 if(first<0)first=i;else second=i;
@@ -197,6 +200,6 @@ namespace Baekgyurok.Playground
                     188*scale,21*scale),text,caption);
             }
         }
-        void OnDestroy(){if(font)Destroy(font);}
+        void OnDestroy(){DisposeObjects();if(font)Destroy(font);}
     }
 }
