@@ -50,6 +50,7 @@ namespace Baekgyurok.Playground
             ResetHall();
         }
         public void ResetHall(){
+            EndTalk(0); EndTalk(1);
             ResetObjects(); selected=0;
             cameraPixel=0;
             if(portal)portal.ResetGate();
@@ -67,10 +68,13 @@ namespace Baekgyurok.Playground
             var keys=Keyboard.current;
             if(keys!=null && keys.rKey.wasPressedThisFrame){ResetHall();return;}
             if(keys!=null && keys.tabKey.wasPressedThisFrame)selected=1-selected;
+            if(keys!=null && keys.f2Key.wasPressedThisFrame)TogglePortraits();
             if(keys!=null && keys.hKey.wasPressedThisFrame)showSigns=!showSigns;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             for(int i=0;i<2;i++){
                 bool main=i==selected;
+                bool talk=keys!=null && (main?keys.fKey:keys.enterKey).wasPressedThisFrame;
+                if(HandleTalk(i,talk,keys!=null && keys.escapeKey.wasPressedThisFrame,dt))continue;
                 if(keys==null){walkers[i].climb=0;Step(i,0,false,false,false,dt);continue;}
                 walkers[i].climb=((main?keys.upArrowKey:keys.oKey).isPressed?1:0)
                     -((main?keys.downArrowKey:keys.kKey).isPressed?1:0);
@@ -89,7 +93,7 @@ namespace Baekgyurok.Playground
             p.idle=move==0 && p.climb==0 && !jump && !hold && !dash && p.dash==0?p.idle+dt:0;
             // A solo explorer can cross the entire hall. Manual input always wins.
             float separation=other.x-p.x;
-            if(p.idle>.75f && other.idle<.75f && Mathf.Abs(separation)>7.5f)
+            if(speakingTo[i]<0 && p.idle>.75f && other.idle<.75f && Mathf.Abs(separation)>7.5f)
                 move=separation>0?1:-1;
             float previous=p.stairs;
             if(p.y==0 && p.dash==0 && !dash && !jump && p.climb!=0 && Mathf.Abs(p.x)*32<=80){
@@ -168,9 +172,11 @@ namespace Baekgyurok.Playground
             view.rect=aspect>1?new Rect((1-1/aspect)/2,0,1/aspect,1):new Rect(0,(1-aspect)/2,1,aspect);
         }
         void OnGUI(){
-            if(!showSigns || stations==null || walkers[0]==null)return;
+            if(walkers[0]==null || !view)return;
             var area=view.pixelRect;
             if(area.width<1)return;
+            DrawConversations(area);
+            if(ShowingPortraits || !showSigns || stations==null)return;
             int first=-1,second=-1;
             for(int i=0;i<stations.Length;i++){
                 float sx=stations[i].position.x;
@@ -186,7 +192,7 @@ namespace Baekgyurok.Playground
                 bool gate=i==3 && (Mathf.Abs(walkers[0].x)<=2.5f || Mathf.Abs(walkers[1].x)<=2.5f);
                 if(gate)x=0;
                 if(caption==null){
-                    font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},18);
+                    if(!font)font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},18);
                     caption=new GUIStyle(GUI.skin.box){font=font,alignment=TextAnchor.MiddleCenter};
                     caption.normal.textColor=new Color(1,.88f,.67f);
                 }
@@ -200,6 +206,6 @@ namespace Baekgyurok.Playground
                     188*scale,21*scale),text,caption);
             }
         }
-        void OnDestroy(){DisposeObjects();if(font)Destroy(font);}
+        void OnDestroy(){DisposeObjects();if(c3Font)Destroy(c3Font);if(font)Destroy(font);}
     }
 }

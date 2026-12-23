@@ -1259,6 +1259,14 @@ MonoBehaviour:
   seogyeomSheet: {fileID: 2800000, guid: a3625629831d44b4a810746201daf879, type: 3}
   deoksuSheet: {fileID: 2800000, guid: feedf08865ad4a468163913d53a76329, type: 3}
   mucheolSheet: {fileID: 2800000, guid: 5d7c244500d143fe87af594d7f50ec93, type: 3}
+  useC3Dialogue: 1
+  c3TaegyeomGangrim: {fileID: 2800000, guid: 10ab3ec2e3bb4b27a7cd8a53f8a56bdc, type: 3}
+  c3YeonhwaIhyeon: {fileID: 2800000, guid: 82337e82f812493dbc885d7732bf0ffa, type: 3}
+  c3MucheolCheolsan: {fileID: 2800000, guid: 413b31c58cf945bb8b363aa9f1cef99b, type: 3}
+  c3SeogyeomDeoksu: {fileID: 2800000, guid: e8070da4947f454684b264c32d308531, type: 3}
+  c3GateSentries: {fileID: 2800000, guid: 6754c707082f48c1a3a75f5d10fd9add, type: 3}
+  c3OuterSentries: {fileID: 2800000, guid: ab370ca6e37e4ae28cbbed5a182fa0f0, type: 3}
+  c3Panel: {fileID: 2800000, guid: d6cf6b560966405aac2fa9edf7716ef1, type: 3}
   taegyeomSheet: {fileID: 2800000, guid: 6f170b3bc55a4f4894cfc4d0801dd192, type: 3}
   cheolsanSheet: {fileID: 2800000, guid: 2d14893a76fd4773b7bcb8710b8cf157, type: 3}
   underworldMist: 1
