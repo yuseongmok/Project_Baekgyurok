@@ -30,36 +30,38 @@ namespace Baekgyurok.Playground
             && c3YeonhwaIhyeon && c3MucheolCheolsan && c3SeogyeomDeoksu
             && c3GateSentries && c3OuterSentries;
 
-        bool ShowingPortraits => PortraitMode && (speakingTo[0] >= 0 || speakingTo[1] >= 0);
+        bool ShowingPortraits => PortraitMode && (online ? walkers[selected].contact >= 0 : walkers[0].contact >= 0 || walkers[1].contact >= 0);
 
         sealed class Speech
         {
-            public float started, next;
+            public float started;
             public int count;
             public string line, visible;
-            public void Begin(string value)
-            {
-                started = Time.unscaledTime;
-                line = value;
-                visible = "";
-                count = 0;
-                next = started + .14f;
-            }
 
-            public bool Reveal(bool skip)
+            public void Display(string value, int letters)
             {
-                if (count == line.Length) return false;
-                int previous = count;
-                if (skip) count = line.Length;
-                while (count < line.Length && Time.unscaledTime >= next)
-                {
-                    char ch = line[count++];
-                    next += ch == '.' || ch == '?' || ch == '!' || ch == '…' ? .26f
-                        : ch == ',' ? .14f : ch == ' ' ? .018f : .047f;
-                }
-                if (previous != count) visible = line.Substring(0, count);
-                return true;
+                if (line != value || count > letters) started = Time.unscaledTime;
+                if (line != value || count != letters) visible = value.Substring(0, letters);
+                line = value;
+                count = letters;
             }
+        }
+
+        // Keep the reveal cursor in tick state so a replayed press cannot skip a page.
+        bool Reveal(int i, bool skip, float dt)
+        {
+            ref var p = ref walkers[i];
+            string line = Contacts[p.contact].lines[i][p.page];
+            if (p.letters == line.Length) return false;
+            if (skip) p.letters = line.Length;
+            p.nextLetter -= dt;
+            while (p.letters < line.Length && p.nextLetter <= 0)
+            {
+                char ch = line[p.letters++];
+                p.nextLetter += ch == '.' || ch == '?' || ch == '!' || ch == '…' ? .26f
+                    : ch == ',' ? .14f : ch == ' ' ? .018f : .047f;
+            }
+            return true;
         }
 
         readonly Speech[] speech = { new Speech(), new Speech() };
@@ -70,14 +72,15 @@ namespace Baekgyurok.Playground
 
         void BeginSpeech(int i)
         {
-            speech[i].Begin(Contacts[speakingTo[i]].lines[i][talkPage[i]]);
+            walkers[i].letters = 0;
+            walkers[i].nextLetter = .14f;
         }
 
         void TogglePortraits()
         {
             useC3Dialogue = !useC3Dialogue;
             for (int i=0;i<2;i++)
-                if (speakingTo[i]>=0) speech[i].Reveal(true);
+                if (walkers[i].contact>=0) Reveal(i,true,0);
         }
 
         static void Art(Rect rect, Texture2D texture, Rect uv, Color color)
@@ -101,7 +104,7 @@ namespace Baekgyurok.Playground
 
         void DrawPortraitTalk(int i, Rect area, bool dual)
         {
-            int id=speakingTo[i], page=talkPage[i];
+            int id=walkers[i].contact, page=walkers[i].page;
             var current=speech[i];
             bool reply=page==1;
             float age=Time.unscaledTime-current.started;

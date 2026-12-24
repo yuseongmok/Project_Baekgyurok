@@ -1236,6 +1236,8 @@ GameObject:
   - component: {fileID: 1801710600}
   - component: {fileID: 1801710599}
   - component: {fileID: 1801710601}
+  - component: {fileID: 1801710602}
+  - component: {fileID: 1801710603}
   m_Layer: 0
   m_Name: Headquarters
   m_TagString: Untagged
@@ -1243,6 +1245,38 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1801710602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801710598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 1872403482
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 1801710603}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &1801710603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801710598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5108a8a000724252a5b32d5c8cb430fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.HallNetwork
 --- !u!114 &1801710599
 MonoBehaviour:
   m_ObjectHideFlags: 0

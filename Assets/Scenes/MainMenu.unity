@@ -1340,7 +1340,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "함께 훈련할 방을 만들거나 초대 코드를 입력하세요."
+  m_Text: "방 생성은 강림, 코드로 참가하면 이현을 조작합니다."
 --- !u!222 &1730659336
 CanvasRenderer:
   m_ObjectHideFlags: 0

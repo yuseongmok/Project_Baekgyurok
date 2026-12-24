@@ -54,8 +54,6 @@ namespace Baekgyurok.Playground
                 new[] { "여기서부터는 외곽 경계 구역입니다.", "길을 잘못 들었나 봅니다. 의무실이 어디죠?", "왼쪽으로 가시면 약 달이는 냄새가 날 겁니다." })
         };
 
-        readonly int[] speakingTo = { -1, -1 };
-        readonly int[] talkPage = new int[2];
         SpriteRenderer ContactActor(int id)
         {
             switch (id)
@@ -75,7 +73,7 @@ namespace Baekgyurok.Playground
         int Nearby(int player)
         {
             var p = walkers[player];
-            if (p == null || p.stairs > 0 || p.y > 0 || p.dash > 0 || elapsed[player] >= 0) return -1;
+            if (p.stairs > 0 || p.y > 0 || p.dash > 0 || p.strike >= 0) return -1;
             int nearest = -1;
             float range = 44.01f;
             for (int id = 0; id < Contacts.Length; id++)
@@ -92,18 +90,18 @@ namespace Baekgyurok.Playground
 
         void EndTalk(int i)
         {
-            speakingTo[i] = -1;
-            talkPage[i] = 0;
+            walkers[i].contact = -1;
+            walkers[i].page = 0;
         }
 
         bool HandleTalk(int i, bool pressed, bool cancel, float dt)
         {
-            int id = speakingTo[i];
+            int id = walkers[i].contact;
             if (id < 0)
             {
                 if (cancel || !pressed || (id = Nearby(i)) < 0) return false;
-                speakingTo[i] = id;
-                talkPage[i] = 0;
+                walkers[i].contact = id;
+                walkers[i].page = 0;
                 BeginSpeech(i);
             }
             else if (cancel || !ContactActor(id))
@@ -113,10 +111,10 @@ namespace Baekgyurok.Playground
             }
             else
             {
-                bool revealing = PortraitMode && speech[i].Reveal(pressed);
+                bool revealing = PortraitMode && Reveal(i,pressed,dt);
                 if (pressed && !revealing)
                 {
-                    if (++talkPage[i] >= Contacts[id].lines[i].Length)
+                    if (++walkers[i].page >= Contacts[id].lines[i].Length)
                     {
                         EndTalk(i);
                         return true;
@@ -124,7 +122,7 @@ namespace Baekgyurok.Playground
                     BeginSpeech(i);
                 }
             }
-            var p = walkers[i];
+            ref var p = ref walkers[i];
             p.climb = 0;
             p.dir = ContactX(id) < p.x ? -1 : 1;
             Step(i, 0, false, false, false, dt);
@@ -153,15 +151,18 @@ namespace Baekgyurok.Playground
             GUI.Label(rect, text, talkStyle);
         }
 
-        string TalkKey(int i) => i == selected ? "F" : "Enter";
+        string TalkKey(int i) => online ? "A" : i == selected ? "F" : "Enter";
         static string PlayerName(int i) => i == 0 ? "강림" : "이현";
 
         void DrawConversations(Rect area)
         {
             if (Event.current.type != EventType.Repaint) return;
             float s = area.width / 640f;
-            int a = speakingTo[0], b = speakingTo[1];
-            int first = a < 0 ? Nearby(0) : -1, second = b < 0 ? Nearby(1) : -1;
+            int a = walkers[0].contact, b = walkers[1].contact;
+            bool showGangrim = !online || selected == 0, showIhyeon = !online || selected == 1;
+            if (!showGangrim) a = -1;
+            if (!showIhyeon) b = -1;
+            int first = showGangrim && a < 0 ? Nearby(0) : -1, second = showIhyeon && b < 0 ? Nearby(1) : -1;
             if (first < 0 && second < 0 && a < 0 && b < 0) return;
             if (talkStyle == null)
             {
@@ -172,7 +173,7 @@ namespace Baekgyurok.Playground
             if (ShowingPortraits)
             {
                 for (int i=0;i<2;i++)
-                    if (speakingTo[i]>=0) DrawPortraitTalk(i,area,a>=0 && b>=0);
+                    if ((i==0?a:b)>=0) DrawPortraitTalk(i,area,a>=0 && b>=0);
                 GUI.EndGroup();
                 return;
             }
@@ -206,9 +207,9 @@ namespace Baekgyurok.Playground
             bool dual = a>=0 && b>=0;
             for (int i=0;i<2;i++)
             {
-                int id=speakingTo[i];
+                int id=i==0?a:b;
                 if (id<0) continue;
-                int page=talkPage[i];
+                int page=walkers[i].page;
                 var npc=Contacts[id];
                 string[] lines=npc.lines[i];
                 Color accent=i==0?GoldInk:BlueInk;

@@ -17,7 +17,6 @@ namespace Baekgyurok.Playground
         readonly Sprite[] poses = new Sprite[3], debris = new Sprite[3];
         readonly Sprite[,] cuts = new Sprite[2,8];
         readonly PixelSwordTrail[] trails = new PixelSwordTrail[2];
-        readonly float[] elapsed = {-1,-1};
         readonly float[] broken = new float[Crates.Length];
         bool built;
 
@@ -65,7 +64,6 @@ namespace Baekgyurok.Playground
             if(!objectSheet)return;
             if(!built)BuildObjects();
             for(int i=0;i<2;i++){
-                elapsed[i]=-1;
                 trails[i].Clear();
                 players[i].GetComponent<Animator>().enabled=true;
             }
@@ -74,40 +72,67 @@ namespace Baekgyurok.Playground
         }
         bool HandleStrike(int i,bool pressed,bool dash,int move,float dt){
             if(!built)return false;
-            var p=walkers[i];
-            var actor=players[i];
-            if(elapsed[i]<0){
+            ref var p=ref walkers[i];
+            if(p.strike<0){
                 if(!pressed || dash || p.dash>0 || p.stairs>0 || p.y>0)return false;
                 if(move!=0)p.dir=move;
-                actor.flipX=p.dir<0;
-                p.animator.enabled=false;
                 p.idle=p.landing=0;
-                elapsed[i]=0;
+                p.strike=0;
+                p.dashPhase=-1;
             }
-            if(dash || elapsed[i]>=.35f){
-                elapsed[i]=-1;
-                p.animator.enabled=true;
-                p.pose=null;
-                trails[i].Clear();
+            if(dash || p.strike>=.35f){
+                p.strike=-1;
                 return false;
             }
-            int frame=0;
-            while(frame<7 && elapsed[i]>=CutEnds[frame]*.35f)frame++;
-            actor.sprite=cuts[i,frame];
-            actor.sortingOrder=i==selected?3:2;
-            trails[i].Render(actor,new HwandoTraining.Combat{weapon=1,move=0,frame=frame,clock=elapsed[i]},false,true,dt);
+            int frame=StrikeFrame(p.strike);
             if(frame>=3 && frame<=5){
-                for(int j=0;j<boxes.Length;j++){
+                for(int j=0;j<Crates.Length;j++){
                     float ahead=(Crates[j]-1152-p.x*32)*p.dir;
-                    if(boxes[j].enabled && ahead>=-10 && ahead<=70){
-                        boxes[j].enabled=false;
-                        broken[j]=0;
-                    }
+                    if(ahead>=-10 && ahead<=70)destroyedCrates |= 1<<j;
                 }
             }
-            elapsed[i]+=dt;
-            p.trail.Tick(dt,false,actor.transform.position);
+            p.strike+=dt;
             return true;
+        }
+        static int StrikeFrame(float time){
+            int frame=0;
+            while(frame<7 && time>=CutEnds[frame]*.35f)frame++;
+            return frame;
+        }
+        void Present(float dt){
+            for(int i=0;i<2;i++){
+                var p=walkers[i];
+                var actor=players[i];
+                var v=visuals[i];
+                if(!actor.gameObject.activeSelf)continue;
+                if(p.contact>=0 && (!online || i==selected))
+                    speech[i].Display(Contacts[p.contact].lines[i][p.page],p.letters);
+                if(p.strike>=0){
+                    v.animator.enabled=false;
+                    v.pose=null;
+                    actor.flipX=p.dir<0;
+                    actor.sortingOrder=i==selected?3:2;
+                    actor.transform.position=new Vector3(Mathf.Round(p.x*32)/32,Floor,0);
+                    int frame=StrikeFrame(p.strike);
+                    actor.sprite=cuts[i,frame];
+                    trails[i].Render(actor,new HwandoTraining.Combat{weapon=1,move=0,frame=frame,clock=p.strike},false,true,dt);
+                }else{
+                    if(!v.animator.enabled){
+                        v.animator.enabled=true;
+                        trails[i]?.Clear();
+                    }
+                    if(p.dashPhase>=0 && v.pose!="Dash")
+                        v.trail.Start(actor.sprite,actor.transform.position,p.dir,p.y==0);
+                    Pose(i,p.running,p.dashPhase);
+                }
+                v.trail.Tick(dt,p.dashPhase>=0,actor.transform.position);
+            }
+            if(built)for(int j=0;j<boxes.Length;j++){
+                bool intact=(destroyedCrates & (1<<j))==0;
+                if(boxes[j].enabled && !intact)broken[j]=0;
+                boxes[j].enabled=intact;
+            }
+            FrameView(dt);
         }
         void LateUpdate(){
             if(!built)return;

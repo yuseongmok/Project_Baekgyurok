@@ -65,6 +65,7 @@ namespace Baekgyurok.Playground
                 lights[i].SetVector(SidesId,sides/Max(.001f,sum));
                 float height=Clamp01(p.y*32/104);
                 var shadow=shadows[i];
+                shadow.enabled=players[i].gameObject.activeSelf;
                 shadow.sprite=footprints[RoundToInt(height*8)];
                 shadow.transform.position=new Vector3(pos.x,Floor+StairHeight(p.stairs),0);
                 shadow.color=new Color(1,1,1,Lerp(.86f,.16f,height)*(.82f+.18f*Clamp01(sum)));

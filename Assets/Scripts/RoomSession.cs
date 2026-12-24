@@ -10,7 +10,8 @@ namespace Baekgyurok
 {
     public struct PlayerCommand : INetworkInput
     {
-        public int Direction;
+        public int Direction, Climb;
+        public NetworkBool Talk, Cancel;
         public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill;
     }
 
@@ -80,7 +81,7 @@ namespace Baekgyurok
                 {
                     var scenes = new NetworkSceneInfo();
                     scenes.AddSceneRef(SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(
-                        "Assets/Scenes/BaekgyurokTraining.unity")), LoadSceneMode.Single);
+                        "Assets/Scenes/BaekgyurokNightHall.unity")), LoadSceneMode.Single);
                     args.Scene = scenes;
                 }
                 var result = await runner.StartGame(args);
@@ -113,12 +114,15 @@ namespace Baekgyurok
             if (keys.sKey.wasPressedThisFrame) pending.Skill = true;
             if (keys.bKey.wasPressedThisFrame) pending.Drop = true;
             if (Host && keys.rKey.wasPressedThisFrame) pending.Reset = true;
-            if (keys.escapeKey.wasPressedThisFrame) Leave();
+            pending.Climb = (keys.upArrowKey.isPressed ? 1 : 0) - (keys.downArrowKey.isPressed ? 1 : 0);
+            if (keys.fKey.wasPressedThisFrame) pending.Talk = true;
+            if (keys.escapeKey.wasPressedThisFrame) pending.Cancel = true;
         }
 
         void SendInput(NetworkRunner source, NetworkInput input)
         {
             input.Set(pending);
+            pending.Talk = pending.Cancel = false;
             pending.Jump = pending.Dash = pending.Attack = pending.Skill = pending.Drop = pending.Reset = false;
         }
 
@@ -141,8 +145,9 @@ namespace Baekgyurok
             SceneManager.LoadScene("MainMenu");
         }
 
-        async void Leave()
+        public async void Leave()
         {
+            if (!connected || leaving) return;
             leaving = true;
             await Close();
             SceneManager.LoadScene("MainMenu");
