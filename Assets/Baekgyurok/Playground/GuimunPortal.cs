@@ -13,13 +13,14 @@ namespace Baekgyurok.Playground
         Sprite screen;
         Color32[] source;
         readonly Color32[] pixels=new Color32[Size*Size];
-        float time,step,proximity,pulse;
-        bool together;
+        const float OpenSeconds=1.15f, CloseSeconds=.7f, PulseSeconds=.8f;
+        float time,step,proximity,pulse,opening;
+        public bool IsOpen => opening>=1;
         static readonly Color32 ember=new Color32(252,51,38,255),gold=new Color32(255,177,77,255),
-            light=new Color32(255,246,208,255),mist=new Color32(146,82,155,255);
+            ivory=new Color32(255,246,208,255),mist=new Color32(146,82,155,255);
 
         public void ResetGate(){
-            time=step=proximity=0;pulse=2;together=false;
+            time=step=proximity=opening=0;pulse=PulseSeconds;
             if(!screen){
                 source=vista.GetPixels32();
                 output=new Texture2D(Size,Size,TextureFormat.RGBA32,false){
@@ -36,10 +37,11 @@ namespace Baekgyurok.Playground
         }
         public void Advance(float a,float b,float dt){
             bool both=a>=1 && b>=1;
-            if(both && !together)pulse=0;
-            together=both;
+            bool wasOpen=IsOpen;
+            opening=MoveTowards(opening,both?1:0,dt/(both?OpenSeconds:CloseSeconds));
             proximity=MoveTowards(proximity,Max(a,b),dt*2);
-            time+=dt;pulse+=dt;step+=dt;
+            time+=dt;step+=dt;
+            pulse=!both?PulseSeconds:!wasOpen && IsOpen?0:pulse+dt;
             if(step<1f/30)return;
             step%=1f/30;
             Paint();
@@ -47,15 +49,42 @@ namespace Baekgyurok.Playground
         void Dot(int x,int y,Color32 c){
             if(Abs(x)<Half && Abs(y)<Half)pixels[(y+Half)*Size+x+Half]=c;
         }
+        // Draw one mirrored half in door-local pixels so the fittings move with the wood.
+        static Color32 Door(int u,int y,float charge){
+            int h=Abs(y), plank=u%12;
+            Color32 bronze=new Color32(183,104,46,255), iron=new Color32(41,25,37,255);
+            Color32 c=plank==0?iron:plank==1?new Color32(141,53,38,255):
+                new Color32((byte)(88+u%7*3),29,32,255);
+            if(h>=26 && h<=33){
+                c=h==33?bronze:iron;
+                int dx=u%12-6,dy=h-30;
+                if(dx*dx+dy*dy<=4)c=dy>0?gold:bronze;
+            }
+            if(u<=4)c=u==4?bronze:iron;
+            int diamond=u+h;
+            if(diamond<=21){
+                c=diamond>=19?bronze:iron;
+                if(diamond==15 || diamond<=6)c=Color32.Lerp(ember,ivory,charge);
+            }
+            if(u<=1)c=Color32.Lerp(bronze,ivory,charge);
+            return c;
+        }
         void Paint(){
             System.Array.Clear(pixels,0,pixels.Length);
             float t=time,calm=1-proximity;
+            float charge=SmoothStep(0,1,opening/.2f);
+            int gap=RoundToInt(53*SmoothStep(0,1,(opening-.2f)/.8f));
             for(int y=-74;y<=74;y++){
                 float ripple=Sin(y*.27f+t*3)*1.35f+Sin(y*.086f-t*2.4f)*2;
                 for(int x=-74;x<=74;x++){
                     float r=Sqrt(x*x+y*y);
                     if(r>74)continue;
                     if(r<56){
+                        int uDoor=Abs(x)-gap;
+                        if(r<53 && uDoor>=0){
+                            Dot(x,y,Door(uDoor,y,charge));
+                            continue;
+                        }
                         float rim=Clamp01((r-38)/18);
                         float flow=Sin(.40f*r-t*4+y*.08f);
                         int u=RoundToInt(64+x+ripple*(.12f+calm*.74f)+rim*flow*3);
@@ -63,7 +92,9 @@ namespace Baekgyurok.Playground
                         var c=source[v*128+u];
                         c=Color32.Lerp(c,mist,calm*(.21f+.07f*flow));
                         c=Color32.Lerp(c,ember,rim*rim*.79f);
-                        if(r>52+flow)c=Color32.Lerp(c,r>54?light:gold,.84f);
+                        if(gap<53 && uDoor<0 && uDoor>=-5)
+                            c=Color32.Lerp(c,gold,(6+uDoor)*.14f);
+                        if(r>52+flow)c=Color32.Lerp(c,r>54?ivory:gold,.84f);
                         Dot(x,y,c);
                     }else if(r>63){
                         float glow=Clamp01((74-r)/11);
@@ -77,7 +108,7 @@ namespace Baekgyurok.Playground
                 for(int n=0;n<52;n++){
                     float angle=a+n*.014f;
                     float r=(i%2==0?50:67)+1.5f*Sin(angle*4-t*2);
-                    var c=n>43?light:n>24?gold:ember;
+                    var c=n>43?ivory:n>24?gold:ember;
                     c.a=(byte)(50+4*n);
                     Dot(RoundToInt(Cos(angle)*r),RoundToInt(Sin(angle)*r),c);
                 }
@@ -87,13 +118,13 @@ namespace Baekgyurok.Playground
                 float a=i*2.4f+q*1.8f;
                 float r=84-q*37;
                 int x=RoundToInt(r*Cos(a)),y=RoundToInt(r*Sin(a));
-                var c=i%3==0?light:gold;c.a=(byte)(255*Sin(PI*q));
+                var c=i%3==0?ivory:gold;c.a=(byte)(255*Sin(PI*q));
                 Dot(x,y,c);
                 if(i%4==0){Dot(x,y+1,c);Dot(x,y-1,c);Dot(x+1,y,c);Dot(x-1,y,c);}
             }
-            if(pulse<.8f){
-                float q=pulse/.8f,r=52+39*(2*q-q*q);
-                var c=light;c.a=(byte)(255*(1-q));
+            if(pulse<PulseSeconds){
+                float q=pulse/PulseSeconds,r=52+39*(2*q-q*q);
+                var c=ivory;c.a=(byte)(255*(1-q));
                 for(int i=0;i<720;i++)Dot(RoundToInt(r*Cos(i*PI/360)),RoundToInt(r*Sin(i*PI/360)),c);
             }
             output.SetPixels32(pixels);output.Apply(false,false);

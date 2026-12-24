@@ -175,7 +175,7 @@ namespace Baekgyurok.Playground
             v.pose=pose;
         }
         void FrameView(float dt){
-            if(portal)portal.Advance(walkers[0].stairs,walkers[1].stairs,dt);
+            if(portal)portal.Advance(walkers[0].stairs,online && !paired?0:walkers[1].stairs,dt);
             float a=walkers[0].x*32,b=walkers[1].x*32;
             float target=Mathf.Clamp(online?walkers[selected].x*32:(a+b)*.5f,-Pan,Pan);
             cameraPixel=Mathf.Lerp(cameraPixel,target,1-Mathf.Exp(-8*dt));
@@ -222,7 +222,9 @@ namespace Baekgyurok.Playground
                 caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(9*scale));
                 float left=second>=0?(i==first?114:338):Mathf.Clamp((x-view.transform.position.x)*32+320-94,3,449);
                 string text=!gate?Facilities[i]:
-                    walkers[0].stairs>=1 && walkers[1].stairs>=1?"귀문   ·   전야제와 공명 중":
+                    portal && portal.IsOpen?"귀문   ·   전야제 개방":
+                    (!online || paired) && walkers[0].stairs>=1 && walkers[1].stairs>=1?"귀문   ·   봉인 해제 중":
+                    walkers[online?selected:0].stairs>=1 || (!online && walkers[1].stairs>=1)?"귀문   ·   동료 대기 중":
                     online?"귀문 계단   ↑ ↓": "귀문 계단   ↑ ↓   /   O K";
                 GUI.Box(new Rect(area.x+left*scale,Screen.height-area.yMax+319*scale,
                     188*scale,21*scale),text,caption);
