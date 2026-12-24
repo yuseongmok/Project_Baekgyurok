@@ -151,6 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64de0f55af979e14e816c454356318f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.ConscriptionOpening
+  nextScenePath: Assets/Scenes/BaekgyurokBarracks.unity
+  startInQuarters: 0
   court: {fileID: 2800000, guid: b1bdcd73793ae2c4f8ab05c9f444c14b, type: 3}
   cast: {fileID: 2800000, guid: 06c484eee28dc1643ac9b83e8b8ec6a6, type: 3}
   lines: {fileID: 2800000, guid: 2ca04c9c079621c4ba79e35325fad361, type: 3}

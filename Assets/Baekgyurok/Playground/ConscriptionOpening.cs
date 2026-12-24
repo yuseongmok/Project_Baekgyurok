@@ -4,52 +4,42 @@ using static UnityEngine.Mathf;
 
 namespace Baekgyurok.Playground
 {
-    [RequireComponent(typeof(Camera),typeof(AudioSource))]
-    public sealed class ConscriptionOpening : MonoBehaviour
+    public sealed partial class ConscriptionOpening : PixelStorySequence
     {
         public Texture2D court, cast, lines, windSheet;
         [SerializeField] AudioClip courtAmbience=null, stoneDoor=null, lava=null, deadHands=null,
                                   dragging=null, punishment=null, rebirth=null;
         [SerializeField] AudioClip teleport=null, ascentBreak=null, conscriptionStamp=null;
         [SerializeField] AudioClip typing=null, footsteps=null, heartbeat=null;
-        AudioClip detailMix;
-        AudioSource[] voices;
-        double startDsp;
-        public bool Finished { get; private set; }
-        public event Action Completed;
-        const int W=640,H=360, Ground=284, Door=287;
+        const int Ground=284, Door=287;
         public const float Duration=75;
         const float VerdictEnd=50.42f, FreezeShot=50.5f, Recoil=51.67f, Answer=51.8f;
         const float Departure=54f;
-        readonly Color32[] frame=new Color32[W*H];
-        Color32[] backdrop, actors, lettering, windPixels;
-        Texture2D screen;
-        Sprite display;
-        GameObject stage;
-        Camera view;
-        float elapsed;
-        int last=-1;
+        Color32[] backdrop,actors,windPixels;
         static readonly int[] queue={9,11,10,5,9,10,11,5};
-        static readonly Color32 Gold=new Color32(255,207,109,255), Red=new Color32(250,60,35,255),
-            Jade=new Color32(89,239,221,255), Ink=new Color32(24,13,29,255), Paper=new Color32(255,243,214,255);
-
-        void Start()
+        protected override float Length=>startInQuarters?RoomLength:Duration;
+        protected override string StageName=>startInQuarters?"저승본부 · 내무반":"징집소 · 재판";
+        protected override void PrepareSequence()
         {
-            view=GetComponent<Camera>();
+            actors=cast.GetPixels32();
+            if(startInQuarters){
+                backdrop=new Color32[W*H];
+                PrepareRoom(quarters.GetPixels32(),quartersLines.GetPixels32());
+                return;
+            }
             backdrop=court.GetPixels32();
             windPixels=windSheet.GetPixels32();
             InitAir();
-            actors=cast.GetPixels32();
             lettering=lines.GetPixels32();
-            screen=new Texture2D(W,H,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-            stage=new GameObject("징집소 · 재판",typeof(SpriteRenderer));
-            stage.transform.SetParent(transform,false);
-            stage.transform.localPosition=Vector3.forward*10;
-            display=Sprite.Create(screen,new Rect(0,0,W,H),Vector2.one*.5f,32,0,SpriteMeshType.FullRect);
-            stage.GetComponent<SpriteRenderer>().sprite=display;
             PrepareDialogue();
-            RenderAt(0);
-            ScheduleCourt();
+        }
+        protected override void RenderFrame(float t)
+        {
+            if(inQuarters)RenderRoom(t);else RenderAt(t);
+        }
+        protected override void ScheduleSound()
+        {
+            if(inQuarters)ScheduleQuarters();else ScheduleCourt();
         }
 
         // Mix only the supplied recordings, keeping the number of scheduled
@@ -104,35 +94,14 @@ namespace Baekgyurok.Playground
             voice.panStereo=TrackPan(index,t);
         }
 
-        void Update()
+        protected override void UpdateSound(float elapsed)
         {
-            int fit=Min(view.pixelWidth/W,view.pixelHeight/H);
-            view.orthographicSize=fit>0?view.pixelHeight/(64f*fit):Max(5.625f,10f/view.aspect);
-            if(Finished)return;
-            elapsed=AudioSettings.outputSampleRate>0
-                ? Clamp((float)(AudioSettings.dspTime-startDsp),0,Duration)
-                : Min(Duration,elapsed+Time.unscaledDeltaTime);
+            if(inQuarters){RoomSound(elapsed);return;}
             for(int i=0;i<voices.Length;i++)
                 if(voices[i] && elapsed>=tracks[i].start && elapsed<=tracks[i].end)
                     SetVoice(voices[i],i,elapsed);
-            int n=FloorToInt(elapsed*24);
-            if(n!=last){RenderAt(n/24f);last=n;}
-            if(elapsed>=Duration){Finished=true;Completed?.Invoke();}
         }
 
-        void OnDestroy()
-        {
-            if(voices!=null)for(int i=0;i<voices.Length;i++)if(voices[i]){
-                voices[i].Stop();
-                if(i!=0)Destroy(voices[i]);
-            }
-            if(detailMix)Destroy(detailMix);
-            if(display)Destroy(display);
-            if(screen)Destroy(screen);
-            if(stage)Destroy(stage);
-        }
-
-        static float Ease(float t,float a,float b)=>SmoothStep(0,1,InverseLerp(a,b,t));
         // Choreography stays in authored beats. Dialogue, ambient motion and DSP use seconds.
         static readonly (float beat,float seconds)[] pacing={
             (0,0),(4.46f,6.26f),(4.98f,6.78f),(5.96f,8.56f),(8.25f,12.5f),
@@ -236,27 +205,6 @@ namespace Baekgyurok.Playground
             }
             return gain;
         }
-        static float Pulse(float t,float a,float b,float fade)=>Ease(t,a,a+fade)*(1-Ease(t,b-fade,b));
-        static int R(float x)=>RoundToInt(x);
-        static int Index(int x,int y)=>(H-1-y)*W+x;
-        void Dot(int x,int y,Color32 c,float a=1)
-        {
-            if((uint)x>=W||(uint)y>=H||a<=0)return;
-            int k=Index(x,y);
-            frame[k]=a>=1?c:Color32.Lerp(frame[k],c,a);
-        }
-        void Box(int x,int y,int w,int h,Color32 c,float a=1)
-        {
-            for(int j=y;j<y+h;j++) for(int i=x;i<x+w;i++)Dot(i,j,c,a);
-        }
-        void Glow(int x,int y,int w,int h,Color32 c,float a)
-        {
-            if(a<=0)return;
-            for(int j=-h;j<=h;j++)for(int i=-w;i<=w;i++){
-                float f=1-i*i/(float)(w*w)-j*j/(float)(h*h);
-                if(f>0)Dot(x+i,y+j,c,f*f*a);
-            }
-        }
         // Local coordinates are measured down from the top of a 64 px cell.
         Color32 Texel(int id,int u,int v)
         {
@@ -265,6 +213,24 @@ namespace Baekgyurok.Playground
             // The frightened cell shifts the knot left, then snaps back at
             // row 43. Keep the clasped hands and share the intact idle sash.
             if(id==1){
+                // Both hands are raised. Continue the robe under the elbow
+                // without borrowing the idle cuff and fingers beside the knot.
+                if(v>=39 && v<=43 && u<30){
+                    const string folds="0jggg0" +
+                                       "0jghgj" +
+                                       ".01jhg" +
+                                       "..0jgh" +
+                                       "..0jgj";
+                    if(u<24)return default;
+                    switch(folds[(v-39)*6+u-24]){
+                        case '0':return GateInk(0x100c19);
+                        case '1':return GateInk(0x6f5070);
+                        case 'j':return GateInk(0x997299);
+                        case 'g':return GateInk(0xbb96ac);
+                        case 'h':return GateInk(0xe0c4cb);
+                        default:return default;
+                    }
+                }
                 // Continue the shaded right sleeve into the waist. The raised
                 // idle arm leaves a gap here and a detached shadow at 39..41.
                 if(v>=37 && v<=39 && u>=36){
@@ -662,7 +628,6 @@ namespace Baekgyurok.Playground
             }
         }
 
-        readonly PixelCinema cinema=new PixelCinema(W,H);
 
         // Eight setups in authored beats. Keep both speakers in frame across replies.
         void CourtShots(float t,int rise)
@@ -1351,7 +1316,6 @@ namespace Baekgyurok.Playground
                 Bubble(cue.id,cue.id==0?W/2:cinema.ScreenX(x),cue.id==0?52:anchor,elapsedTime);break;
             }
             if(t>=55.45f)Box(0,0,W,H,new Color32(0,0,0,255),Ease(t,55.45f,55.94f));
-            screen.SetPixels32(frame);screen.Apply(false);
         }
         static readonly (float start,float end,int id,int x)[] cues={
             (At(.5f),At(1.78f),0,320),(At(1.98f),At(4.32f),1,407),(At(4.5f),At(5.93f),2,493),(At(6.08f),At(7.47f),3,Door),
@@ -1362,71 +1326,6 @@ namespace Baekgyurok.Playground
             (At(44.29f),At(46.52f),18,493),(At(46.95f),At(VerdictEnd),19,493),(At(Answer),At(53.69f),20,0),
             (At(54.19f),At(55.45f),21,407)
         };
-        // The top 16 rows of each 56-row block contain Galmuri glyphs at 1:1.
-        const int AtlasWidth=768;
-        int Row(int id,int y)=>lettering.Length-(id*56+y+1)*AtlasWidth;
-        readonly int[] widths=new int[cues.Length];
-        readonly int[,] revealed=new int[cues.Length,64];
-        static readonly Color32 Plum=new Color32(39,22,41,255);
-        static bool Shout(int id)=>id==7 || id==10 || id==14 || id==20;
-        static bool Nervous(int id)=>id==8 || id==15 || id==17;
-        void Plate(int x,int y,int w,int h,int cut,Color32 color)
-        {
-            for(int j=0;j<h;j++){
-                int d=Max(0,cut-Min(j,h-1-j));
-                Box(x+d,y+j,w-2*d,1,color);
-            }
-        }
-        void Diamond(int x,int y,int r,Color32 color)
-        {
-            for(int i=-r;i<=r;i++)Box(x-r+Abs(i),y+i,2*(r-Abs(i))+1,1,color);
-        }
-        void Bubble(int id,int x,int y,float t)
-        {
-            var cue=cues[id];
-            float age=t-cue.start;
-            float enter=1-Ease(age,0,.135f);
-            int dy=R(4*enter+3*Ease(t,cue.end-.09f,cue.end));
-            if(Shout(id))dy-=R(5*Pulse(age,0,.26f,.105f));
-            if(Nervous(id) || (id==7 && age>.2f))x+=R(.9f*Sin(age*32));
-            y=Max(48,y+dy);
-            Color32 accent=cue.x==493?Gold:cue.x==407?Paper:cue.x==Door?SoulTint:Jade;
-            if(id==0)accent=Gold;
-            int half=widths[id]/2+20+R((Shout(id)?5:-3)*enter);
-            int cx=Clamp(x,half+4,W-half-4),left=cx-half,w=2*half+1,top=y-30;
-            Plate(left-2,top-4,w+4,40,6,Ink);
-            Plate(left,top-3,w,36,5,Color32.Lerp(Plum,accent,.65f));
-            Plate(left+1,top-2,w-2,34,4,Plum);
-            for(int side=-1;side<=1;side+=2){
-                int u=cx+side*(half-7);
-                Box(u,top+3,1,24,Color32.Lerp(Plum,accent,.38f));
-                Diamond(u,y-15,5,Plum);Diamond(u,y-15,3,accent);Diamond(u,y-15,1,Plum);
-                Box(u-3,top+1,7,1,accent);Box(u-3,y-1,7,1,accent);
-                if(Shout(id) && age<.27f){
-                    int edge=cx+side*(half+6+R(12*age));
-                    for(int k=0;k<5;k++)Box(edge+side*k,top+6-k,2,2,accent);
-                    Box(edge-2,top+12,6,1,accent);
-                }
-            }
-            if(id!=0){
-                int tab=widths[id]<52?cx:left+36;
-                Plate(tab-25,top-16,50,17,3,Ink);
-                Plate(tab-24,top-15,48,15,2,accent);
-                int n=lettering[Row(id,20)].a;
-                for(int j=0;j<12;j++)for(int i=0;i<n;i++)
-                    if(lettering[Row(id,j)+384+i].a!=0)Dot(tab-n/2+i,top-13+j,Ink);
-                Diamond(x,y+3,5,Ink);Diamond(x,y+3,3,accent);
-            }
-            int count=revealed[id,Clamp(R(t*24)-CeilToInt(cue.start*24),0,63)];
-            for(int j=0;j<16;j++){
-                int row=Row(id,j);
-                for(int i=0;i<count;i++){
-                    Color32 p=lettering[row+i];
-                    if(p.a!=0)Dot(cx-widths[id]/2+i,y-23+j,p.r==0?accent:Paper);
-                }
-            }
-        }
-        static readonly Color32 SoulTint=new Color32(218,183,227,255);
         const int detailRate=24000;
         static void Reflections(float[] mix,int frame,float value,float pan)
         {
@@ -1461,7 +1360,6 @@ namespace Baekgyurok.Playground
                 }
             }
         }
-        readonly System.Collections.Generic.List<float> keyTimes=new System.Collections.Generic.List<float>();
         void MixDetails(float[] mix,float[] data,int rate,int channels,bool steps)
         {
             void Place(float at,float onset,float length,float gain,float x)
@@ -1480,8 +1378,26 @@ namespace Baekgyurok.Playground
                     int p=(start+i)*2;
                     mix[p]+=sample*Sqrt(1-pan);
                     mix[p+1]+=sample*Sqrt(1+pan);
-                    if(steps)Reflections(mix,start+i,sample*.14f,pan);
+                    if(steps&&!inQuarters)Reflections(mix,start+i,sample*.14f,pan);
                 }
+            }
+            if(inQuarters){
+                if(!steps){
+                    foreach(float at in keyTimes)foreach(var cue in roomCues)
+                        if(at>=cue.start && at<cue.end)Place(at,.044f,.165f,.13f,Speaker(cue.x,at));
+                }else{
+                    // Land on the same presentation frame as each startled hop.
+                    Place(8f,1.388f,.18f,.73f,Walker(0,8f));
+                    Place(33.167f,.773f,.2f,.98f,Walker(0,33.167f));
+                    Place(43.583f,1.388f,.2f,.67f,ChiefX-11);
+                    Place(43.833f,.773f,.18f,.48f,ChiefX+6);
+                    for(int who=0;who<march.Length;who++)for(int i=1;i<march[who].Length;i++){
+                        float at=march[who][i].frame/24f;
+                        float gain=who==0?1.24f:who==1?.84f:.98f;
+                        Place(at,i%2==0?.773f:1.388f,.254f,gain,Walker(who,at));
+                    }
+                }
+                return;
             }
             if(!steps){
                 for(int i=0;i<keyTimes.Count;i++){
@@ -1731,8 +1647,10 @@ namespace Baekgyurok.Playground
                 "....0hbhg0jhcbbhj0hbhgj0",
                 "....0ghg0gbcbhgj001ggj0",
                 ".....01jhbhgj0jlmnnml0",
-                ".....01ggj1000opnl00",
-                "......000jgpol0jhg0");
+                ".....01ggj1000opnlmlnl0",
+                "......000");
+            // Keep the standing sash and right hip continuous under the raised arm.
+            for(int x=25;x<=38;x++)draw[40*64+x]=Texel(1,x,40);
             var loose=Variant(Feeling.Loosen,relaxed,
                 ".........01jghg20hg10",
                 "........0jhbbhg1gcbjg0",
@@ -1760,7 +1678,7 @@ namespace Baekgyurok.Playground
                 "....0hbhg0jhcbbhj0b1hbg0",
                 "....0ghg0gbcbhgj0ggj1gg0",
                 ".....01jhbhgj0jlmnnml0a0",
-                ".....01ggj1000opnl00.070");
+                ".....01ggj1000opnlmnl070");
             Paint(question,31,27,"ee2ea");
             Shut(Variant(Feeling.Doubt,question));
             var protest=Variant(Feeling.Protest,question,
@@ -1788,39 +1706,16 @@ namespace Baekgyurok.Playground
                 "....0ghccbhgj0gggggj0");
             Paint(reach,31,27,"e22ea");
         }
-        // Keep glyph timing independent of the audio tracks.
+        protected override Color32 SpeakerColor(int x)=>x==493?Gold:x==407?Paper:x==Door?SoulTint:Jade;
+        protected override int ReadingHold(int id,int length)=>id==19?48:base.ReadingHold(id,length);
+        protected override float TypingRate(int x)=>x==493?1.17f:1.02f;
+        protected override bool Shout(int id)=>inQuarters?id==3||id==9:id==7 || id==10 || id==14 || id==20;
+        protected override bool Nervous(int id)=>inQuarters?id==1||id==9:id==8 || id==15 || id==17;
         void PrepareDialogue()
         {
-            PrepareListener();
+            if(inQuarters)RoomListener();else PrepareListener();
             PrepareActing();
-            keyTimes.Clear();
-            foreach(var cue in cues){
-                int id=cue.id,adv=Row(id,18),pause=Row(id,19);
-                int length=0,units=0;
-                widths[id]=0;
-                while(length<64 && lettering[adv+length].a!=0){
-                    units+=lettering[pause+length].a;
-                    widths[id]+=lettering[adv+length].a;
-                    length++;
-                }
-                if(length==0)throw new InvalidOperationException("Rebuild the conscription lettering atlas.");
-                int frames=FloorToInt((cue.end-cue.start)*24);
-                // Reserve a readable hold after the last glyph, even for quick replies.
-                int hold=id==19?48:Clamp(18+length/2,20,34);
-                float speed=Min(Shout(id) ? .93f:cue.x==493?1.17f:1.02f,Max(1,frames-1-hold)/(float)units);
-                int weight=0,visible=0,lastKey=-3;
-                for(int i=0;i<length;i++){
-                    int kind=lettering[pause+i].a;
-                    int at=id==0?0:1+R(weight*speed);
-                    visible+=lettering[adv+i].a;
-                    for(int f=at;f<64;f++)revealed[id,f]=visible;
-                    if(id!=0 && kind==2 && at-lastKey>=3){
-                        keyTimes.Add((CeilToInt(cue.start*24)+at)/24f);
-                        lastKey=at;
-                    }
-                    weight+=kind;
-                }
-            }
+            PrepareLettering(inQuarters?roomCues:cues);
         }
     }
 }
