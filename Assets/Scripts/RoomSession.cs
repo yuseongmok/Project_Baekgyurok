@@ -15,6 +15,9 @@ namespace Baekgyurok
         public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill;
     }
 
+    /// <summary>
+    /// RoomMenu.cs의 방 연결과 HallNetwork.cs의 호스트 진행도 저장 수명 관리
+    /// </summary>
     public sealed class RoomSession : MonoBehaviour
     {
         public static RoomSession Current { get; private set; }
@@ -25,6 +28,63 @@ namespace Baekgyurok
         NetworkRunner runner;
         bool connected, leaving;
         PlayerCommand pending;
+
+        // 개인 프로필과 호스트 전용 진행도
+        internal SaveFiles Files { get; private set; }
+        internal CampaignSave Campaign { get; private set; }
+        internal int Slot { get; private set; }
+
+        // 변경 시에만 일정 간격으로 저장하고 실패하면 재시도
+        const float SaveInterval = 5f;
+        float nextSave;
+        bool dirty;
+        internal bool SaveFailed { get; private set; }
+
+
+        // 호스트에서 확정한 변경만 다음 저장 대상으로 지정
+        internal void MarkChanged()
+        {
+            if (Host) dirty = true;
+        }
+
+
+        // 연결 성공 전이나 참가자 세션에서는 슬롯 쓰기 차단
+        internal void Flush()
+        {
+            if (!connected || !Host || !dirty) return;
+            nextSave = Time.unscaledTime + SaveInterval;
+            try
+            {
+                // 저장 성공 시에만 변경 표시 제거
+                Files.Save(Slot, Campaign);
+                dirty = SaveFailed = false;
+            }
+            catch (Exception error)
+            {
+                // 반복 실패 시 로그 중복 방지
+                if (!SaveFailed) Debug.LogException(error);
+                SaveFailed = true;
+            }
+        }
+
+
+        // 창 종료 전 마지막 확정 상태 저장
+        void OnApplicationQuit() => Flush();
+
+
+        // 연결 토큰을 본부와 동일한 영속 ID로 변환
+        internal static string GuestId(byte[] token) =>
+            token?.Length == 16 ? new Guid(token).ToString("N") : null;
+
+
+        // 호스트와 같은 프로필이거나 ID가 없는 참가 요청 거절
+        void CheckGuest(NetworkRunner source, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
+        {
+            // 현재 방에서만 게스트 프로필 확인
+            string id = GuestId(token);
+            if (!Host || leaving || id == null || id == Files.Profile.Id) request.Refuse();
+            else request.Accept();
+        }
 
         internal static string GenerateCode()
         {
@@ -45,14 +105,21 @@ namespace Baekgyurok
             return true;
         }
 
-        public static async Task<ShutdownReason> Connect(bool host, string code)
+
+        // 캠페인 선택 여부에 따라 호스트 또는 참가자로 연결
+        internal static async Task<ShutdownReason> Connect(string code, SaveFiles files, int slot, CampaignSave campaign)
         {
+            // 참가자는 로컬 캠페인을 전달하지 않음
+            bool host = campaign != null;
             var root = new GameObject("Room session");
             DontDestroyOnLoad(root);
             var session = root.AddComponent<RoomSession>();
             Current = session;
             session.Host = host;
             session.Code = code;
+            session.Files = files;
+            session.Slot = slot;
+            session.Campaign = campaign;
             try
             {
                 var peer = new GameObject("Fusion peer");
@@ -62,6 +129,11 @@ namespace Baekgyurok
                 events.OnShutdown ??= new NetworkEvents.ShutdownEvent();
                 events.OnInput.AddListener(session.SendInput);
                 events.OnShutdown.AddListener(session.Disconnected);
+                if (host)
+                {
+                    events.OnConnectRequest ??= new NetworkEvents.ConnectRequestEvent();
+                    events.OnConnectRequest.AddListener(session.CheckGuest);
+                }
                 var runner = session.runner = peer.AddComponent<NetworkRunner>();
                 runner.ProvideInput = true;
                 var settings = PhotonAppSettings.Global.AppSettings.GetCopy();
@@ -71,6 +143,7 @@ namespace Baekgyurok
                 {
                     GameMode = host ? GameMode.Host : GameMode.Client,
                     SessionName = code,
+                    ConnectionToken = host ? null : Guid.ParseExact(files.Profile.Id, "N").ToByteArray(),
                     PlayerCount = 2,
                     IsVisible = false,
                     EnableClientSessionCreation = false,
@@ -88,6 +161,8 @@ namespace Baekgyurok
                 if (result.Ok && runner && runner.IsRunning)
                 {
                     session.connected = true;
+                    session.MarkChanged();
+                    session.Flush();
                     return ShutdownReason.Ok;
                 }
                 await session.Close();
@@ -104,6 +179,7 @@ namespace Baekgyurok
         void Update()
         {
             if (!connected || leaving) return;
+            if (dirty && Time.unscaledTime >= nextSave) Flush();
             var keys = Keyboard.current;
             if (keys == null) { pending = default; return; }
             pending.Direction = (keys.rightArrowKey.isPressed ? 1 : 0) - (keys.leftArrowKey.isPressed ? 1 : 0);
@@ -137,6 +213,8 @@ namespace Baekgyurok
                 info?.PluginDisconnectReason == Fusion.Protocol.DisconnectReason.ServerHasDisconnected ||
                 reason == ShutdownReason.HostMigration || reason == ShutdownReason.GameClosed);
             Notice = hostLeft ? "호스트가 방을 나갔습니다." : "방 연결이 종료되었습니다.";
+            Flush();
+            if (SaveFailed) Notice = "진행도 저장 실패 · 마지막 저장 시점을 확인하세요.";
 
             // Let Fusion finish its shutdown callback before loading the menu, even when paused.
             await Awaitable.NextFrameAsync();
@@ -145,9 +223,14 @@ namespace Baekgyurok
             SceneManager.LoadScene("MainMenu");
         }
 
-        public async void Leave()
+
+        // 수동 퇴장 직전 저장 재시도, 실패 시 명시적으로 선택한 경우에만 미저장 퇴장
+        public async void Leave(bool discardUnsaved = false)
         {
             if (!connected || leaving) return;
+            Flush();
+            if (SaveFailed && !discardUnsaved) return;
+            if (SaveFailed) Notice = "저장하지 못한 변경 사항은 반영되지 않았습니다.";
             leaving = true;
             await Close();
             SceneManager.LoadScene("MainMenu");

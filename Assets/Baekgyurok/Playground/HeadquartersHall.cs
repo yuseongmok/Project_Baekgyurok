@@ -16,7 +16,8 @@ namespace Baekgyurok.Playground
         public const float Floor=-109f/32;
         public const int Steps=10,Rise=9,CommandOffset=7,LandingY=289-Steps*Rise+CommandOffset,GateY=LandingY-58;
         public const int Width=2304,Pan=(Width-640)/2;
-        const float Limit=(Width/2-36)/32f, DashTime=.2f;
+        internal const float Limit=(Width/2-36)/32f;
+        const float DashTime=.2f;
         public Transform[] stations;
         static readonly string[] Facilities={
             "무철의 훈련장   ·   조작과 전투 연습",

@@ -4,6 +4,9 @@ using Walker = Baekgyurok.Playground.HeadquartersHall.Walker;
 
 namespace Baekgyurok.Playground
 {
+    /// <summary>
+    /// RoomSession.cs의 호스트 슬롯에서 본부 상태를 복원하고 HeadquartersHall.cs의 이동 결과 동기화
+    /// </summary>
     [RequireComponent(typeof(HeadquartersHall), typeof(NetworkObject))]
     public sealed class HallNetwork : NetworkBehaviour
     {
@@ -14,17 +17,59 @@ namespace Baekgyurok.Playground
         HeadquartersHall hall;
         PlayerRef displayedGuest;
 
+        // 상태 권한에서만 유지하는 현 참가자별 본부 기록
+        RoomSession room;
+        PlayerBuild hostBuild, guestBuild;
+
+
+        // 본부 스폰 시 호스트 슬롯에서 공동 상태와 개별 위치 복원
         public override void Spawned()
         {
             hall = GetComponent<HeadquartersHall>();
+            room = RoomSession.Current;
             if (HasStateAuthority)
             {
-                Gangrim = HeadquartersHall.Initial(0);
+                if (room && room.Host)
+                {
+                    hostBuild = room.Campaign.current.Player(room.Files.Profile.Id);
+                    DestroyedCrates = room.Campaign.destroyedCrates;
+                }
+                Gangrim = Restore(0, hostBuild);
                 Ihyeon = HeadquartersHall.Initial(1);
             }
             else Runner.SetIsSimulated(Object, true);
         }
 
+
+        // 이전 공격이나 대화는 재개하지 않고 위치와 방향만 적용
+        static Walker Restore(int index, PlayerBuild build)
+        {
+            // 새 동료는 기존 기본 위치에서 시작
+            var state = HeadquartersHall.Initial(index);
+            if (build == null || build.facing == 0) return state;
+
+            // 본부 이동 범위 안으로 제한
+            state.x = Mathf.Clamp(build.hallX, -HeadquartersHall.Limit, HeadquartersHall.Limit);
+            state.dir = build.facing > 0 ? 1 : -1;
+            state.stairs = build.stairs;
+            return state;
+        }
+
+
+        // 위치가 바뀐 경우에만 호스트 저장 예약
+        void Capture(PlayerBuild build, Walker state)
+        {
+            if (build == null || build.hallX == state.x && build.stairs == state.stairs && build.facing == state.dir) return;
+
+            // 점프 높이와 속도는 저장 대상에서 제외
+            build.hallX = state.x;
+            build.stairs = state.stairs;
+            build.facing = state.dir;
+            room.MarkChanged();
+        }
+
+
+        // 참가자 교체 및 입력 처리 후 상태 권한의 결과만 기록
         public override void FixedUpdateNetwork()
         {
             if (HasStateAuthority)
@@ -32,10 +77,18 @@ namespace Baekgyurok.Playground
                 var other = PlayerRef.None;
                 foreach (var player in Runner.ActivePlayers)
                     if (player != Runner.LocalPlayer) other = player;
-                if (Guest != other)
+                if (Guest != other || other != PlayerRef.None && guestBuild == null && room)
                 {
                     Guest = other;
-                    Ihyeon = HeadquartersHall.Initial(1);
+                    guestBuild = null;
+                    if (room && room.Host && other != PlayerRef.None)
+                    {
+                        // PlayerRef는 재접속 때 달라질 수 있어 연결 시 받은 ID로 조회
+                        string id = RoomSession.GuestId(Runner.GetPlayerConnectionToken(other));
+                        if (id != null && id != room.Files.Profile.Id)
+                            guestBuild = room.Campaign.current.Player(id);
+                    }
+                    Ihyeon = Restore(1, guestBuild);
                 }
                 Runner.TryGetInputForPlayer(Runner.LocalPlayer, out PlayerCommand host);
                 Gangrim = Simulate(0, Gangrim, host);
@@ -45,6 +98,16 @@ namespace Baekgyurok.Playground
             {
                 Runner.TryGetInputForPlayer(Guest, out PlayerCommand guest);
                 Ihyeon = Simulate(1, Ihyeon, guest);
+            }
+
+            // 재시뮬레이션이나 클라이언트 예측 결과는 파일에 반영하지 않음
+            if (!HasStateAuthority || !Runner.IsForward || !room || !room.Host) return;
+            Capture(hostBuild, Gangrim);
+            Capture(guestBuild, Ihyeon);
+            if (room.Campaign.destroyedCrates != DestroyedCrates)
+            {
+                room.Campaign.destroyedCrates = DestroyedCrates;
+                room.MarkChanged();
             }
         }
 
@@ -110,6 +173,17 @@ namespace Baekgyurok.Playground
             GUI.BeginGroup(new Rect(area.x,Screen.height-area.yMax,area.width,area.height));
             string status = paired ? "2/2" : "참가 대기  1/2";
             GUI.Box(new Rect(6*s,6*s,219*s,21*s), $"방 코드  {room.Code}    ·    {PlayerName(selected)}    ·    {status}", roomStyle);
+            // 개인 공적과 호스트 저장 상태를 로컬 화면에만 표시
+            var profile = room.Files.Profile;
+            string owner = room.Host ? $"슬롯 {room.Slot:00}" : "동료";
+            GUI.Box(new Rect(231*s,6*s,185*s,21*s), $"{owner}  ·  {profile.Title}  ·  공적 {profile.Merit}", roomStyle);
+            if (room.SaveFailed)
+            {
+                GUI.Box(new Rect(155*s,30*s,330*s,21*s), "저장 실패 · 저장 공간을 확인하세요. 재시도 중", roomStyle);
+                if (GUI.Button(new Rect(503*s,30*s,131*s,21*s), "저장 없이 나가기", roomStyle)) room.Leave(true);
+            }
+            else if (room.Files.ProfileRecovered)
+                GUI.Box(new Rect(155*s,30*s,330*s,21*s), "개인 기록을 직전 백업에서 복구했습니다.", roomStyle);
             if (GUI.Button(new Rect(560*s,6*s,74*s,21*s),"방 나가기",roomStyle)) room.Leave();
             if (paired)
             {
