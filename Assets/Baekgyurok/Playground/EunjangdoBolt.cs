@@ -24,6 +24,7 @@ namespace Baekgyurok.Playground
                 int target=-1;
                 float nearest=KnifeRange;
                 for(int j=0;j<targets.Length;j++){
+                    if(Models[j].Defeated)continue;
                     float dx=TargetX(j)-x;
                     float distance=Mathf.Sqrt(dx*dx+y*y);
                     if(distance>nearest || distance==nearest && dx*(dir!=0?dir:facing)<0)continue;
@@ -33,7 +34,7 @@ namespace Baekgyurok.Playground
                 if(dir!=0)facing=dir;
                 if(target>=0 && TargetX(target)!=x)facing=TargetX(target)>x?1:-1;
                 Begin(ref c,BoltMove);
-                c.boltCooldown=6;
+                c.boltCooldown=SkillCooldown(i);
                 c.fan=new ThunderFan{target=target,age=-Summon,x=x,y=y+1,dir=facing};
                 AdvanceFan(ref c.fan,i,dt);
             }
@@ -50,9 +51,9 @@ namespace Baekgyurok.Playground
             fan.age+=dt;
             while(fan.landed<5 && fan.age>=Flight+Spacing*fan.landed){
                 int n=fan.landed++;
-                if(fan.target<0)continue;
+                if(fan.target<0 || Models[fan.target].Defeated)continue;
                 ref var hit=ref impacts[fan.target];
-                hit.damage=7;
+                hit.damage=PracticeHit(owner,fan.target,Data.Family.암기,true);
                 hit.attacker=owner;
                 hit.facing=fan.dir;
                 hit.flash=.36f;

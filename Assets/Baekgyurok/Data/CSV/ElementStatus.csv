@@ -1,0 +1,7 @@
+﻿Element,Status,DurationSeconds,DamagePerSecondPercent,CriticalChancePoints,SlowPercent,DamageTakenPercent
+검기,출혈,5,20,10,0,0
+냉기,빙결,2,0,0,0,0
+화염,화상,5,40,0,0,0
+전기,기절,1,0,0,0,0
+바람,혼란,4,0,0,25,0
+독기,공포,4,0,0,0,20

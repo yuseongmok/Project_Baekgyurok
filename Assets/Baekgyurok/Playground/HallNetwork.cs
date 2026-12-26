@@ -1,5 +1,7 @@
 using Fusion;
 using UnityEngine;
+using Baekgyurok.Combat;
+using Baekgyurok.Data;
 using Walker = Baekgyurok.Playground.HeadquartersHall.Walker;
 
 namespace Baekgyurok.Playground
@@ -14,6 +16,13 @@ namespace Baekgyurok.Playground
         [Networked] public Walker Ihyeon { get; set; }
         [Networked] public PlayerRef Guest { get; set; }
         [Networked] public int DestroyedCrates { get; set; }
+
+        // 프로필별 수련과 저장된 개인 게이지의 본부 스냅샷
+        [Networked] public FighterState GangrimStats { get; set; }
+        [Networked] public FighterState IhyeonStats { get; set; }
+
+        // 호스트에서만 수련 수치 계산에 사용
+        private GameDatabase database;
         HeadquartersHall hall;
         PlayerRef displayedGuest;
 
@@ -29,15 +38,28 @@ namespace Baekgyurok.Playground
             room = RoomSession.Current;
             if (HasStateAuthority)
             {
+                database = CombatAssets.Load().Database;
                 if (room && room.Host)
                 {
                     hostBuild = room.Campaign.current.Player(room.Files.Profile.Id);
                     DestroyedCrates = room.Campaign.destroyedCrates;
                 }
                 Gangrim = Restore(0, hostBuild);
+                GangrimStats = RestoreStats(Runner.LocalPlayer, hostBuild);
                 Ihyeon = HeadquartersHall.Initial(1);
             }
             else Runner.SetIsSimulated(Object, true);
+        }
+
+
+        // 본부 입장 시 권한 측이 수련을 한 번만 적용
+        private FighterState RestoreStats(PlayerRef player, PlayerBuild build)
+        {
+            // 이전 동료의 개인 상태가 빈 슬롯에 남지 않도록 제거
+            if (player == PlayerRef.None) return default;
+
+            return FighterState.Create(database, room ? room.TrainingFor(player) : default,
+                player.RawEncoded, build?.ultimateGauge ?? 0);
         }
 
 
@@ -89,6 +111,7 @@ namespace Baekgyurok.Playground
                             guestBuild = room.Campaign.current.Player(id);
                     }
                     Ihyeon = Restore(1, guestBuild);
+                    IhyeonStats = RestoreStats(other, guestBuild);
                 }
                 Runner.TryGetInputForPlayer(Runner.LocalPlayer, out PlayerCommand host);
                 Gangrim = Simulate(0, Gangrim, host);

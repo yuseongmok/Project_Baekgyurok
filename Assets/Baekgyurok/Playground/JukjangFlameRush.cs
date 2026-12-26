@@ -21,7 +21,7 @@ namespace Baekgyurok.Playground
                 if(!tap || c.move>=0 || c.flameCooldown>0 || !fighters[i].flame[0])return false;
                 if(dir!=0)facing=dir;
                 Begin(ref c,FlameMove);
-                c.flameCooldown=6;
+                c.flameCooldown=SkillCooldown(i);
             }
             float before=c.clock;
             c.clock+=dt;
@@ -29,11 +29,12 @@ namespace Baekgyurok.Playground
             x=Mathf.Clamp(x+facing*(RushOffset(c.clock)-RushOffset(before))/32f,-limit,limit);
             if(c.clock>=flameEnds[2] && before<flameEnds[7] && y<=.99f){
                 for(int j=0;j<targets.Length;j++){
+                    if(Models[j].Defeated)continue;
                     if((c.hits & (1<<j))!=0 || (TargetX(j)-start)*facing<-.25f ||
                         (TargetX(j)-x)*facing>2.5f)continue;
                     c.hits|=1<<j;
                     ref var hit=ref impacts[j];
-                    hit.damage=30;
+                    hit.damage=PracticeHit(i,j,Data.Family.창,true);
                     hit.attacker=i;
                     hit.facing=facing;
                     hit.spark=RushHit;

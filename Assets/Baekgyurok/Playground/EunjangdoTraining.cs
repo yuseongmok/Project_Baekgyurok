@@ -7,14 +7,15 @@ namespace Baekgyurok.Playground
     {
         public static readonly Vector2 InitialKnives=new Vector2(-5.35f,5.35f);
         public Vector2 knifePositions=InitialKnives;
-        // GDD-007 p.4: 45% x 3 in 0.5 s. Use the ground coefficient in air.
+        // GDD-007 암기 평타의 발사 순서와 공중 여부 보존
         static readonly float[] knifeTiming={.14f,.25f,.37f,.48f,.61f,.73f,.86f,1f};
         const float KnifeSpeed=21f, KnifeRange=6.5f;
 
         public struct KnifeFlight : INetworkStruct
         {
             public float x,y,travel;
-            public int dir;
+            public int dir,step;
+            public NetworkBool airborne;
         }
 
         void ThrowKnives(ref Combat f,int owner,float x,float y,int dir,int key){
@@ -22,7 +23,7 @@ namespace Baekgyurok.Playground
             while(f.hits<3 && key>=1+2*f.hits){
                 int n=f.hits++;
                 float height=n==0?33:n==1?27:31;
-                var blade=new KnifeFlight{x=x,y=y+height/32f,dir=dir};
+                var blade=new KnifeFlight{step=n,airborne=f.move==3,x=x,y=y+height/32f,dir=dir};
                 FlyKnife(ref blade,owner,.72f+KnifeSpeed*Mathf.Max(0,f.clock-knifeTiming[n*2]*f.Length));
                 if(n==0)f.firstKnife=blade;
                 else if(n==1)f.secondKnife=blade;
@@ -35,10 +36,11 @@ namespace Baekgyurok.Playground
             step=Mathf.Min(step,KnifeRange-blade.travel);
             for(int k=0;k<targets.Length;k++){
                 int j=blade.dir>0?k:1-k;
+                if(Models[j].Defeated)continue;
                 float d=(TargetX(j)-blade.x)*blade.dir;
                 if(d<-.25f || d>step+.25f || blade.y>1.65f)continue;
                 ref var hit=ref impacts[j];
-                hit.damage=4.5f;
+                hit.damage=PracticeHit(owner,j,Data.Family.암기,false,blade.step,blade.airborne);
                 hit.attacker=owner;
                 hit.facing=blade.dir;
                 hit.flash=.36f;

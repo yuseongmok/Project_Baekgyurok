@@ -26,7 +26,7 @@ namespace Baekgyurok.Playground
             if(f.ranged || f.move==3)return 0;
             int distance=f.spear?spearSteps[f.move]:f.club?6:stepPixels[f.move];
             int Offset(float t)=>Mathf.RoundToInt(distance*Mathf.InverseLerp(f.club?.36f:f.spear?.24f:.17f,f.club?.51f:f.spear?.42f:.37f,t/f.Length));
-            return (Offset(f.clock+dt)-Offset(f.clock))/32f;
+            return (Offset(f.clock+dt*f.fighter.AttackSpeedPercent/100f)-Offset(f.clock))/32f;
         }
         // Animator updates the unarmed sprite after Update. Match its exact frame here.
         public void Sync(){
@@ -78,6 +78,8 @@ namespace Baekgyurok.Playground
         }
         public struct Combat : INetworkStruct
         {
+            // 개인별로 복제되는 전투 능력치와 사용 중인 장비
+            public Baekgyurok.Combat.FighterState fighter;
             public NetworkBool queued,airUsed,landed;
             public int weapon,queuedFacing,bridge,move,hits,frame;
             public float clock,stop;
@@ -92,7 +94,9 @@ namespace Baekgyurok.Playground
             public bool bow=>weapon==7 || weapon==8;
             public CharmVolley volley,previousVolley;
             public float charmFollow;
-            public float charmCooldown,wardCooldown,shieldTime,shieldFraction;
+            public float charmCooldown,wardCooldown;
+            public float shieldTime => fighter.ShieldSeconds;
+            public float shieldFraction => fighter.ShieldFraction;
             public bool charm=>weapon==9 || weapon==10;
             public KnifeFlight firstKnife,secondKnife,thirdKnife;
             public float knifeCooldown,boltCooldown;
@@ -119,8 +123,6 @@ namespace Baekgyurok.Playground
         readonly SpriteRenderer[] pickups;
         static readonly float[] bowTiming={.08f,.19f,.30f,.45f,.54f,.67f,.83f,1};
         static readonly float[] clubTiming={.12f,.26f,.40f,.49f,.60f,.74f,.87f,1f};
-        // GDD-007 p.4. Air damage is provisional, equal to the opening thrust.
-        static readonly int[] spearDamage={10,11,16,10};
         static readonly int[] spearSteps={4,5,9};
         static readonly float[] spearDuration={.38f,.40f,.52f,.34f};
         static readonly float[] spearTiming={.08f,.19f,.30f,.39f,.54f,.67f,.83f,1};
@@ -129,7 +131,6 @@ namespace Baekgyurok.Playground
         public const int SpearPadding=22;
         static readonly float[] spearReach={2.90f,3.00f,3.18f,2.95f};
         static readonly float[] duration={.35f,.35f,.5f,.32f};
-        static readonly int[] power={9,10,15,10};
 
         public static readonly Vector4 InitialPickups=new Vector4(-2.75f,2.75f,-.75f,.75f);
         public Vector4 pickupPositions=InitialPickups;
@@ -366,7 +367,7 @@ namespace Baekgyurok.Playground
             else if(f.spear)spearPositions[f.weapon-5]=x;
             else pickupPositions[f.weapon-1]=x;
             f.charmFollow=0;
-            f.weapon=0;
+            Equip(ref f,0);
         }
         public void Cancel(int i){
             ref var f=ref combat[i];
@@ -394,8 +395,7 @@ namespace Baekgyurok.Playground
             AdvanceVolley(ref f.previousVolley,i,dt);
             AdvanceVolley(ref f.volley,i,dt);
             f.wardCooldown=Mathf.Max(0,f.wardCooldown-dt);
-            f.shieldTime=Mathf.Max(0,f.shieldTime-dt);
-            if(f.shieldTime==0)f.shieldFraction=0;
+            f.fighter.AdvanceShield(dt);
             f.charmFollow=Mathf.Max(0,f.charmFollow-dt);
             f.charmCooldown=Mathf.Max(0,f.charmCooldown-dt);
             f.bowCooldown=Mathf.Max(0,f.bowCooldown-dt);
@@ -419,12 +419,13 @@ namespace Baekgyurok.Playground
             if(a.dir==0)return;
             for(int index=0;index<2;index++){
                 int j=a.dir>0?index:1-index;
+                if(Models[j].Defeated)continue;
                 float d=(TargetX(j)-a.x)*a.dir;
                 if(d<-.25f || d>distance+.25f)continue;
                 float height=a.y+a.slope*Mathf.Clamp(d,0,distance);
                 if(height<0 || height>1.65f)continue;
                 // GDD-007 normal shot 140%. Air coefficient pending.
-                impacts[j]=new Impact{seals=impacts[j].seals,attacker=owner,damage=volley?11:14,facing=a.dir,
+                impacts[j]=new Impact{seals=impacts[j].seals,attacker=owner,damage=PracticeHit(owner,j,Data.Family.활,volley,0,!volley && a.slope!=0),facing=a.dir,
                     spark=volley?VolleyHit:PoisonHit,flash=.36f,height=height-.5f};
                 a=default;
                 return;
@@ -477,7 +478,7 @@ namespace Baekgyurok.Playground
             if(tap && !f.armed){
                 int slot=Nearby(x);
                 if(y>0 || slot<0)return;
-                f.weapon=slot+1;
+                Equip(ref f,slot+1);
             }else if(tap){
                 if(!Attacking(i) && !f.airUsed && (!f.knife || f.knifeCooldown<.0001f)
                     && (!f.charm || f.charmCooldown<.0001f)
@@ -485,7 +486,7 @@ namespace Baekgyurok.Playground
             }
             if(!f.armed)return;
             if(Attacking(i)){
-                f.clock+=dt;
+                f.clock+=dt*f.fighter.AttackSpeedPercent/100f;
                 float length=f.Length;
                 if(Diving(i))f.clock=Mathf.Min(f.clock,.48f*length);
                 if(f.clock>=length){
@@ -548,12 +549,13 @@ namespace Baekgyurok.Playground
             int firstContact=f.spear || f.club || f.move==0 || f.move==2?4:3;
             if(key<firstContact || key>4)return;
             for(int j=0;j<targets.Length;j++){
+                if(Models[j].Defeated)continue;
                 ref var target=ref impacts[j];
                 float ahead=(TargetX(j)-x)*facing;
                 float reach=f.spear?spearReach[f.move]:f.club?1.85f:2.25f;
                 if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>reach || y>.99f)continue;
                 f.hits|=1<<j;
-                target.damage=f.spear?spearDamage[f.move]:f.club?(f.move==0?20:28):power[f.move];
+                target.damage=PracticeHit(i,j,f.spear?Data.Family.창:f.club?Data.Family.둔기:Data.Family.도검,false,f.move,f.move==3);
                 target.flash=.36f;
                 target.attacker=i;
                 target.spark=f.hwando?CrossHit+f.move:f.club?(f.move==0?GustHit:SmashHit):f.spear?(f.move==2?PierceHit:ThrustHit):f.move<2?33:39;
@@ -577,6 +579,12 @@ namespace Baekgyurok.Playground
             }
             for(int i=0;i<2;i++){
                 var f=combat[i];
+                if(!online || fighters[i].actor.gameObject.activeSelf){
+                    // 확정된 개인별 측정치 표시
+                    var stats=state[i].combat.fighter;
+                    GUI.Box(new Rect(14+664*i,124,208,42),
+                        $"{i+1}P   HP {stats.Health:0.#}/{stats.MaxHealth:0.#}   F {stats.Gauge:0.#}%\nHits {stats.HitSequence}   DMG {stats.TotalDamage:0.##}");
+                }
                 if(f.shieldTime>0 && (!online || selected==i))
                     GUI.Box(new Rect(285+170*i,99,160,22),$"Shield {f.shieldFraction*100:0.#}%  {f.shieldTime:0.0}s");
                 string key=selected==i?"A":"K";
@@ -587,10 +595,17 @@ namespace Baekgyurok.Playground
                 }
                 if(!online || selected==i)GUI.Box(new Rect(285+170*i,48,160,23),$"{i+1}P  [{key}] {WeaponHint(i,state[i])}");
                 var target=targets[i];
+                // 모형 선택 및 남은 체력은 확정 상태에서 표시
+                var model=Models[i];
+                if(model.MonsterId!=0)
+                    GUI.Box(new Rect(14+664*i,168,208,42),
+                        $"#{model.MonsterId}   HP {model.Health:0.#}/{model.MaxHealth:0.#}\n"+
+                        (model.Defeated?"Defeated  [R]":$"DEF {model.Defense}   Break {model.Suppression:0}%"));
                 if(impacts[i].seals>0)Label(target.body.transform.position,$"Seal {impacts[i].seals}/3",1.75f);
-                if(impacts[i].flash>0)Label(target.body.transform.position,"-"+impacts[i].damage,2.5f-impacts[i].flash);
+                if(impacts[i].flash>0)Label(target.body.transform.position,impacts[i].damage>0?$"-{impacts[i].damage:0.##}":"--",2.5f-impacts[i].flash);
             }
             GUI.Box(new Rect(140,48,135,23),"[B] Drop weapon");
+            if(!online || selected==0)GUI.Box(new Rect(14,48,122,23),"[M] Model + reset");
         }
     }
 }

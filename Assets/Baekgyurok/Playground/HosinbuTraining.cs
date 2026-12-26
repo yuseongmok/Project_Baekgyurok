@@ -66,6 +66,7 @@ namespace Baekgyurok.Playground
             float step=Mathf.Min(dt*CharmSpeed/scale,limit);
             int target=-1;
             for(int j=0;j<targets.Length;j++){
+                if(Models[j].Defeated)continue;
                 float d=(TargetX(j)-shot.x)*shot.dir;
                 float contact=Mathf.Max(0,d-.25f);
                 if(shot.slope<0)contact=Mathf.Max(contact,(shot.y-1.65f)/-shot.slope);
@@ -84,7 +85,7 @@ namespace Baekgyurok.Playground
             // Seals belong to the target. A splash never adds another seal.
             ref var hit=ref impacts[target];
             hit.attacker=owner;
-            hit.damage=6;
+            hit.damage=PracticeHit(owner,target,Data.Family.부적,false,0,shot.slope!=0);
             hit.flash=.36f;
             hit.facing=shot.dir;
             hit.height=shot.y-.5f;
@@ -97,11 +98,12 @@ namespace Baekgyurok.Playground
             shot.detonated=true;
             shot.burst=LargePulse;
             for(int j=0;j<targets.Length;j++){
+                if(Models[j].Defeated)continue;
                 float dx=Mathf.Max(0,Mathf.Abs(TargetX(j)-shot.x)-.25f);
                 float dy=Mathf.Max(0,shot.y-1.65f);
                 if(dx*dx+dy*dy>1f)continue;
                 ref var splash=ref impacts[j];
-                splash.damage=j==target?24:18;
+                if(j!=target)splash.damage=PracticeHit(owner,j,Data.Family.부적,false,0,shot.slope!=0);
                 splash.attacker=owner;
                 splash.flash=.36f;
                 splash.facing=shot.dir;

@@ -1,4 +1,5 @@
 using Fusion;
+using Baekgyurok.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -105,7 +106,7 @@ namespace Baekgyurok.Playground
                 m.x=actor.transform.position.x;
                 m.y=Mathf.Max(0,actor.transform.position.y-Floor);
                 m.facing=actor.flipX?-1:1;
-                if(savedLocal)m.combat.weapon=savedWeapons[i];
+                if(savedLocal)training.Equip(ref m.combat,savedWeapons[i]);
                 state[i]=m;
                 if(training!=null)training.combat[i]=m.combat;
             }
@@ -117,6 +118,10 @@ namespace Baekgyurok.Playground
         [Networked] public PlayerRef Guest { get; set; }
         [Networked] public HwandoTraining.Impact LeftHit { get; set; }
         [Networked] public HwandoTraining.Impact RightHit { get; set; }
+
+        // 늦게 참가한 사자에게도 모형별 체력과 상태 시간 복원
+        [Networked] public MonsterState LeftModel { get; set; }
+        [Networked] public MonsterState RightModel { get; set; }
 
         [Networked] public Vector4 PickupPositions { get; set; }
         [Networked] public Vector2 SpearPositions { get; set; }
@@ -133,10 +138,29 @@ namespace Baekgyurok.Playground
         GUIStyle noticeStyle;
         readonly int[] shownDash = new int[2];
 
-        static Motion Initial(int i) => new Motion {
+        // 새 훈련에서 개인별 체력과 게이지 초기화
+        private Motion Initial(int i) => new Motion {
             x=i==0 ? -1.75f : 1.75f, facing=1, charges=2, dashSample=-1,
-            combat=HwandoTraining.Combat.Empty
+            combat=InitialCombat(i)
         };
+
+        // 참가 전 빈 슬롯과 독립 실행에서는 미수련 기본값 사용
+        private HwandoTraining.Combat InitialCombat(int i)
+        {
+            // 동작과 쿨타임 초기화
+            var combat = HwandoTraining.Combat.Empty;
+            if (training == null) return combat;
+
+            // 호스트가 승인한 개인별 수련 복원
+            var room = RoomSession.Current;
+
+            // 실제 참가자가 있는 경우에만 해당 토큰 참조
+            var levels = online && room && (i == 0 || Guest != PlayerRef.None)
+                ? room.TrainingFor(i == 0 ? Runner.LocalPlayer : Guest) : default;
+            combat.fighter = FighterState.Create(training.Database, levels, i + 1);
+            return combat;
+        }
+
 
         void Start()
         {
@@ -172,19 +196,23 @@ namespace Baekgyurok.Playground
                 if (Guest!=other)
                 {
                     Guest=other;
+                    if (LeftHit.attacker == 1) LeftHit = default;
+                    if (RightHit.attacker == 1) RightHit = default;
                     Ihyeon=Initial(1);
                 }
             }
             // Rebuild the working state on prediction and resimulation. Resolve a
             // contested pickup in host-first order, then replicate the winning slot.
             Restore();
+            training.Predicting = !HasStateAuthority;
             float dt=Runner.DeltaTime;
             AgeImpacts(dt);
             if (HasStateAuthority)
             {
                 Runner.TryGetInputForPlayer(Runner.LocalPlayer,out PlayerCommand host);
-                if (host.Reset)
+                if (host.Reset || host.ChangeModel)
                 {
+                    LeftModel = RightModel = training.ResetModel(host.ChangeModel);
                     Gangrim=Initial(0);
                     Ihyeon=Initial(1);
                     PickupPositions=HwandoTraining.InitialPickups;
@@ -209,6 +237,8 @@ namespace Baekgyurok.Playground
                 state[0].combat=training.combat[0];
                 Gangrim=state[0];
             }
+            // 공유 장비와 피격 결과는 호스트만 확정
+            if (!HasStateAuthority) return;
             PickupPositions=training.pickupPositions;
             SpearPositions=training.spearPositions;
             BowPositions=training.bowPositions;
@@ -216,6 +246,8 @@ namespace Baekgyurok.Playground
             KnifePositions=training.knifePositions;
             LeftHit=training.impacts[0];
             RightHit=training.impacts[1];
+            LeftModel=training.Models[0];
+            RightModel=training.Models[1];
         }
 
         void Restore()
@@ -230,6 +262,8 @@ namespace Baekgyurok.Playground
             training.knifePositions=KnifePositions;
             training.impacts[0]=LeftHit;
             training.impacts[1]=RightHit;
+            training.Models[0]=LeftModel;
+            training.Models[1]=RightModel;
         }
 
         public override void Render()
@@ -250,6 +284,7 @@ namespace Baekgyurok.Playground
         {
             if (online) return;
             training?.ClearTrails();
+            training?.ResetModel(false);
             if(training!=null)training.showWake=true;
             if(training!=null) training.pickupPositions=HwandoTraining.InitialPickups;
             if(training!=null) training.spearPositions=HwandoTraining.InitialSpears;
@@ -274,18 +309,24 @@ namespace Baekgyurok.Playground
         {
             if(training==null)return;
             for(int i=0;i<2;i++)
+            {
                 training.impacts[i].flash=Mathf.Max(0,training.impacts[i].flash-dt);
+                if (!training.Predicting) training.Models[i].Advance(dt);
+            }
         }
 
         void Update()
         {
             var k=Keyboard.current;
+            if (online && k != null && k.escapeKey.wasPressedThisFrame && RoomSession.Current)
+                RoomSession.Current.Leave();
             if(k!=null){
                 if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
                 if(k.hKey.wasPressedThisFrame) showHelp=!showHelp;
             }
             if(online)return;
             if(k!=null && k.tabKey.wasPressedThisFrame)selected=1-selected;
+            if(k!=null && k.mKey.wasPressedThisFrame){ training?.ResetModel(true); ResetActors(); return; }
             if(k!=null && k.rKey.wasPressedThisFrame){ ResetActors(); return; }
             float dt=Mathf.Min(Time.deltaTime,.05f);
             AgeImpacts(dt);
@@ -311,6 +352,7 @@ namespace Baekgyurok.Playground
         void Simulate(int i,PlayerCommand input,float dt)
         {
             ref var m=ref state[i];
+            if (training != null && m.combat.fighter.Down) return;
             int dir=Mathf.Clamp(input.Direction,-1,1);
             bool press=input.Jump,hold=input.Hold,dash=input.Dash,attack=input.Attack;
             if(training!=null){
@@ -386,7 +428,9 @@ namespace Baekgyurok.Playground
             float oldX=m.x;
             // Front-load the dash burst while preserving the total distance.
             float distance=burst*(1.55f-.55f*(2*elapsed+burst)/DashTime);
-            m.x=Mathf.Clamp(m.x+m.facing*dashSpeed*distance+dir*speed*dt,-Limit,Limit);
+            // 경공은 일반 이동에 적용하고 대시 거리 유지
+            float movement = training != null ? m.combat.fighter.MoveSpeedPercent / 100f : 1f;
+            m.x=Mathf.Clamp(m.x+m.facing*dashSpeed*distance+dir*speed*movement*dt,-Limit,Limit);
             if (!hold && m.vy>0) m.vy=Mathf.Min(m.vy,jump*.5f);
             if(m.y>0 && training!=null && (training.DrawGlide(i) || training.FlameGlide(i) || training.WardGlide(i) || training.BoltGlide(i)))m.vy=0;
             else m.vy-=gravity*dt;

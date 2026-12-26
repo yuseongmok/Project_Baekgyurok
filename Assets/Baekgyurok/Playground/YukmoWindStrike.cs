@@ -8,7 +8,6 @@ namespace Baekgyurok.Playground
         // floor-relative pixel positions. A negative front means no hit.
         const int WindMove=5;
         public const int WindFrames=16, WindPivot=72;
-        const float WindCooldown=6f;
         static readonly float[] windEnds={
             .06f,.125f,.20f,.28f,.335f,.38f,.425f,.47f,
             .515f,.56f,.605f,.65f,.695f,.74f,.795f,.86f
@@ -28,7 +27,7 @@ namespace Baekgyurok.Playground
                 if(!tap || c.move>=0 || c.windCooldown>.0001f || !fighters[i].wind[0])return false;
                 if(dir!=0)facing=dir;
                 Begin(ref c,WindMove);
-                c.windCooldown=WindCooldown;
+                c.windCooldown=SkillCooldown(i);
             }
             if(y>0){
                 c.frame=y>1.8f?4:5;
@@ -53,11 +52,12 @@ namespace Baekgyurok.Playground
             if(front<0 || previous>=13 || key==previous)return true;
             int back=Mathf.Max(0,WindFront(previous));
             for(int j=0;j<targets.Length;j++){
+                if(Models[j].Defeated)continue;
                 float distance=(TargetX(j)-x)*facing*32;
                 if((c.hits & (1<<j))!=0 || distance<back-8 || distance>front+8)continue;
                 c.hits|=1<<j;
                 ref var hit=ref impacts[j];
-                hit.damage=30;
+                hit.damage=PracticeHit(i,j,Data.Family.둔기,true);
                 hit.attacker=i;
                 hit.facing=facing;
                 hit.spark=WaveHit;

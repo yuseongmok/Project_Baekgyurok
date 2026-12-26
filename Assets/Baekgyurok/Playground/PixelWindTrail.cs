@@ -14,7 +14,7 @@ namespace Baekgyurok.Playground
         float elapsed;
         public PixelWindTrail(Transform root,string name):base(root,name+" wind",name+" gusts",92){
             if(wind!=null)return;
-            var asset=Resources.Load<TextAsset>("BaekgyurokWind");
+            var asset=Data.CombatAssets.Load().Wind;
             var tex=new Texture2D(2,2);
             if(asset && tex.LoadImage(asset.bytes) && tex.width==588 && tex.height==128)
                 wind=tex.GetPixels32();

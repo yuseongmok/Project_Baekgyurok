@@ -5,6 +5,7 @@ using Fusion.Photon.Realtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using Baekgyurok.Combat;
 
 namespace Baekgyurok
 {
@@ -13,6 +14,8 @@ namespace Baekgyurok
         public int Direction, Climb;
         public NetworkBool Talk, Cancel;
         public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill;
+        // 연무장 모형 전환 요청
+        public NetworkBool ChangeModel;
     }
 
     /// <summary>
@@ -29,6 +32,9 @@ namespace Baekgyurok
         bool connected, leaving;
         PlayerCommand pending;
 
+        // 로컬 프로필과 전투 데이터 버전
+        private byte[] registration;
+
         // 개인 프로필과 호스트 전용 진행도
         internal SaveFiles Files { get; private set; }
         internal CampaignSave Campaign { get; private set; }
@@ -44,7 +50,7 @@ namespace Baekgyurok
         // 호스트에서 확정한 변경만 다음 저장 대상으로 지정
         internal void MarkChanged()
         {
-            if (Host) dirty = true;
+            if (Host && Campaign != null) dirty = true;
         }
 
 
@@ -73,8 +79,12 @@ namespace Baekgyurok
 
 
         // 연결 토큰을 본부와 동일한 영속 ID로 변환
-        internal static string GuestId(byte[] token) =>
-            token?.Length == 16 ? new Guid(token).ToString("N") : null;
+        internal static string GuestId(byte[] token) => CombatRegistration.Id(token);
+
+
+        // 호스트와 게스트의 수련을 동일한 등록 형식으로 복원
+        internal TrainingLevels TrainingFor(PlayerRef player) =>
+            CombatRegistration.Levels(player == runner.LocalPlayer ? registration : runner.GetPlayerConnectionToken(player));
 
 
         // 호스트와 같은 프로필이거나 ID가 없는 참가 요청 거절
@@ -82,7 +92,8 @@ namespace Baekgyurok
         {
             // 현재 방에서만 게스트 프로필 확인
             string id = GuestId(token);
-            if (!Host || leaving || id == null || id == Files.Profile.Id) request.Refuse();
+            if (!Host || leaving || id == null || id == Files.Profile.Id ||
+                !CombatRegistration.Compatible(registration, token)) request.Refuse();
             else request.Accept();
         }
 
@@ -107,10 +118,11 @@ namespace Baekgyurok
 
 
         // 캠페인 선택 여부에 따라 호스트 또는 참가자로 연결
-        internal static async Task<ShutdownReason> Connect(string code, SaveFiles files, int slot, CampaignSave campaign)
+        internal static async Task<ShutdownReason> Connect(string code, SaveFiles files, int slot, CampaignSave campaign,
+            bool training = false)
         {
             // 참가자는 로컬 캠페인을 전달하지 않음
-            bool host = campaign != null;
+            bool host = campaign != null || training;
             var root = new GameObject("Room session");
             DontDestroyOnLoad(root);
             var session = root.AddComponent<RoomSession>();
@@ -122,6 +134,7 @@ namespace Baekgyurok
             session.Campaign = campaign;
             try
             {
+                session.registration = CombatRegistration.Create(files.Profile);
                 var peer = new GameObject("Fusion peer");
                 DontDestroyOnLoad(peer);
                 var events = peer.AddComponent<NetworkEvents>();
@@ -143,7 +156,7 @@ namespace Baekgyurok
                 {
                     GameMode = host ? GameMode.Host : GameMode.Client,
                     SessionName = code,
-                    ConnectionToken = host ? null : Guid.ParseExact(files.Profile.Id, "N").ToByteArray(),
+                    ConnectionToken = host ? null : session.registration,
                     PlayerCount = 2,
                     IsVisible = false,
                     EnableClientSessionCreation = false,
@@ -154,7 +167,7 @@ namespace Baekgyurok
                 {
                     var scenes = new NetworkSceneInfo();
                     scenes.AddSceneRef(SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(
-                        "Assets/Scenes/BaekgyurokNightHall.unity")), LoadSceneMode.Single);
+                        training ? "Assets/Scenes/BaekgyurokTraining.unity" : "Assets/Scenes/BaekgyurokNightHall.unity")), LoadSceneMode.Single);
                     args.Scene = scenes;
                 }
                 var result = await runner.StartGame(args);
@@ -190,6 +203,7 @@ namespace Baekgyurok
             if (keys.sKey.wasPressedThisFrame) pending.Skill = true;
             if (keys.bKey.wasPressedThisFrame) pending.Drop = true;
             if (Host && keys.rKey.wasPressedThisFrame) pending.Reset = true;
+            if (Host && keys.mKey.wasPressedThisFrame) pending.ChangeModel = true;
             pending.Climb = (keys.upArrowKey.isPressed ? 1 : 0) - (keys.downArrowKey.isPressed ? 1 : 0);
             if (keys.fKey.wasPressedThisFrame) pending.Talk = true;
             if (keys.escapeKey.wasPressedThisFrame) pending.Cancel = true;
@@ -198,6 +212,7 @@ namespace Baekgyurok
         void SendInput(NetworkRunner source, NetworkInput input)
         {
             input.Set(pending);
+            pending.ChangeModel = false;
             pending.Talk = pending.Cancel = false;
             pending.Jump = pending.Dash = pending.Attack = pending.Skill = pending.Drop = pending.Reset = false;
         }

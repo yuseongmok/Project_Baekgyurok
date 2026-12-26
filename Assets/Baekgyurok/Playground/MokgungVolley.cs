@@ -22,7 +22,7 @@ namespace Baekgyurok.Playground
                 if(!tap || c.move>=0 || c.volleyCooldown>0 || !fighters[i].bows[8])return false;
                 if(dir!=0)facing=dir;
                 Begin(ref c,VolleyMove);
-                c.volleyCooldown=6;
+                c.volleyCooldown=SkillCooldown(i);
             }
             float previous=c.clock;
             c.clock+=dt;

@@ -1,0 +1,2 @@
+﻿Id,MaxHealth,Attack,Defense,AttackSpeedPercent,MoveSpeedPercent,CriticalChancePercent,CriticalDamagePercent,CooldownReductionPercent
+1,100,10,0,100,100,5,150,0

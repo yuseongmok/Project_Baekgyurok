@@ -1,0 +1,2 @@
+﻿Id,BasicStatusPercent,SkillStatusPercent,SpellStatusPercent,UltimateStatusPercent,BasicChargePercent,SkillChargePercent,SpellChargePercent,NormalKillChargePercent,EliteKillChargePercent,ResonanceChargePercent,UltimateCostPercent
+1,10,30,50,100,2,5,5,3,10,10,100

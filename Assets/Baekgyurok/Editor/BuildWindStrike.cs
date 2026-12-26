@@ -10,7 +10,7 @@ namespace Baekgyurok.Editor
         const string WindFolder=Out+"YukmoWindStrike/";
         [MenuItem("Baekgyurok/Rebuild Yukmo wind strike")]
         public static void BuildWindStrike(){
-            const string resource="Assets/Baekgyurok/Resources/BaekgyurokWind.bytes";
+            const string resource=CombatImporter.WindPath;
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(resource));
             System.IO.File.Copy("Docs/Art/Sources/PVFX/WindSlashWave.png",resource,true);
             AssetDatabase.ImportAsset(resource,ImportAssetOptions.ForceSynchronousImport);
