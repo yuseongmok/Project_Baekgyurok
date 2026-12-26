@@ -1346,6 +1346,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3283ad6d675a77440aba36229e83ff89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.HeadquartersHall
+  underworldMist: 0
+  taegyeomSheet: {fileID: 0}
+  mucheolSheet: {fileID: 0}
+  hallRim: {fileID: 0}
+  yeonhwaSheet: {fileID: 0}
+  objectSheet: {fileID: 0}
+  strikeSheets: []
+  useC3Dialogue: 0
+  c3TaegyeomGangrim: {fileID: 0}
+  c3YeonhwaIhyeon: {fileID: 0}
+  c3MucheolCheolsan: {fileID: 0}
+  c3SeogyeomDeoksu: {fileID: 0}
+  c3GateSentries: {fileID: 0}
+  c3OuterSentries: {fileID: 0}
+  c3Panel: {fileID: 0}
+  seogyeomSheet: {fileID: 0}
+  cheolsanSheet: {fileID: 0}
+  deoksuSheet: {fileID: 0}
+  windSheet: {fileID: 0}
   view: {fileID: 1627792577}
   planes:
   - {fileID: 1905543788}

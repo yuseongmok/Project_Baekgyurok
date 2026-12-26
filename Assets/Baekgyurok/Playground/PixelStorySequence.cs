@@ -87,6 +87,8 @@ namespace Baekgyurok.Playground
                 Debug.LogError("Story scene missing from build: "+nextScenePath,this);
                 yield break;
             }
+            if(nextScenePath==TrainingRoute.Yard)
+                TrainingRoute.BeginStory();
             SceneManager.LoadSceneAsync(index,LoadSceneMode.Single);
         }
 

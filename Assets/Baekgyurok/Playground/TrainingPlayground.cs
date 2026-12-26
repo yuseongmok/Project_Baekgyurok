@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace Baekgyurok.Playground
 {
-    public sealed class TrainingPlayground : NetworkBehaviour
+    public sealed partial class TrainingPlayground : NetworkBehaviour
     {
         public SpriteRenderer[] actors;
         public const float MarkerHeight = 56f / 32f + .22f;
@@ -131,6 +131,9 @@ namespace Baekgyurok.Playground
 
         int selected;
         bool showHelp = true;
+        bool visit, returning;
+        GUIStyle yardStyle;
+        static readonly string[] WeaponTitles={"환도","육모방망이","죽장","목궁","호신부","은장도"};
         bool online;
         PlayerRef displayedGuest;
         float guestNoticeUntil;
@@ -165,7 +168,13 @@ namespace Baekgyurok.Playground
         void Start()
         {
             online=online || RoomSession.Current;
-            if (!online) ResetActors();
+            var arrival=TrainingRoute.Arrive(false,out int slot,out _);
+            visit=gameObject.scene.path==TrainingRoute.Yard;
+            if (!online){
+                selected=slot;
+                ResetActors();
+                if(visit && arrival==TrainingRoute.Arrival.Story && training!=null)BeginLesson();
+            }
             else if (!Object || !Object.IsValid) actors[1].gameObject.SetActive(false);
         }
 
@@ -320,17 +329,25 @@ namespace Baekgyurok.Playground
             var k=Keyboard.current;
             if (online && k != null && k.escapeKey.wasPressedThisFrame && RoomSession.Current)
                 RoomSession.Current.Leave();
+            if(returning)return;
+            float dt=Mathf.Min(Time.deltaTime,.05f);
+            if(lesson!=Lesson.Free && DirectLesson(dt,k))return;
             if(k!=null){
+                if(visit && lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
+                    returning=TrainingRoute.Travel(true,selected,online?Runner:null);
+                    if(returning)return;
+                }
                 if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
                 if(k.hKey.wasPressedThisFrame) showHelp=!showHelp;
             }
             if(online)return;
-            if(k!=null && k.tabKey.wasPressedThisFrame)selected=1-selected;
-            if(k!=null && k.mKey.wasPressedThisFrame){ training?.ResetModel(true); ResetActors(); return; }
-            if(k!=null && k.rKey.wasPressedThisFrame){ ResetActors(); return; }
-            float dt=Mathf.Min(Time.deltaTime,.05f);
+            if(k!=null && k.tabKey.wasPressedThisFrame && lesson==Lesson.Free)selected=1-selected;
+            if(k!=null && lesson==Lesson.Free && k.rKey.wasPressedThisFrame){ ResetActors(); return; }
+            if(k!=null && lesson==Lesson.Free && k.mKey.wasPressedThisFrame){ training?.ResetModel(true); ResetActors(); return; }
             AgeImpacts(dt);
-            for(int i=0;i<2;i++){
+            var chiefBefore=state[0];
+            if(Sparring)BeforeBout(dt);
+            for(int i=Solo?1:0;i<2;i++){
                 bool main=i==selected;
                 PlayerCommand input=default;
                 if(k!=null){
@@ -340,12 +357,17 @@ namespace Baekgyurok.Playground
                     input.Jump=key.wasPressedThisFrame;
                     input.Hold=key.isPressed;
                     input.Dash=(main?k.shiftKey:k.uKey).wasPressedThisFrame;
-                    input.Drop=main && k.bKey.wasPressedThisFrame;
-                    input.Skill=(main?k.sKey:k.oKey).wasPressedThisFrame;
+                    input.Drop=lesson==Lesson.Free && main && k.bKey.wasPressedThisFrame;
+                    input.Skill=(!Solo||lesson==Lesson.Skill) && (main?k.sKey:k.oKey).wasPressedThisFrame;
                     input.Attack=(main?k.aKey:k.kKey).wasPressedThisFrame;
                 }
+                var before=state[i];
+                if(Sparring)GuideBout(i,ref input);
+                if(pending!=Lesson.Free && i==selected)input=default;
                 Simulate(i,input,dt);
+                if(Solo)CheckLesson(before);
             }
+            if(Sparring)ResolveBout(chiefBefore);
             DrawActors();
         }
 
@@ -513,6 +535,9 @@ namespace Baekgyurok.Playground
         {
             training?.Sync();
             training?.RenderTrails(Time.deltaTime);
+            if(visit){
+                FrameYard();
+            }
             var kick=training?.ImpactKick()??Vector3.zero;
             view.transform.position+=kick-appliedKick;
             appliedKick=kick;
@@ -521,8 +546,56 @@ namespace Baekgyurok.Playground
             view.rect=ratio>1 ? new Rect((1-1/ratio)/2,0,1/ratio,1) : new Rect(0,(1-ratio)/2,1,ratio);
         }
 
+        void DrawYard(Rect area)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
+            if(yardStyle==null){
+                noticeFont=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},24);
+                yardStyle=new GUIStyle(GUIStyle.none){font=noticeFont,alignment=TextAnchor.MiddleCenter};
+            }
+            float scale=area.width/640f;
+            var previous=GUI.color;
+            var gold=new Color(1,.76f,.43f);
+            var paper=new Color(1,.93f,.81f);
+            void Fill(float x,float y,float w,float h,Color tint){
+                GUI.color=tint;
+                GUI.DrawTexture(new Rect(x*scale,y*scale,w*scale,h*scale),Texture2D.whiteTexture);
+            }
+            void Label(float x,float y,float width,string text,int size,Color tint){
+                GUI.color=Color.white;
+                yardStyle.normal.textColor=tint;
+                yardStyle.fontSize=Mathf.Max(9,Mathf.RoundToInt(scale*size));
+                GUI.Label(new Rect(x*scale,y*scale,width*scale,22*scale),text,yardStyle);
+            }
+            GUI.BeginGroup(new Rect(area.x,Screen.height-area.yMax,area.width,area.height));
+            if(lesson!=Lesson.Free){
+                DrawLesson(Fill,Label);
+            }else if(showHelp){
+                var shade=new Color(.06f,.035f,.09f,.86f);
+                var combat=state[selected].combat;
+                int weapon=combat.weapon;
+                string name=selected==0?"강림":"이현";
+                string equipment=weapon>0?WeaponTitles[(weapon-1)/2]:"맨손";
+                Fill(9,9,149,23,shade);
+                Fill(9,9,2,23,gold);
+                Label(9,9,149,$"훈련장   ·   {name}   /   {equipment}",10,paper);
+                Fill(478,9,153,23,shade);
+                Label(478,9,153,online && selected==1?"방장이 본부 복귀 가능":online?"[E] 함께 본부로 복귀":"[E] 저승본부로 복귀",10,gold);
+                Fill(55,327,530,23,shade);
+                float cooldown=combat.hwando?combat.drawCooldown:combat.club?combat.windCooldown:
+                    combat.spear?combat.flameCooldown:combat.bow?combat.volleyCooldown:
+                    combat.charm?combat.wardCooldown:combat.boltCooldown;
+                string skill=cooldown>0?$"고유기 {cooldown:0.0}초":"고유기";
+                string action=weapon>0?$"A 공격   S {skill}   B 내려놓기":"무기 앞에서 A 장착";
+                Label(55,327,530,"← → 이동   Space 점프 ×2   Shift 대시   "+action+(online?"":"   Tab 교대")+"   H 숨기기",10,paper);
+            }
+            GUI.EndGroup();
+            GUI.color=previous;
+        }
+
         void OnGUI()
         {
+            if(visit){DrawYard(view.pixelRect);return;}
             if (!showHelp) return;
             var area=view.pixelRect;
             var old=GUI.matrix;
@@ -563,6 +636,7 @@ namespace Baekgyurok.Playground
             UnityEditor.AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;
 #endif
             training?.Dispose();
+            DisposeReport();
             if(noticeFont)Destroy(noticeFont);
         }
     }

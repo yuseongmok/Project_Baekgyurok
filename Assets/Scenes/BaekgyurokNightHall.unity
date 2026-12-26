@@ -1245,38 +1245,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1801710602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1801710598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
-  SortKey: 1872403482
-  SendPriority: 1
-  EnableInterpolation: 1
-  Flags: 262146
-  NestedObjects: []
-  NetworkedBehaviours:
-  - {fileID: 1801710603}
-  ForceRemoteRenderTimeframe: 0
---- !u!114 &1801710603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1801710598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5108a8a000724252a5b32d5c8cb430fa, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.HallNetwork
 --- !u!114 &1801710599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1289,10 +1257,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3283ad6d675a77440aba36229e83ff89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.HeadquartersHall
-  yeonhwaSheet: {fileID: 2800000, guid: 4fb8f12e550a4484a474020cb9e1eea7, type: 3}
-  seogyeomSheet: {fileID: 2800000, guid: a3625629831d44b4a810746201daf879, type: 3}
-  deoksuSheet: {fileID: 2800000, guid: feedf08865ad4a468163913d53a76329, type: 3}
+  underworldMist: 1
+  taegyeomSheet: {fileID: 2800000, guid: 6f170b3bc55a4f4894cfc4d0801dd192, type: 3}
   mucheolSheet: {fileID: 2800000, guid: 5d7c244500d143fe87af594d7f50ec93, type: 3}
+  hallRim: {fileID: 4800000, guid: 26610d64cbe74325a5169d8b64d2dfa0, type: 3}
+  yeonhwaSheet: {fileID: 2800000, guid: 4fb8f12e550a4484a474020cb9e1eea7, type: 3}
+  objectSheet: {fileID: 2800000, guid: 52b7101f64bf48619acdb5a8147a26fc, type: 3}
+  strikeSheets:
+  - {fileID: 2800000, guid: 9c9a831022b7aa54cbfbf27db4887e18, type: 3}
+  - {fileID: 2800000, guid: 44bc0944aecc1604f8e7d439c1a8f9b0, type: 3}
   useC3Dialogue: 1
   c3TaegyeomGangrim: {fileID: 2800000, guid: 10ab3ec2e3bb4b27a7cd8a53f8a56bdc, type: 3}
   c3YeonhwaIhyeon: {fileID: 2800000, guid: 82337e82f812493dbc885d7732bf0ffa, type: 3}
@@ -1301,15 +1274,10 @@ MonoBehaviour:
   c3GateSentries: {fileID: 2800000, guid: 6754c707082f48c1a3a75f5d10fd9add, type: 3}
   c3OuterSentries: {fileID: 2800000, guid: ab370ca6e37e4ae28cbbed5a182fa0f0, type: 3}
   c3Panel: {fileID: 2800000, guid: d6cf6b560966405aac2fa9edf7716ef1, type: 3}
-  taegyeomSheet: {fileID: 2800000, guid: 6f170b3bc55a4f4894cfc4d0801dd192, type: 3}
+  seogyeomSheet: {fileID: 2800000, guid: a3625629831d44b4a810746201daf879, type: 3}
   cheolsanSheet: {fileID: 2800000, guid: 2d14893a76fd4773b7bcb8710b8cf157, type: 3}
-  underworldMist: 1
+  deoksuSheet: {fileID: 2800000, guid: feedf08865ad4a468163913d53a76329, type: 3}
   windSheet: {fileID: 2800000, guid: 3ef8313dc13d48e0a06ac22bd31f7fca, type: 3}
-  hallRim: {fileID: 4800000, guid: 26610d64cbe74325a5169d8b64d2dfa0, type: 3}
-  objectSheet: {fileID: 2800000, guid: 52b7101f64bf48619acdb5a8147a26fc, type: 3}
-  strikeSheets:
-  - {fileID: 2800000, guid: 9c9a831022b7aa54cbfbf27db4887e18, type: 3}
-  - {fileID: 2800000, guid: 44bc0944aecc1604f8e7d439c1a8f9b0, type: 3}
   view: {fileID: 1627792577}
   planes:
   - {fileID: 1905543788}
@@ -1404,6 +1372,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nightWorkshops: 1
+--- !u!114 &1801710602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801710598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 3307339716
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 1801710603}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &1801710603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801710598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5108a8a000724252a5b32d5c8cb430fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.HallNetwork
+  _DestroyedCrates: 0
 --- !u!1 &1804951577
 GameObject:
   m_ObjectHideFlags: 0

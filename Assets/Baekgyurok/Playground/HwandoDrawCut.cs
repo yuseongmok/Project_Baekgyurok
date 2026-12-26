@@ -36,14 +36,14 @@ namespace Baekgyurok.Playground
             float start=x;
             x=Mathf.Clamp(x+facing*(DrawOffset(c.clock)-DrawOffset(from))/32f,-limit,limit);
             // Sweep the full displacement and blade, even across a long tick.
-            if(y>.99f)return true;
+            if(!sparring && y>.99f)return true;
             for(int j=0;j<targets.Length;j++){
-                if(Models[j].Defeated)continue;
-                if((c.hits & (1<<j))!=0 || (TargetX(j)-start)*facing<-.25f ||
-                   (TargetX(j)-x)*facing>1.85f)continue;
+                if(!sparring && Models[j].Defeated)continue;
+                if(Miss(i,j,y) || (c.hits & (1<<j))!=0 || (BladeTarget(j)-start)*facing<-.25f ||
+                   (BladeTarget(j)-x)*facing>1.85f)continue;
                 c.hits|=1<<j;
                 ref var hit=ref impacts[j];
-                hit.damage=PracticeHit(i,j,Data.Family.도검,true);
+                hit.damage=sparring ? 28 : PracticeHit(i,j,Data.Family.도검,true);
                 hit.attacker=i;
                 hit.facing=facing;
                 hit.spark=DrawHit;
