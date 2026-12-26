@@ -99,19 +99,6 @@ namespace Baekgyurok.Playground
             return R(Lerp(path[beat].px,path[beat+1].px,p));
         }
         static int Walker(int who,float t)=>(who==0?135:who==1?193:82)+Travel(who,t,out _,out _);
-        static int BootOffset(int who,int beat,float phase,int travel,bool left){
-            var path=march[who];
-            int Contact(int n){
-                if(n<0)return -6;
-                if(n==0)return 6;
-                if(n==path.Length-2)return path[n+1].px-6;
-                if(n==path.Length-1)return path[n].px+6;
-                return (path[n].px+path[n+1].px)/2;
-            }
-            int planted=Contact(beat);
-            int landing=R(Lerp(Contact(beat-1),Contact(beat+1),Ease(phase,0,1)));
-            return (left==(beat%2==0)?landing:planted)-travel-(left?-6:6);
-        }
         static int Speaker(int x,float t)=>x==493?ChiefX:Walker(x==407?1:0,t);
         void RoomCamera(float t){
             // Cut in the gaps between bubbles. Keep the lead on screen during the reveal.
@@ -823,171 +810,27 @@ namespace Baekgyurok.Playground
             }
         }
 
-        // Bake a complete, unlit cell per presentation frame. The same contact
-        // chart drives the footfall audio. Grounding is applied before lighting.
+        [SerializeField] Texture2D quartersWalk;
         const int WalkWidth=48, WalkHeight=56;
         readonly Color32[][] walkStrip=new Color32[3][];
         static int LastWalk(int who)=>who==0?330:who==1?321:341;
-        // The hands lead the first step. Foot contacts still start on frame 219.
         static int FirstWalk(int who)=>who==0?209:march[who][0].frame;
-        Color32[][] RecruitSleeves(){
-            const string keys="01aebcghj";
-            int[] ink={0x100c19,0x6f5070,0xf6b67f,0xffd58e,0xf2e2de,0xfff9ee,0xbb96ac,0xe0c4cb,0x997299};
-            // Replace the entire shoulder-to-hip block, including the empty
-            // space around each cuff. The standing sash stays under both arms.
-            Color32[] Cell(int pose,int top,bool handOffBelt,params string[] rows){
-                var cell=new Color32[64*64];
-                for(int y=8;y<64;y++)for(int x=0;x<64;x++)
-                    cell[y*64+x]=Texel(pose,x,y);
-                for(int j=0;j<rows.Length;j++){
-                    int y=top+j;
-                    System.Array.Clear(cell,y*64,64);
-                    if(y>=38)for(int x=25;x<=39;x++)
-                        cell[y*64+x]=Texel(handOffBelt&&x<30?1:0,x,y);
-                    for(int x=0;x<rows[j].Length;x++){
-                        char p=rows[j][x];
-                        if(p!='.')cell[y*64+16+x]=GateInk(ink[keys.IndexOf(p)]);
-                    }
-                }
-                // During the lift the hand is already drawn in the sleeve rows.
-                // Use the clasped robe below them, not the idle hand at the belt.
-                if(handOffBelt)
-                    for(int y=System.Math.Max(41,top+rows.Length);y<=43;y++)
-                        for(int x=22;x<30;x++)cell[y*64+x]=Texel(1,x,y);
-                return cell;
-            }
-            var loose=(int)Feeling.Loosen;
-            var low=Cell(loose,34,true,
-                ".....0gbbhgj01hbg1ghhhg0",
-                "....0gbbhg11jgcbg1hghbbg0",
-                "....0hbhg1jjjcbhghb10ghg0",
-                "....0hbhhbg10jgggggj00110",
-                "....0gbcbg10.........0gj0",
-                "....0hbbbg10.........0ae0",
-                "....0gbbhg0..........0a0",
-                ".....01jjg0",
-                "......010ae0",
-                ".........0a0");
-            var hang=Cell(loose,34,true,
-                "......0gbbhgj01hbg1ghhg0",
-                ".....0gbbhg1jgcbg1hghbh0",
-                ".....0hbhg10jcbhghb1hbh0",
-                "....0hbhhg10jgggggj1hhg0",
-                "....0hbbbg10........0jj0",
-                "....0hbbbh10.........0ae0",
-                "....0gbbhg0..........0a0",
-                ".....0jgg10",
-                "......00ae0",
-                ".......0aa0");
-            return new[]{
-                Cell(loose,31,false,
-                    "........0jhbbhg1gcbjg0..0ae0",
-                    ".......0jhcbbhg1hbg1hg0.0ea0",
-                    "......0jhbbbbg1jhc1hgh00110",
-                    ".....0gbbhgj01hbg1gj0ghbbbg0",
-                    "....0gbbhg11jgcbg1hg10hccbh0",
-                    "....0hbhg1jjjcbhghbb10ghhhg0",
-                    "....0ghccbhg0jgggggj0.0jgj0",
-                    ".....0hcccbh10.........010"),
-                Cell(loose,33,false,
-                    "......0jhbbbbg1jhc1hgh0",
-                    ".....0gbbhgj01hbg1ghhhg00ae0",
-                    "....0gbbhg11jgcbg1hghbbg0aa0",
-                    "....0hbhg1jjjcbhghb10hccbg0",
-                    "....0ghccbhg0jgggggj0ghhhg0",
-                    ".....0hcccbh10.......0jgj0",
-                    ".....0gbhhgj0.........010"),
-                Cell(loose,29,false),low,hang,
-                Cell(loose,34,true,
-                    ".....0gbbhgj01hbg1ghhhg0",
-                    "....0gbbhg11jgcbg1hghbbg0",
-                    "....0hbhg1jjjcbhghb10hbh0",
-                    "....0ghbhg10jgggggj00gj0",
-                    "....0hccbbhg0......0ae0",
-                    ".....0hbbbcbae0....0a0",
-                    ".....01ggghhaa0",
-                    "......011110"),
-                Cell(loose,33,true,
-                    "......0jhbbbbg1jhc1hgh0",
-                    ".....0gbbhgj01hbg1ghhhg0",
-                    "....0gbbhg11jgcbg100ae0g0",
-                    "....0hbhg10jhb0ae0hhaa0g0",
-                    "....0ghg0ghccbaae0bbbh10",
-                    ".....01jhbbbhg00.0hgj0",
-                    ".....01ggghgj0....010",
-                    "......011110"),
-                Cell(loose,33,true,
-                    "......0jhbbbbg1jhc1hg0",
-                    ".....0gbbhgj010ae00ae0g0",
-                    "....0gbbhg10jhaae0haa0bg0",
-                    "....0hbhg0jhbbbg0jhbbbh0",
-                    "....0ghg0gbcbhg00ghbhg0",
-                    ".....01jhbhgj0...01jj0",
-                    ".....01ggj10",
-                    "......000")
-            };
-        }
         void PrepareWalks(){
-            var sleeves=RecruitSleeves();
+            if(!quartersWalk || quartersWalk.width!=768 || quartersWalk.height!=1232)
+                throw new System.InvalidOperationException("Missing or invalid QuartersWalk atlas.");
+            ReadWalks(quartersWalk.GetPixels32());
+        }
+        void ReadWalks(Color32[] pixels){
+            int cell=0;
             for(int who=0;who<3;who++){
-                int start=FirstWalk(who);
-                var strip=walkStrip[who]=new Color32[(LastWalk(who)-start+1)*WalkWidth*WalkHeight];
-                for(int f=start;f<=LastWalk(who);f++)
-                    BakeWalk(strip,(f-start)*WalkWidth*WalkHeight,who,f,sleeves);
+                int count=LastWalk(who)-FirstWalk(who)+1;
+                var strip=walkStrip[who]=new Color32[count*WalkWidth*WalkHeight];
+                for(int n=0;n<count;n++,cell++)
+                    for(int y=0;y<WalkHeight;y++)
+                        System.Array.Copy(pixels,(1231-cell/16*WalkHeight-y)*768+cell%16*WalkWidth,
+                            strip,(n*WalkHeight+y)*WalkWidth,WalkWidth);
             }
         }
-
-        void BakeWalk(Color32[] strip,int first,int who,int f,Color32[][] sleeves){
-            bool rookie=who==0,lead=who==1;
-            int cell=lead?216:120;
-            int key=!rookie?-1:f<219?(f-209)/2:f<321?-1:f<323?4:f<325?3:f<327?5:f<329?6:7;
-            Color32 Source(int u,int v)=>key>=0?sleeves[key][64*v+32+u]:
-                rookie?Texel((int)Feeling.Relax,32+u,v):RoomPixel(cell+u,v+20);
-            void Put(int u,int v,Color32 c){
-                if(c.a!=0)strip[first+(v-8)*WalkWidth+24+u]=c;
-            }
-            int distance=Travel(who,f/24f,out int beat,out float phase);
-            float pass=Max(0,Sin(PI*phase));
-            int end=march[who][march[who].Length-1].frame;
-            float weight=Pulse(f,march[who][0].frame,end,6);
-            float settle=Pulse(f,end-2,end+5,3);
-            float side=(beat%2==0?1:-1)*Cos(PI*phase)*weight;
-            int dip=R((1-pass)*(lead?.61f:rookie?.86f:.74f)*weight+.8f*settle);
-            // Planted sole stays in world space. Compress the passing shin
-            // between the underside of the hem and the raised boot.
-            for(int leg=0;leg<2;leg++){
-                bool left=leg==0,passing=left==(beat%2==0);
-                int offset=BootOffset(who,beat,phase,distance,left);
-                int lift=passing?R((lead?3:2)*pass):0;
-                int knee=passing?R((rookie?2:1)*pass):0;
-                for(int y=55;y<=63-lift;y++){
-                    int src=y+R(lift*Ease(y,55,60-lift));
-                    int shin=offset+Clamp(knee-offset,-3,3);
-                    int dx=R(Lerp(shin,offset,Ease(y,55,60-lift)));
-                    for(int u=left?-11:2;u<=(left?-3:12);u++)
-                        Put(u+dx,y,Source(u,src));
-                }
-            }
-            // One rigid vertical translation for the entire coat, including
-            // the sash. Horizontal follow-through cannot skip a raster row.
-            for(int v=8;v<=55;v++){
-                float upper=1-Ease(v,30,41);
-                int lean=R(((rookie?2:lead?1:.65f)*weight+settle)*upper);
-                int hem=R((lead?1.4f:1)*side*Ease(v,43,54));
-                int shoulder=R(side*(rookie?1.15f:.9f)*Pulse(v,27,42,6));
-                for(int u=-18;u<=18;u++){
-                    var c=Source(u,v);
-                    if(rookie&&key<0&&v>=38&&v<=42&&u>=3&&u<=6){
-                        // Keep the silk under the far sleeve continuous into the hip.
-                        c=Texel(1,32+u,v);
-                        if(c.a==0&&u<=5)c=GateInk(u==5?0x6f5070:0xbb96ac);
-                    }
-                    if(c.a==0)continue;
-                    Put(u+lean+shoulder-hem,v+dip,c);
-                }
-            }
-        }
-
         bool DrawWalk(int who,int x,float t){
             int f=R(t*24);
             int start=FirstWalk(who);

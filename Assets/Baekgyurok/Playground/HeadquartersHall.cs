@@ -50,6 +50,16 @@ namespace Baekgyurok.Playground
         readonly Visual[] visuals=new Visual[2];
         bool online,paired;
         int destroyedCrates;
+        bool fromTraining, travelling;
+        internal bool FromTraining => fromTraining;
+        internal int CrateMask => destroyedCrates;
+        internal Walker HallSpawn(int i)
+        {
+            var actor = Initial(i);
+            if (fromTraining && drill)
+                actor.x = drill.transform.position.x + (i == 0 ? -1f : 1f);
+            return actor;
+        }
         internal static Walker Initial(int i)=>new Walker{
             x=(i==0?-53:53)/32f,dir=i==0?1:-1,charges=2,strike=-1,dashPhase=-1,contact=-1
         };
@@ -62,6 +72,16 @@ namespace Baekgyurok.Playground
             pool=new GameObject("Dash particles").transform;
             pool.SetParent(transform,false);
             ResetHall();
+            fromTraining=TrainingRoute.Arrive(true,out int returningSlot,out int broken)==TrainingRoute.Arrival.Returning;
+            if(fromTraining){
+                if(!online)selected=returningSlot;
+                destroyedCrates=broken;
+                for(int i=0;i<boxes.Length;i++)
+                    if(boxes[i] && (broken&(1<<i))!=0)boxes[i].enabled=false;
+                for(int i=0;i<2;i++)walkers[i]=HallSpawn(i);
+                cameraPixel=Mathf.Clamp(walkers[selected].x*32,-Pan,Pan);
+                FrameView(0);
+            }
         }
         public void ResetHall(){
             EndTalk(0); EndTalk(1);
@@ -83,6 +103,14 @@ namespace Baekgyurok.Playground
         }
         void Update(){
             var keys=Keyboard.current;
+            if(travelling)return;
+            if(keys!=null && ((keys.eKey.wasPressedThisFrame && CanTrain()) ||
+                (keys.tKey.wasPressedThisFrame && CanTravel()))){
+                var network=online?GetComponent<HallNetwork>():null;
+                if(!online || (network && network.Object && network.Object.IsValid && network.HasStateAuthority))
+                    travelling=TrainingRoute.Travel(false,selected,network?network.Runner:null,destroyedCrates);
+                if(travelling)return;
+            }
             if(online){
                 if(keys!=null && keys.hKey.wasPressedThisFrame)showSigns=!showSigns;
                 return;
@@ -193,6 +221,13 @@ namespace Baekgyurok.Playground
         }
         float DistanceTo(float x)=>online?Mathf.Abs(walkers[selected].x-x):
             Mathf.Min(Mathf.Abs(walkers[0].x-x),Mathf.Abs(walkers[1].x-x));
+        bool CanTravel(){
+            if(online && (!RoomSession.Current || !RoomSession.Current.Host))return false;
+            var p=walkers[selected];
+            return !travelling && walkers[0].contact<0 && walkers[1].contact<0 &&
+                   p.y<=0 && p.stairs<=0 && p.dash<=0 && p.strike<0;
+        }
+        bool CanTrain()=>CanTravel() && (Nearby(selected)==0 || (!online && Nearby(1-selected)==0));
         void OnGUI(){
             if(visuals[0]==null || !view)return;
             var area=view.pixelRect;
@@ -200,6 +235,17 @@ namespace Baekgyurok.Playground
             DrawConversations(area);
             if(online && walkers[selected].contact<0)DrawRoom(area);
             if(ShowingPortraits || !showSigns || stations==null)return;
+            if(caption==null){
+                if(!font)font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},18);
+                caption=new GUIStyle(GUI.skin.box){font=font,alignment=TextAnchor.MiddleCenter};
+                caption.normal.textColor=new Color(1,.88f,.67f);
+            }
+            if(CanTravel() && !CanTrain()){
+                float s=area.width/640f;
+                caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(10*s));
+                GUI.Box(new Rect(area.x+(online?454:536)*s,Screen.height-area.yMax+6*s,98*s,21*s),
+                    online?"[T] 함께 훈련장":"[T] 훈련장",caption);
+            }
             int first=-1,second=-1;
             for(int i=0;i<stations.Length;i++){
                 float sx=stations[i].position.x;
@@ -214,11 +260,6 @@ namespace Baekgyurok.Playground
                 float x=stations[i].position.x;
                 bool gate=i==3 && DistanceTo(0)<=2.5f;
                 if(gate)x=0;
-                if(caption==null){
-                    if(!font)font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR"},18);
-                    caption=new GUIStyle(GUI.skin.box){font=font,alignment=TextAnchor.MiddleCenter};
-                    caption.normal.textColor=new Color(1,.88f,.67f);
-                }
                 float scale=area.width/640;
                 caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(9*scale));
                 float left=second>=0?(i==first?114:338):Mathf.Clamp((x-view.transform.position.x)*32+320-94,3,449);

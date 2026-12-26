@@ -61,6 +61,9 @@ namespace Baekgyurok.Playground
             int tick=frame*3/16;
             if(tick==lastCloudTick)return;
             lastCloudTick=tick;
+            DrawMoon(moonClouds,moonPixels,tick);
+        }
+        internal static void DrawMoon(Texture2D moonClouds,Color32[] moonPixels,int tick){
             for(int row=0;row<MoonSize;row++){
                 int dy=row-MoonSize/2,y=MoonY+dy;
                 for(int col=0;col<MoonSize;col++){
@@ -213,4 +216,3 @@ namespace Baekgyurok.Playground
         }
     }
 }
-

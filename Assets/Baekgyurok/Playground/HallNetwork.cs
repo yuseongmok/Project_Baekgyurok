@@ -20,6 +20,7 @@ namespace Baekgyurok.Playground
         // 상태 권한에서만 유지하는 현 참가자별 본부 기록
         RoomSession room;
         PlayerBuild hostBuild, guestBuild;
+        PlayerRef returningGuest;
 
 
         // 본부 스폰 시 호스트 슬롯에서 공동 상태와 개별 위치 복원
@@ -29,13 +30,19 @@ namespace Baekgyurok.Playground
             room = RoomSession.Current;
             if (HasStateAuthority)
             {
+                DestroyedCrates = hall.CrateMask;
                 if (room && room.Host)
                 {
                     hostBuild = room.Campaign.current.Player(room.Files.Profile.Id);
                     DestroyedCrates = room.Campaign.destroyedCrates;
                 }
-                Gangrim = Restore(0, hostBuild);
-                Ihyeon = HeadquartersHall.Initial(1);
+                // 훈련장 동행자만 무철 옆에서 복귀하고 이후 접속자는 저장 위치를 쓴다.
+                returningGuest = PlayerRef.None;
+                if (hall.FromTraining)
+                    foreach (var player in Runner.ActivePlayers)
+                        if (player != Runner.LocalPlayer) returningGuest = player;
+                Gangrim = hall.FromTraining ? hall.HallSpawn(0) : Restore(0, hostBuild);
+                Ihyeon = hall.HallSpawn(1);
             }
             else Runner.SetIsSimulated(Object, true);
         }
@@ -88,7 +95,9 @@ namespace Baekgyurok.Playground
                         if (id != null && id != room.Files.Profile.Id)
                             guestBuild = room.Campaign.current.Player(id);
                     }
-                    Ihyeon = Restore(1, guestBuild);
+                    Ihyeon = other != PlayerRef.None && other == returningGuest
+                        ? hall.HallSpawn(1) : Restore(1, guestBuild);
+                    returningGuest = PlayerRef.None;
                 }
                 Runner.TryGetInputForPlayer(Runner.LocalPlayer, out PlayerCommand host);
                 Gangrim = Simulate(0, Gangrim, host);

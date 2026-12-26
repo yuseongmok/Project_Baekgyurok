@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BaekgyurokNightHall.unity
     guid: 3c2bdeb87164f4c42bd0bb5be9d4b4a0
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokIdle.unity
+    guid: 47d323d1674306e45837504188e0bab7
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokTraining.unity
+    guid: c564cadb6b424515bea0f3c45e8997ae
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokConscription.unity
+    guid: 31e437509ea14e24395049468854546f
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokBarracks.unity
+    guid: b62594eab9c54ea2bdbed1743d1fdacf
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokNightYard.unity
+    guid: a62b8e51e7454711917e5793a87b815d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

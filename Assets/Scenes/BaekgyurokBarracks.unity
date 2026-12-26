@@ -152,8 +152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.ConscriptionOpening
   quarters: {fileID: 2800000, guid: 6abbd615691f4dffa6f7ab65ebea6e3a, type: 3}
+  quartersWalk: {fileID: 2800000, guid: 32bf66d7c9f8435ba8944c65ad152061, type: 3}
   quartersLines: {fileID: 2800000, guid: 3158701aff2a421b9a1df78713143962, type: 3}
-  nextScenePath:
+  nextScenePath: Assets/Scenes/BaekgyurokNightYard.unity
   startInQuarters: 1
   courtAmbience: {fileID: 8300000, guid: d4af9bd556421ca4d87e83f8b124f5df, type: 3}
   teleport: {fileID: 8300000, guid: dab702790ff279946a3efe7917ecc006, type: 3}

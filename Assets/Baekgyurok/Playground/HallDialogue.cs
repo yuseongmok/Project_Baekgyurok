@@ -189,12 +189,16 @@ namespace Baekgyurok.Playground
                     float x = (ContactX(id)-view.transform.position.x)*32+320;
                     float y = 180-actor.transform.position.y*32-109;
                     float width = 144;
-                    Rect tag = new Rect(Mathf.Clamp(x-width/2,3,637-width)*s,y*s,width*s,30*s);
+                    bool yard=id==0 && (CanTrain() || (online && selected==1));
+                    Rect tag = new Rect(Mathf.Clamp(x-width/2,3,637-width)*s,(y-(yard?14:0))*s,width*s,(yard?44:30)*s);
                     if (tag.Overlaps(last)) tag.y=last.yMin-32*s;
                     last=tag;
                     FillTalk(tag, Shadow);
                     FillTalk(new Rect(tag.x,tag.y,tag.width,s),GoldInk);
                     TalkLabel(new Rect(tag.x,tag.y+2*s,tag.width,14*s),Contacts[id].title,9*s,Paper,TextAnchor.MiddleCenter);
+                    if(yard)TalkLabel(new Rect(tag.x,tag.y+28*s,tag.width,14*s),
+                        online && selected==1?"방장이 훈련장 입장 가능":online?"[E] 함께 훈련장 입장":"[E] 훈련장 입장",
+                        9*s,GoldInk,TextAnchor.MiddleCenter);
                     for (int j=0;j<2;j++)
                     {
                         if (!shared && j!=i) continue;

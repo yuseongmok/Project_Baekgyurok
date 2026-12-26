@@ -281,6 +281,7 @@ namespace Baekgyurok.Playground
                 f.gust?.Render(f.actor,combat[i],WindStrike(i),enabled,dt);
             }
         }
+        internal bool lessonActive;
         public void Present(int i){
             var f=fighters[i];
             var c=combat[i];
@@ -302,7 +303,7 @@ namespace Baekgyurok.Playground
             }
             for(int slot=i;slot<pickups.Length;slot+=2){
                 var p=pickups[slot];
-                p.enabled=Available(slot);
+                p.enabled=!lessonActive && Available(slot);
                 var pos=p.transform.position;
                 pos.x=PickupX(slot);
                 p.transform.position=pos;
@@ -321,13 +322,14 @@ namespace Baekgyurok.Playground
             }
             ShowKnives(i,target.body.transform.position.y);
             ShowCharm(i,target.body.transform.position.y);
+            target.body.enabled=!sparring;
             var hit=impacts[i];
             target.body.color=hit.flash>.27f ? new Color(1,.45f,.35f):Color.white;
             bool elemental=hit.spark>=GustHit && hit.spark<=FinisherHit;
             int age=Mathf.Clamp(Mathf.FloorToInt((.36f-hit.flash)*30),0,10);
             int recoil=showWake && elemental && age<3?(3-age)*hit.facing:0;
             var anchor=target.body.transform.position;
-            anchor.x=TargetX(i);
+            anchor.x=BladeTarget(i);
             target.body.transform.position=anchor+Vector3.right*(recoil/32f);
             if(elemental){
                 target.spark.enabled=showWake && age<ImpactFrames;
@@ -348,6 +350,11 @@ namespace Baekgyurok.Playground
                 target.spark.flipX=hit.facing<0;
                 target.spark.transform.position=target.body.transform.position+new Vector3(-hit.facing*.25f,.5f+hit.height,0);
             }
+        }
+        internal void Acting(int i,Sprite pose,bool outsideShot=false){
+            var body=fighters[i].overlay;
+            body.forceRenderingOff=outsideShot;
+            if(body.enabled && pose)body.sprite=pose;
         }
         public Sprite CurrentBody(int i){
             var f=fighters[i];
@@ -549,9 +556,10 @@ namespace Baekgyurok.Playground
             if(key<firstContact || key>4)return;
             for(int j=0;j<targets.Length;j++){
                 ref var target=ref impacts[j];
-                float ahead=(TargetX(j)-x)*facing;
+                if(Miss(i,j,y))continue;
+                float ahead=(BladeTarget(j)-x)*facing;
                 float reach=f.spear?spearReach[f.move]:f.club?1.85f:2.25f;
-                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>reach || y>.99f)continue;
+                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>reach || (!sparring && y>.99f))continue;
                 f.hits|=1<<j;
                 target.damage=f.spear?spearDamage[f.move]:f.club?(f.move==0?20:28):power[f.move];
                 target.flash=.36f;
