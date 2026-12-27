@@ -1,0 +1,4615 @@
+fileFormatVersion: 2
+guid: e18c2216bafde7b4d9d01264f25f0361
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7926365125280373045
+    second: RiteRim_0
+  - first:
+      213: 6112872467389713620
+    second: RiteRim_1
+  - first:
+      213: 2874128011962657325
+    second: RiteRim_2
+  - first:
+      213: 5488290993758237192
+    second: RiteRim_3
+  - first:
+      213: -8027147211019071805
+    second: RiteRim_4
+  - first:
+      213: -1182222847444950598
+    second: RiteRim_5
+  - first:
+      213: -1626249255647120958
+    second: RiteRim_6
+  - first:
+      213: -8390805567786305756
+    second: RiteRim_7
+  - first:
+      213: 8242895901241730592
+    second: RiteRim_8
+  - first:
+      213: 4801226161699914502
+    second: RiteRim_9
+  - first:
+      213: 3954850255281566950
+    second: RiteRim_10
+  - first:
+      213: 4342245992926639800
+    second: RiteRim_11
+  - first:
+      213: 6150162333831689979
+    second: RiteRim_12
+  - first:
+      213: 709006426901093216
+    second: RiteRim_13
+  - first:
+      213: 4508123516027885950
+    second: RiteRim_14
+  - first:
+      213: 4823087915798188707
+    second: RiteRim_15
+  - first:
+      213: -5413708823891658373
+    second: RiteRim_16
+  - first:
+      213: 6079002606622647958
+    second: RiteRim_17
+  - first:
+      213: 754064584597765057
+    second: RiteRim_18
+  - first:
+      213: 7025155566186957411
+    second: RiteRim_19
+  - first:
+      213: 4578792441365514408
+    second: RiteRim_20
+  - first:
+      213: -904076455007796097
+    second: RiteRim_21
+  - first:
+      213: -9165969813740545858
+    second: RiteRim_22
+  - first:
+      213: 3529715144702531091
+    second: RiteRim_23
+  - first:
+      213: 5302255282602464863
+    second: RiteRim_24
+  - first:
+      213: -7958840800367755602
+    second: RiteRim_25
+  - first:
+      213: -6917751546444097156
+    second: RiteRim_26
+  - first:
+      213: -7092756469343538462
+    second: RiteRim_27
+  - first:
+      213: -2265311935313034354
+    second: RiteRim_28
+  - first:
+      213: -8926755233026942875
+    second: RiteRim_29
+  - first:
+      213: 5826011760294802905
+    second: RiteRim_30
+  - first:
+      213: 9219879313110163464
+    second: RiteRim_31
+  - first:
+      213: -7892256855302988016
+    second: RiteRim_32
+  - first:
+      213: 8074645446647679714
+    second: RiteRim_33
+  - first:
+      213: 2343937317507046741
+    second: RiteRim_34
+  - first:
+      213: -8746334292878406825
+    second: RiteRim_35
+  - first:
+      213: -412440817753719569
+    second: RiteRim_36
+  - first:
+      213: -2939461581109965911
+    second: RiteRim_37
+  - first:
+      213: -3257100514510066185
+    second: RiteRim_38
+  - first:
+      213: 4265349945717395993
+    second: RiteRim_39
+  - first:
+      213: -1575807240355276790
+    second: RiteRim_40
+  - first:
+      213: 7806121871562548023
+    second: RiteRim_41
+  - first:
+      213: 2079671085010030671
+    second: RiteRim_42
+  - first:
+      213: 507954583856229827
+    second: RiteRim_43
+  - first:
+      213: 8379769050954170843
+    second: RiteRim_44
+  - first:
+      213: -5375970108782315645
+    second: RiteRim_45
+  - first:
+      213: -8418265258632898461
+    second: RiteRim_46
+  - first:
+      213: -4910225599941861899
+    second: RiteRim_47
+  - first:
+      213: -4351174759831678572
+    second: RiteRim_48
+  - first:
+      213: 241001269586758664
+    second: RiteRim_49
+  - first:
+      213: 7265873967240795292
+    second: RiteRim_50
+  - first:
+      213: 8951500508864958072
+    second: RiteRim_51
+  - first:
+      213: 9021609868282690321
+    second: RiteRim_52
+  - first:
+      213: 7521023346309649357
+    second: RiteRim_53
+  - first:
+      213: 2575492457690824620
+    second: RiteRim_54
+  - first:
+      213: -6452985825996552881
+    second: RiteRim_55
+  - first:
+      213: 7284383070535334361
+    second: RiteRim_56
+  - first:
+      213: 4528653895904278741
+    second: RiteRim_57
+  - first:
+      213: 7880219737515630128
+    second: RiteRim_58
+  - first:
+      213: -6583559175329232322
+    second: RiteRim_59
+  - first:
+      213: 1360523969993116637
+    second: RiteRim_60
+  - first:
+      213: -54734972320127841
+    second: RiteRim_61
+  - first:
+      213: 8183151679110558771
+    second: RiteRim_62
+  - first:
+      213: 957639526277342343
+    second: RiteRim_63
+  - first:
+      213: 3364156067597641094
+    second: RiteRim_64
+  - first:
+      213: -5518630415068213318
+    second: RiteRim_65
+  - first:
+      213: -3235028348524243095
+    second: RiteRim_66
+  - first:
+      213: 4977525849556088782
+    second: RiteRim_67
+  - first:
+      213: 7673135259447865544
+    second: RiteRim_68
+  - first:
+      213: -583345420739315945
+    second: RiteRim_69
+  - first:
+      213: -6204562491855644285
+    second: RiteRim_70
+  - first:
+      213: -2743135960686435245
+    second: RiteRim_71
+  - first:
+      213: -5354379893688017211
+    second: RiteRim_72
+  - first:
+      213: -4165235593558494803
+    second: RiteRim_73
+  - first:
+      213: 8881951546478563126
+    second: RiteRim_74
+  - first:
+      213: -4640374334855403121
+    second: RiteRim_75
+  - first:
+      213: 6862492286043837582
+    second: RiteRim_76
+  - first:
+      213: 4514594476242035892
+    second: RiteRim_77
+  - first:
+      213: -2937105234287137074
+    second: RiteRim_78
+  - first:
+      213: 4733839293054098464
+    second: RiteRim_79
+  - first:
+      213: -8967277197451000499
+    second: RiteRim_80
+  - first:
+      213: 4514492974065549380
+    second: RiteRim_81
+  - first:
+      213: -7947186165034161884
+    second: RiteRim_82
+  - first:
+      213: 487320690061983155
+    second: RiteRim_83
+  - first:
+      213: 5061582634891010359
+    second: RiteRim_84
+  - first:
+      213: 7900704053166389095
+    second: RiteRim_85
+  - first:
+      213: -6552934554267597292
+    second: RiteRim_86
+  - first:
+      213: 3346831760315128136
+    second: RiteRim_87
+  - first:
+      213: -6235890295747770399
+    second: RiteRim_88
+  - first:
+      213: -4163907720786948906
+    second: RiteRim_89
+  - first:
+      213: -2730578027984184169
+    second: RiteRim_90
+  - first:
+      213: -4774196249174178448
+    second: RiteRim_91
+  - first:
+      213: 436447466367198188
+    second: RiteRim_92
+  - first:
+      213: -2776832452803105174
+    second: RiteRim_93
+  - first:
+      213: 2526282880821631053
+    second: RiteRim_94
+  - first:
+      213: 7686151629103738492
+    second: RiteRim_95
+  - first:
+      213: -2657110053071172822
+    second: RiteRim_96
+  - first:
+      213: 603569827010609321
+    second: RiteRim_97
+  - first:
+      213: -8439378752679601358
+    second: RiteRim_98
+  - first:
+      213: 7969733104568771810
+    second: RiteRim_99
+  - first:
+      213: -5618919681225884633
+    second: RiteRim_100
+  - first:
+      213: -6976689716500354145
+    second: RiteRim_101
+  - first:
+      213: 6890433708665317602
+    second: RiteRim_102
+  - first:
+      213: -6391816712504430122
+    second: RiteRim_103
+  - first:
+      213: -5713930475786108862
+    second: RiteRim_104
+  - first:
+      213: -7799803107526808568
+    second: RiteRim_105
+  - first:
+      213: 7336787142003154830
+    second: RiteRim_106
+  - first:
+      213: 3902954102653339334
+    second: RiteRim_107
+  - first:
+      213: -644129379347324342
+    second: RiteRim_108
+  - first:
+      213: -5485059359523273809
+    second: RiteRim_109
+  - first:
+      213: 2779180624571787500
+    second: RiteRim_110
+  - first:
+      213: 8926444065658230669
+    second: RiteRim_111
+  - first:
+      213: 238238939910099170
+    second: RiteRim_112
+  - first:
+      213: 6007191332973652508
+    second: RiteRim_113
+  - first:
+      213: -6995537752899592685
+    second: RiteRim_114
+  - first:
+      213: -6161502017380208990
+    second: RiteRim_115
+  - first:
+      213: 6211824173061550888
+    second: RiteRim_116
+  - first:
+      213: -6238701073383256124
+    second: RiteRim_117
+  - first:
+      213: 7881204088269899444
+    second: RiteRim_118
+  - first:
+      213: -3332536062284788372
+    second: RiteRim_119
+  - first:
+      213: 8429649111080884952
+    second: RiteRim_120
+  - first:
+      213: 3273244427420884508
+    second: RiteRim_121
+  - first:
+      213: 5211183991935403057
+    second: RiteRim_122
+  - first:
+      213: -3050250044102749848
+    second: RiteRim_123
+  - first:
+      213: -809145043912267361
+    second: RiteRim_124
+  - first:
+      213: 2190608580702768127
+    second: RiteRim_125
+  - first:
+      213: -6814849276166451206
+    second: RiteRim_126
+  - first:
+      213: -4495621726358805811
+    second: RiteRim_127
+  - first:
+      213: 8446747044464283658
+    second: RiteRim_128
+  - first:
+      213: 4123790657735003674
+    second: RiteRim_129
+  - first:
+      213: -6925864174206379737
+    second: RiteRim_130
+  - first:
+      213: 8768071879888356257
+    second: RiteRim_131
+  - first:
+      213: 5328987023430863691
+    second: RiteRim_132
+  - first:
+      213: -9082908803641184386
+    second: RiteRim_133
+  - first:
+      213: 2672627480050000368
+    second: RiteRim_134
+  - first:
+      213: -7301747425865067039
+    second: RiteRim_135
+  - first:
+      213: -1915267531374418149
+    second: RiteRim_136
+  - first:
+      213: 9212069667883130793
+    second: RiteRim_137
+  - first:
+      213: 534940947213273142
+    second: RiteRim_138
+  - first:
+      213: -7465104458955594906
+    second: RiteRim_139
+  - first:
+      213: 5492236680670387728
+    second: RiteRim_140
+  - first:
+      213: 4285228378333618698
+    second: RiteRim_141
+  - first:
+      213: -3314637316830926508
+    second: RiteRim_142
+  - first:
+      213: 5544162406524620299
+    second: RiteRim_143
+  - first:
+      213: -6847187351664548766
+    second: RiteRim_144
+  - first:
+      213: -242790888248074666
+    second: RiteRim_145
+  - first:
+      213: 7002237129551501220
+    second: RiteRim_146
+  - first:
+      213: 1909048635700437940
+    second: RiteRim_147
+  - first:
+      213: 4530445145324758207
+    second: RiteRim_148
+  - first:
+      213: 5820017138221541409
+    second: RiteRim_149
+  - first:
+      213: -4990941548392196317
+    second: RiteRim_150
+  - first:
+      213: -2877345460186355940
+    second: RiteRim_151
+  - first:
+      213: 7444427767073477845
+    second: RiteRim_152
+  - first:
+      213: 7762284143999808362
+    second: RiteRim_153
+  - first:
+      213: 2511886355664365405
+    second: RiteRim_154
+  - first:
+      213: -4833892217756416370
+    second: RiteRim_155
+  - first:
+      213: 8623252240761390854
+    second: RiteRim_156
+  - first:
+      213: 175768642560085465
+    second: RiteRim_157
+  - first:
+      213: 728468736311586785
+    second: RiteRim_158
+  - first:
+      213: -8813521636285747812
+    second: RiteRim_159
+  - first:
+      213: -3061818204181166647
+    second: RiteRim_160
+  - first:
+      213: -1495980548393771308
+    second: RiteRim_161
+  - first:
+      213: -4598674955022110821
+    second: RiteRim_162
+  - first:
+      213: -6226890012665142799
+    second: RiteRim_163
+  - first:
+      213: -2138748069945093616
+    second: RiteRim_164
+  - first:
+      213: -8359462756081747534
+    second: RiteRim_165
+  - first:
+      213: -5572941995639815616
+    second: RiteRim_166
+  - first:
+      213: -3917455196783075647
+    second: RiteRim_167
+  - first:
+      213: 5989321796690119705
+    second: RiteRim_168
+  - first:
+      213: 1405608432301897939
+    second: RiteRim_169
+  - first:
+      213: 7892071065891830520
+    second: RiteRim_170
+  - first:
+      213: 8049426592027415743
+    second: RiteRim_171
+  - first:
+      213: 5983075664024065452
+    second: RiteRim_172
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RiteRim_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 279
+        width: 40
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc66e9b0ae4eff190800000000000000
+      internalID: -7926365125280373045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc87082f1945d450800000000000000
+      internalID: 6112872467389713620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_2
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 279
+        width: 40
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2aa808f234f2e720800000000000000
+      internalID: 2874128011962657325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_3
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8027fe2a4935a2c40800000000000000
+      internalID: 5488290993758237192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_4
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 279
+        width: 39
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cec0772428d99090800000000000000
+      internalID: -8027147211019071805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_5
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab161bc7596e79fe0800000000000000
+      internalID: -1182222847444950598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_6
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 279
+        width: 38
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1f8e01be66e69e0800000000000000
+      internalID: -1626249255647120958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_7
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4273ab0eacedd8b80800000000000000
+      internalID: -8390805567786305756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_8
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 251
+        width: 41
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02669024626a46270800000000000000
+      internalID: 8242895901241730592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_9
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6038f6e81c161a240800000000000000
+      internalID: 4801226161699914502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_10
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 251
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4bbed7a5372e630800000000000000
+      internalID: 3954850255281566950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_11
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b671cf69b1c24c30800000000000000
+      internalID: 4342245992926639800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_12
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 279
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf67603ce04c95550800000000000000
+      internalID: 6150162333831689979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_13
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b98eab695e6d900800000000000000
+      internalID: 709006426901093216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_14
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 279
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e795d68e372109e30800000000000000
+      internalID: 4508123516027885950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_15
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a251a5d7ec0fe240800000000000000
+      internalID: 4823087915798188707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_16
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 251
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b793a8af184aed4b0800000000000000
+      internalID: -5413708823891658373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_17
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696aa6ca9a4fc5450800000000000000
+      internalID: 6079002606622647958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_18
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 279
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cbf6a69eb9f67a00800000000000000
+      internalID: 754064584597765057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_19
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a8e6e34cd5e7160800000000000000
+      internalID: 7025155566186957411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_20
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 251
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8c5d747732b8f30800000000000000
+      internalID: 4578792441365514408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_21
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74477111431473f0800000000000000
+      internalID: -904076455007796097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_22
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 251
+        width: 35
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb89a0e840febc080800000000000000
+      internalID: -9165969813740545858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_23
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 294
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3169f4e09311cf030800000000000000
+      internalID: 3529715144702531091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_24
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5655f34615659940800000000000000
+      internalID: 5302255282602464863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_25
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeb136b5748c8190800000000000000
+      internalID: -7958840800367755602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_26
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 251
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c795acdce953fff90800000000000000
+      internalID: -6917751546444097156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_27
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2bc66f197719d90800000000000000
+      internalID: -7092756469343538462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_28
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83c6360cceff80e0800000000000000
+      internalID: -2265311935313034354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_29
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 251
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568d19a596bcd1480800000000000000
+      internalID: -8926755233026942875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_30
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5be9514d62ad050800000000000000
+      internalID: 5826011760294802905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_31
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80067e1e26793ff70800000000000000
+      internalID: 9219879313110163464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_32
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 251
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f168f7432197290800000000000000
+      internalID: -7892256855302988016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_33
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ea09ae9047ee0070800000000000000
+      internalID: 8074645446647679714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_34
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d1ac15296578020800000000000000
+      internalID: 2343937317507046741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_35
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 251
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b4a2afc47ce9680800000000000000
+      internalID: -8746334292878406825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_36
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecfaeee247b64af0800000000000000
+      internalID: -412440817753719569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_37
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab4803144fe437d0800000000000000
+      internalID: -2939461581109965911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_38
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fda2e2c6547cc2d0800000000000000
+      internalID: -3257100514510066185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_39
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91297354d21913b30800000000000000
+      internalID: 4265349945717395993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_40
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a089224f9ab912ae0800000000000000
+      internalID: -1575807240355276790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_41
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733a4ebcb7ae45c60800000000000000
+      internalID: 7806121871562548023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_42
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f409caf45d97cdc10800000000000000
+      internalID: 2079671085010030671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_43
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 251
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd28c4b00e9c0700800000000000000
+      internalID: 507954583856229827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_44
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd18fedcd8bea4470800000000000000
+      internalID: 8379769050954170843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_45
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 252
+        width: 29
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38779ee4ba7b465b0800000000000000
+      internalID: -5375970108782315645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_46
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3689c2269505c2b80800000000000000
+      internalID: -8418265258632898461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_47
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 251
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd9f6415df5bdbb0800000000000000
+      internalID: -4910225599941861899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_48
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49156940c958d93c0800000000000000
+      internalID: -4351174759831678572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_49
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 252
+        width: 30
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c0328b065385300800000000000000
+      internalID: 241001269586758664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_50
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94552080e195d460800000000000000
+      internalID: 7265873967240795292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_51
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ecf95294e1a3c70800000000000000
+      internalID: 8951500508864958072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_52
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11bf52d6062333d70800000000000000
+      internalID: 9021609868282690321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_53
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 283
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3d438a2ea006860800000000000000
+      internalID: 7521023346309649357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_54
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caffb56aebcfdb320800000000000000
+      internalID: 2575492457690824620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_55
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 251
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4548d4a4936276a0800000000000000
+      internalID: -6452985825996552881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_56
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9b02feec3571560800000000000000
+      internalID: 7284383070535334361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_57
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 252
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8301879b209de30800000000000000
+      internalID: 4528653895904278741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_58
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e14ae991a2c5d60800000000000000
+      internalID: 7880219737515630128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_59
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3accbcafcf72a4a0800000000000000
+      internalID: -6583559175329232322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_60
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb08d3a75d81e210800000000000000
+      internalID: 1360523969993116637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_61
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 266
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94611a25da8d3ff0800000000000000
+      internalID: -54734972320127841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_62
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 255
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334b6809815609170800000000000000
+      internalID: 8183151679110558771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_63
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 273
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78462aa43183a4d00800000000000000
+      internalID: 957639526277342343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_64
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 199
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685e1229e12efae20800000000000000
+      internalID: 3364156067597641094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_65
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf413f50e2e963b0800000000000000
+      internalID: -5518630415068213318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_66
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 189
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967d4ef5bdeda13d0800000000000000
+      internalID: -3235028348524243095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_67
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec77d1b5369b31540800000000000000
+      internalID: 4977525849556088782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_68
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 189
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c03aec4dd37c7a60800000000000000
+      internalID: 7673135259447865544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_69
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7177b773e6a87e7f0800000000000000
+      internalID: -583345420739315945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_70
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 197
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3895b3e6947f4e9a0800000000000000
+      internalID: -6204562491855644285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_71
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3546fa4a06c6ee9d0800000000000000
+      internalID: -2743135960686435245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_72
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 192
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce5b3cfadb61b5b0800000000000000
+      internalID: -5354379893688017211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_73
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1f128cb4c1236c0800000000000000
+      internalID: -4165235593558494803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_74
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f06187fd7034b70800000000000000
+      internalID: 8881951546478563126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_75
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 199
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89aa12d0241a9fb0800000000000000
+      internalID: -4640374334855403121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_76
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 190
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84508700687c3f50800000000000000
+      internalID: 6862492286043837582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_77
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4e85db1cf07ae30800000000000000
+      internalID: 4514594476242035892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_78
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 192
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eceef52d95e4d37d0800000000000000
+      internalID: -2937105234287137074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_79
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c964e81c9f1b140800000000000000
+      internalID: 4733839293054098464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_80
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 199
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45097b46e4dd8380800000000000000
+      internalID: -8967277197451000499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_81
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4408c2ce073b6ae30800000000000000
+      internalID: 4514492974065549380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_82
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 199
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4296d35f94ce5b190800000000000000
+      internalID: -7947186165034161884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_83
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bdb7dee59f43c600800000000000000
+      internalID: 487320690061983155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_84
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 197
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731e6f9c69a5e3640800000000000000
+      internalID: 5061582634891010359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_85
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767b8740a70f4ad60800000000000000
+      internalID: 7900704053166389095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_86
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 197
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4164f78edbc4f05a0800000000000000
+      internalID: -6552934554267597292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_87
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 210
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8491494f0c5527e20800000000000000
+      internalID: 3346831760315128136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_88
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 167
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e706afa0daa579a0800000000000000
+      internalID: -6235890295747770399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_89
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcccf04df3d636c0800000000000000
+      internalID: -4163907720786948906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_90
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c148230c90b1ad0800000000000000
+      internalID: -2730578027984184169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_91
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07588ff5ec5aebdb0800000000000000
+      internalID: -4774196249174178448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_92
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 191
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3afe388a29e0600800000000000000
+      internalID: 436447466367198188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_93
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ee4e1b895b679d0800000000000000
+      internalID: -2776832452803105174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_94
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 200
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48168135e82f0320800000000000000
+      internalID: 2526282880821631053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_95
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ea4860f22baaa60800000000000000
+      internalID: 7686151629103738492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_96
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 198
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2bc2951c7c002bd0800000000000000
+      internalID: -2657110053071172822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_97
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 192
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a08c105f8f406800800000000000000
+      internalID: 603569827010609321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_98
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b9d89fcbd41ea80800000000000000
+      internalID: -8439378752679601358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_99
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 199
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e42e7c780e2a9e60800000000000000
+      internalID: 7969733104568771810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_100
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c741bf1569502b0800000000000000
+      internalID: -5618919681225884633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_101
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b20ebbaa1dd2f90800000000000000
+      internalID: -6976689716500354145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_102
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 191
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8af5173fcbf9f50800000000000000
+      internalID: 6890433708665317602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_103
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1b4c5b094bb47a0800000000000000
+      internalID: -6391816712504430122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_104
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 181
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2408d77818a04b0b0800000000000000
+      internalID: -5713930475786108862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_105
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c60e9166881c390800000000000000
+      internalID: -7799803107526808568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_106
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 167
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f50cf980181d560800000000000000
+      internalID: 7336787142003154830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_107
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c64e4fd3141a2630800000000000000
+      internalID: 3902954102653339334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_108
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 167
+        width: 21
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a422c920eb79f07f0800000000000000
+      internalID: -644129379347324342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_109
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 196
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa30fa7d29721e3b0800000000000000
+      internalID: -5485059359523273809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_110
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 167
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8ef36ad02a19620800000000000000
+      internalID: 2779180624571787500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_111
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 167
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87d3f8559911eb70800000000000000
+      internalID: 8926444065658230669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_112
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 167
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0d109bd056e4300800000000000000
+      internalID: 238238939910099170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_113
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 167
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a23bb90b4dd5350800000000000000
+      internalID: 6007191332973652508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_114
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 167
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ed5994a7bdaee90800000000000000
+      internalID: -6995537752899592685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_115
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 167
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae233b6f82fd7aa0800000000000000
+      internalID: -6161502017380208990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_116
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 167
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823b48a7c25d43650800000000000000
+      internalID: 6211824173061550888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_117
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 167
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf84258d6eab69a0800000000000000
+      internalID: -6238701073383256124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_118
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 167
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b60fa3ac59af5d60800000000000000
+      internalID: 7881204088269899444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_119
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 167
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d065e9b1470c1d0800000000000000
+      internalID: -3332536062284788372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_120
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 167
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dad92f44312cf470800000000000000
+      internalID: 8429649111080884952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_121
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 167
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ed27fd676ec6d20800000000000000
+      internalID: 3273244427420884508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_122
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134038a0b38d15840800000000000000
+      internalID: 5211183991935403057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_123
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 83
+        width: 33
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861d22deeb55ba5d0800000000000000
+      internalID: -3050250044102749848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_124
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9967dd9ed655c4f0800000000000000
+      internalID: -809145043912267361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_125
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 106
+        width: 33
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb06b6d5ea966e10800000000000000
+      internalID: 2190608580702768127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_126
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff4540a0bacc61a0800000000000000
+      internalID: -6814849276166451206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_127
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 107
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2ead3dbd75c91c0800000000000000
+      internalID: -4495621726358805811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_128
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00dfd42fafd83570800000000000000
+      internalID: 8446747044464283658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_129
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 116
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e8e5221c5aa3930800000000000000
+      internalID: 4123790657735003674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_130
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72913d57a3362ef90800000000000000
+      internalID: -6925864174206379737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_131
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 83
+        width: 34
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a346d56be27ea970800000000000000
+      internalID: 8768071879888356257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_132
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b4340b67d54f940800000000000000
+      internalID: 5328987023430863691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_133
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 97
+        width: 34
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fe2bff09603f180800000000000000
+      internalID: -9082908803641184386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_134
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1e35d6884171520800000000000000
+      internalID: 2672627480050000368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_135
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 97
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e590b9076bfaaa90800000000000000
+      internalID: -7301747425865067039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_136
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17a696e35a9b65e0800000000000000
+      internalID: -1915267531374418149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_137
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 114
+        width: 40
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af13582e88d7df70800000000000000
+      internalID: 9212069667883130793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_138
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638457e05fd7c6700800000000000000
+      internalID: 534940947213273142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_139
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 116
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66364c0eb0f966890800000000000000
+      internalID: -7465104458955594906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_140
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e9ab57928583c40800000000000000
+      internalID: 5492236680670387728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_141
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 126
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02aff78180387b30800000000000000
+      internalID: 4285228378333618698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_142
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459e90b0cea0002d0800000000000000
+      internalID: -3314637316830926508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_143
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 126
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e89f1a552d0fc40800000000000000
+      internalID: 5544162406524620299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_144
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 113
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264ac71b167e9f0a0800000000000000
+      internalID: -6847187351664548766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_145
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 126
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e954739fe61acf0800000000000000
+      internalID: -242790888248074666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_146
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 105
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7d7f3e191fc2160800000000000000
+      internalID: 7002237129551501220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_147
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 106
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b36edd9e9d4e7a10800000000000000
+      internalID: 1909048635700437940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_148
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 106
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4a9793bdf5fde30800000000000000
+      internalID: 4530445145324758207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_149
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 106
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128616e50cad4c050800000000000000
+      internalID: 5820017138221541409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_150
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 105
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3275859da1d9cbab0800000000000000
+      internalID: -4990941548392196317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_151
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 105
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17628d7c8d9118d0800000000000000
+      internalID: -2877345460186355940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_152
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 104
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d41874ac9bef4760800000000000000
+      internalID: 7444427767073477845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_153
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 97
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6371c87d4c29bb60800000000000000
+      internalID: 7762284143999808362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_154
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 83
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d576689f4530cd220800000000000000
+      internalID: 2511886355664365405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_155
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 83
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e868a1693a09aecb0800000000000000
+      internalID: -4833892217756416370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_156
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 116
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6078c2b9932fba770800000000000000
+      internalID: 8623252240761390854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_157
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 97
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd427e26a4707200800000000000000
+      internalID: 175768642560085465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_158
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 116
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef64d1c47a0c1a00800000000000000
+      internalID: 728468736311586785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_159
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 106
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9de7f094c410b580800000000000000
+      internalID: -8813521636285747812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_160
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 83
+        width: 20
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c505f4c09c3285d0800000000000000
+      internalID: -3061818204181166647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_161
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 83
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de58160e953d3be0800000000000000
+      internalID: -1495980548393771308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_162
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 83
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9feb644e793e20c0800000000000000
+      internalID: -4598674955022110821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_163
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 83
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1aaa36684a599a0800000000000000
+      internalID: -6226890012665142799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_164
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 83
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012ded246f3a152e0800000000000000
+      internalID: -2138748069945093616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_165
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 83
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9b3a6e9e83dfb80800000000000000
+      internalID: -8359462756081747534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_166
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 83
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042480c18cee8a2b0800000000000000
+      internalID: -5572941995639815616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_167
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 83
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce9c3c014762a9c0800000000000000
+      internalID: -3917455196783075647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_168
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 83
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c0839f0785e1350800000000000000
+      internalID: 5989321796690119705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_169
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 83
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8f5a40c69b18310800000000000000
+      internalID: 1405608432301897939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_170
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 83
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fafe9802d4468d60800000000000000
+      internalID: 7892071065891830520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_171
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 83
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4906776de45bf60800000000000000
+      internalID: 8049426592027415743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteRim_172
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 83
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca55072ed97280350800000000000000
+      internalID: 5983075664024065452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RiteRim_0: -7926365125280373045
+      RiteRim_1: 6112872467389713620
+      RiteRim_10: 3954850255281566950
+      RiteRim_100: -5618919681225884633
+      RiteRim_101: -6976689716500354145
+      RiteRim_102: 6890433708665317602
+      RiteRim_103: -6391816712504430122
+      RiteRim_104: -5713930475786108862
+      RiteRim_105: -7799803107526808568
+      RiteRim_106: 7336787142003154830
+      RiteRim_107: 3902954102653339334
+      RiteRim_108: -644129379347324342
+      RiteRim_109: -5485059359523273809
+      RiteRim_11: 4342245992926639800
+      RiteRim_110: 2779180624571787500
+      RiteRim_111: 8926444065658230669
+      RiteRim_112: 238238939910099170
+      RiteRim_113: 6007191332973652508
+      RiteRim_114: -6995537752899592685
+      RiteRim_115: -6161502017380208990
+      RiteRim_116: 6211824173061550888
+      RiteRim_117: -6238701073383256124
+      RiteRim_118: 7881204088269899444
+      RiteRim_119: -3332536062284788372
+      RiteRim_12: 6150162333831689979
+      RiteRim_120: 8429649111080884952
+      RiteRim_121: 3273244427420884508
+      RiteRim_122: 5211183991935403057
+      RiteRim_123: -3050250044102749848
+      RiteRim_124: -809145043912267361
+      RiteRim_125: 2190608580702768127
+      RiteRim_126: -6814849276166451206
+      RiteRim_127: -4495621726358805811
+      RiteRim_128: 8446747044464283658
+      RiteRim_129: 4123790657735003674
+      RiteRim_13: 709006426901093216
+      RiteRim_130: -6925864174206379737
+      RiteRim_131: 8768071879888356257
+      RiteRim_132: 5328987023430863691
+      RiteRim_133: -9082908803641184386
+      RiteRim_134: 2672627480050000368
+      RiteRim_135: -7301747425865067039
+      RiteRim_136: -1915267531374418149
+      RiteRim_137: 9212069667883130793
+      RiteRim_138: 534940947213273142
+      RiteRim_139: -7465104458955594906
+      RiteRim_14: 4508123516027885950
+      RiteRim_140: 5492236680670387728
+      RiteRim_141: 4285228378333618698
+      RiteRim_142: -3314637316830926508
+      RiteRim_143: 5544162406524620299
+      RiteRim_144: -6847187351664548766
+      RiteRim_145: -242790888248074666
+      RiteRim_146: 7002237129551501220
+      RiteRim_147: 1909048635700437940
+      RiteRim_148: 4530445145324758207
+      RiteRim_149: 5820017138221541409
+      RiteRim_15: 4823087915798188707
+      RiteRim_150: -4990941548392196317
+      RiteRim_151: -2877345460186355940
+      RiteRim_152: 7444427767073477845
+      RiteRim_153: 7762284143999808362
+      RiteRim_154: 2511886355664365405
+      RiteRim_155: -4833892217756416370
+      RiteRim_156: 8623252240761390854
+      RiteRim_157: 175768642560085465
+      RiteRim_158: 728468736311586785
+      RiteRim_159: -8813521636285747812
+      RiteRim_16: -5413708823891658373
+      RiteRim_160: -3061818204181166647
+      RiteRim_161: -1495980548393771308
+      RiteRim_162: -4598674955022110821
+      RiteRim_163: -6226890012665142799
+      RiteRim_164: -2138748069945093616
+      RiteRim_165: -8359462756081747534
+      RiteRim_166: -5572941995639815616
+      RiteRim_167: -3917455196783075647
+      RiteRim_168: 5989321796690119705
+      RiteRim_169: 1405608432301897939
+      RiteRim_17: 6079002606622647958
+      RiteRim_170: 7892071065891830520
+      RiteRim_171: 8049426592027415743
+      RiteRim_172: 5983075664024065452
+      RiteRim_18: 754064584597765057
+      RiteRim_19: 7025155566186957411
+      RiteRim_2: 2874128011962657325
+      RiteRim_20: 4578792441365514408
+      RiteRim_21: -904076455007796097
+      RiteRim_22: -9165969813740545858
+      RiteRim_23: 3529715144702531091
+      RiteRim_24: 5302255282602464863
+      RiteRim_25: -7958840800367755602
+      RiteRim_26: -6917751546444097156
+      RiteRim_27: -7092756469343538462
+      RiteRim_28: -2265311935313034354
+      RiteRim_29: -8926755233026942875
+      RiteRim_3: 5488290993758237192
+      RiteRim_30: 5826011760294802905
+      RiteRim_31: 9219879313110163464
+      RiteRim_32: -7892256855302988016
+      RiteRim_33: 8074645446647679714
+      RiteRim_34: 2343937317507046741
+      RiteRim_35: -8746334292878406825
+      RiteRim_36: -412440817753719569
+      RiteRim_37: -2939461581109965911
+      RiteRim_38: -3257100514510066185
+      RiteRim_39: 4265349945717395993
+      RiteRim_4: -8027147211019071805
+      RiteRim_40: -1575807240355276790
+      RiteRim_41: 7806121871562548023
+      RiteRim_42: 2079671085010030671
+      RiteRim_43: 507954583856229827
+      RiteRim_44: 8379769050954170843
+      RiteRim_45: -5375970108782315645
+      RiteRim_46: -8418265258632898461
+      RiteRim_47: -4910225599941861899
+      RiteRim_48: -4351174759831678572
+      RiteRim_49: 241001269586758664
+      RiteRim_5: -1182222847444950598
+      RiteRim_50: 7265873967240795292
+      RiteRim_51: 8951500508864958072
+      RiteRim_52: 9021609868282690321
+      RiteRim_53: 7521023346309649357
+      RiteRim_54: 2575492457690824620
+      RiteRim_55: -6452985825996552881
+      RiteRim_56: 7284383070535334361
+      RiteRim_57: 4528653895904278741
+      RiteRim_58: 7880219737515630128
+      RiteRim_59: -6583559175329232322
+      RiteRim_6: -1626249255647120958
+      RiteRim_60: 1360523969993116637
+      RiteRim_61: -54734972320127841
+      RiteRim_62: 8183151679110558771
+      RiteRim_63: 957639526277342343
+      RiteRim_64: 3364156067597641094
+      RiteRim_65: -5518630415068213318
+      RiteRim_66: -3235028348524243095
+      RiteRim_67: 4977525849556088782
+      RiteRim_68: 7673135259447865544
+      RiteRim_69: -583345420739315945
+      RiteRim_7: -8390805567786305756
+      RiteRim_70: -6204562491855644285
+      RiteRim_71: -2743135960686435245
+      RiteRim_72: -5354379893688017211
+      RiteRim_73: -4165235593558494803
+      RiteRim_74: 8881951546478563126
+      RiteRim_75: -4640374334855403121
+      RiteRim_76: 6862492286043837582
+      RiteRim_77: 4514594476242035892
+      RiteRim_78: -2937105234287137074
+      RiteRim_79: 4733839293054098464
+      RiteRim_8: 8242895901241730592
+      RiteRim_80: -8967277197451000499
+      RiteRim_81: 4514492974065549380
+      RiteRim_82: -7947186165034161884
+      RiteRim_83: 487320690061983155
+      RiteRim_84: 5061582634891010359
+      RiteRim_85: 7900704053166389095
+      RiteRim_86: -6552934554267597292
+      RiteRim_87: 3346831760315128136
+      RiteRim_88: -6235890295747770399
+      RiteRim_89: -4163907720786948906
+      RiteRim_9: 4801226161699914502
+      RiteRim_90: -2730578027984184169
+      RiteRim_91: -4774196249174178448
+      RiteRim_92: 436447466367198188
+      RiteRim_93: -2776832452803105174
+      RiteRim_94: 2526282880821631053
+      RiteRim_95: 7686151629103738492
+      RiteRim_96: -2657110053071172822
+      RiteRim_97: 603569827010609321
+      RiteRim_98: -8439378752679601358
+      RiteRim_99: 7969733104568771810
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

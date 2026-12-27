@@ -1,0 +1,2405 @@
+fileFormatVersion: 2
+guid: e17febc7b6e213c4f9d97d0e0033c79c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -617924544682450509
+    second: AmbushCast_0
+  - first:
+      213: -2224826542424381862
+    second: AmbushCast_1
+  - first:
+      213: 8335400693449419053
+    second: AmbushCast_2
+  - first:
+      213: 2629488744649023920
+    second: AmbushCast_3
+  - first:
+      213: -822298368059889399
+    second: AmbushCast_4
+  - first:
+      213: 490133813549149357
+    second: AmbushCast_5
+  - first:
+      213: -7886734134782048202
+    second: AmbushCast_6
+  - first:
+      213: 7836236267926050749
+    second: AmbushCast_7
+  - first:
+      213: -8290657283939788082
+    second: AmbushCast_8
+  - first:
+      213: -2529369950755331087
+    second: AmbushCast_9
+  - first:
+      213: 2862902947481513572
+    second: AmbushCast_10
+  - first:
+      213: 3050450467743182787
+    second: AmbushCast_11
+  - first:
+      213: -4779745019055289858
+    second: AmbushCast_12
+  - first:
+      213: -1990907776682117106
+    second: AmbushCast_13
+  - first:
+      213: -782323052533189679
+    second: AmbushCast_14
+  - first:
+      213: -8837898388587229351
+    second: AmbushCast_15
+  - first:
+      213: -8726156079336185383
+    second: AmbushCast_16
+  - first:
+      213: 7633719660305977321
+    second: AmbushCast_17
+  - first:
+      213: 4409682561138865037
+    second: AmbushCast_18
+  - first:
+      213: -1610205830581884715
+    second: AmbushCast_19
+  - first:
+      213: -5006537360969495035
+    second: AmbushCast_20
+  - first:
+      213: -610106520868009503
+    second: AmbushCast_21
+  - first:
+      213: -6440016818496891677
+    second: AmbushCast_22
+  - first:
+      213: 8190254183847963051
+    second: AmbushCast_23
+  - first:
+      213: -6484623691022299054
+    second: AmbushCast_24
+  - first:
+      213: -2829807833374564737
+    second: AmbushCast_25
+  - first:
+      213: -7568869391426797600
+    second: AmbushCast_26
+  - first:
+      213: 9056483393945562544
+    second: AmbushCast_27
+  - first:
+      213: 7103686662265809261
+    second: AmbushCast_28
+  - first:
+      213: 5296731388542363605
+    second: AmbushCast_29
+  - first:
+      213: -6163919883122465200
+    second: AmbushCast_30
+  - first:
+      213: -2004136061084864153
+    second: AmbushCast_31
+  - first:
+      213: -4653131866446102031
+    second: AmbushCast_32
+  - first:
+      213: 1604715725775388876
+    second: AmbushCast_33
+  - first:
+      213: -6758832874918939982
+    second: AmbushCast_34
+  - first:
+      213: -7362746590090804509
+    second: AmbushCast_35
+  - first:
+      213: 3715662805488879756
+    second: AmbushCast_36
+  - first:
+      213: -6324960350826469052
+    second: AmbushCast_37
+  - first:
+      213: 259836410065995888
+    second: AmbushCast_38
+  - first:
+      213: -7420811212809670291
+    second: AmbushCast_39
+  - first:
+      213: 4580772875345074882
+    second: AmbushCast_40
+  - first:
+      213: -9014921274135225027
+    second: AmbushCast_41
+  - first:
+      213: 6224249102272224871
+    second: AmbushCast_42
+  - first:
+      213: -5287856766252902647
+    second: AmbushCast_43
+  - first:
+      213: 5415505059493360173
+    second: AmbushCast_44
+  - first:
+      213: -2787380299062723178
+    second: AmbushCast_45
+  - first:
+      213: -1960446755660712360
+    second: AmbushCast_46
+  - first:
+      213: 8530068942176093736
+    second: AmbushCast_47
+  - first:
+      213: -5929367345842544795
+    second: AmbushCast_48
+  - first:
+      213: 3716206340472925336
+    second: AmbushCast_49
+  - first:
+      213: 6385458996844183070
+    second: AmbushCast_50
+  - first:
+      213: 2333643049587018729
+    second: AmbushCast_51
+  - first:
+      213: 7460398251183954220
+    second: AmbushCast_52
+  - first:
+      213: 8802910506850520719
+    second: AmbushCast_53
+  - first:
+      213: 983723252925916006
+    second: AmbushCast_54
+  - first:
+      213: 1389540199745088159
+    second: AmbushCast_55
+  - first:
+      213: 1734034035353551032
+    second: AmbushCast_56
+  - first:
+      213: -4783735580455885857
+    second: AmbushCast_57
+  - first:
+      213: 7260041227524993724
+    second: AmbushCast_58
+  - first:
+      213: -6678076559311007241
+    second: AmbushCast_59
+  - first:
+      213: -1713363177222689481
+    second: AmbushCast_60
+  - first:
+      213: 4885273487114387892
+    second: AmbushCast_61
+  - first:
+      213: -3328055653945494949
+    second: AmbushCast_62
+  - first:
+      213: -143376217678827976
+    second: AmbushCast_63
+  - first:
+      213: 1819066183866463440
+    second: AmbushCast_64
+  - first:
+      213: -3267787291780391263
+    second: AmbushCast_65
+  - first:
+      213: 4080714129031875361
+    second: AmbushCast_66
+  - first:
+      213: -6779292898001028635
+    second: AmbushCast_67
+  - first:
+      213: -375624673616182174
+    second: AmbushCast_68
+  - first:
+      213: -4064147190293765993
+    second: AmbushCast_69
+  - first:
+      213: 218425713507248761
+    second: AmbushCast_70
+  - first:
+      213: -4305463699952978637
+    second: AmbushCast_71
+  - first:
+      213: 8038848419061549418
+    second: AmbushCast_72
+  - first:
+      213: -3046039356677304444
+    second: AmbushCast_73
+  - first:
+      213: 3162145666833737339
+    second: AmbushCast_74
+  - first:
+      213: -7494031124305899429
+    second: AmbushCast_75
+  - first:
+      213: 9097229431074354780
+    second: AmbushCast_76
+  - first:
+      213: -5143102232465493136
+    second: AmbushCast_77
+  - first:
+      213: -4109102893367467910
+    second: AmbushCast_78
+  - first:
+      213: 716420362511194366
+    second: AmbushCast_79
+  - first:
+      213: -3704365968622125522
+    second: AmbushCast_80
+  - first:
+      213: -5847942764363248001
+    second: AmbushCast_81
+  - first:
+      213: -1788923925586915251
+    second: AmbushCast_82
+  - first:
+      213: 4664912621663332751
+    second: AmbushCast_83
+  - first:
+      213: -2991421630282406199
+    second: AmbushCast_84
+  - first:
+      213: -1061209989451731156
+    second: AmbushCast_85
+  - first:
+      213: 5619076510956285921
+    second: AmbushCast_86
+  - first:
+      213: 6970738096283250332
+    second: AmbushCast_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AmbushCast_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 251
+        width: 68
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1253886e0bc67f0800000000000000
+      internalID: -617924544682450509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 251
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a562feb1c04df11e0800000000000000
+      internalID: -2224826542424381862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 251
+        width: 68
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29e89194ca4da370800000000000000
+      internalID: 8335400693449419053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_3
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 251
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b161b5e412dd7420800000000000000
+      internalID: 2629488744649023920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_4
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 251
+        width: 63
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9092860bdfb9694f0800000000000000
+      internalID: -822298368059889399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_5
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 251
+        width: 62
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac21094b1e4dc600800000000000000
+      internalID: 490133813549149357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_6
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 251
+        width: 61
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6384e521711bc8290800000000000000
+      internalID: -7886734134782048202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_7
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 251
+        width: 63
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7d3c51e57efbc60800000000000000
+      internalID: 7836236267926050749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_8
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 251
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca9344402ba1fc80800000000000000
+      internalID: -8290657283939788082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_9
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 251
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f36ea35e6fd5ecd0800000000000000
+      internalID: -2529369950755331087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_10
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 251
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46eed0bff031bb720800000000000000
+      internalID: 2862902947481513572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_11
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 251
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cfa1c6d980655a20800000000000000
+      internalID: 3050450467743182787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_12
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 167
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef94446ba3feaadb0800000000000000
+      internalID: -4779745019055289858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_13
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08bc46ecefde54e0800000000000000
+      internalID: -1990907776682117106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_14
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3f8222451a425f0800000000000000
+      internalID: -782323052533189679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_15
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95fc243ad3a795580800000000000000
+      internalID: -8837898388587229351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_16
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d12d8c674776e680800000000000000
+      internalID: -8726156079336185383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_17
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 167
+        width: 41
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef047bf59b60f960800000000000000
+      internalID: 7633719660305977321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_18
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 167
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d83bae40de6523d30800000000000000
+      internalID: 4409682561138865037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_19
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 167
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d867ec045667a9e0800000000000000
+      internalID: -1610205830581884715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_20
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 167
+        width: 41
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e01b4cbc4358ab0800000000000000
+      internalID: -5006537360969495035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_21
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 167
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9438c0a577887f0800000000000000
+      internalID: -610106520868009503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_22
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 167
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e493f103d670a6a0800000000000000
+      internalID: -6440016818496891677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_23
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 167
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba92a6059c0a9a170800000000000000
+      internalID: 8190254183847963051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_24
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 88
+        width: 58
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250988a2c1df106a0800000000000000
+      internalID: -6484623691022299054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 84
+        width: 65
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e571db4c08ab8d0800000000000000
+      internalID: -2829807833374564737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_26
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 84
+        width: 66
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efbdacd369f5f690800000000000000
+      internalID: -7568869391426797600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_27
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 89
+        width: 64
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd695ad9a71fad70800000000000000
+      internalID: 9056483393945562544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_28
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 91
+        width: 72
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69a804e16d559260800000000000000
+      internalID: 7103686662265809261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_29
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 90
+        width: 76
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7aab47225c18940800000000000000
+      internalID: 5296731388542363605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_30
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 86
+        width: 76
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056a48e268b557aa0800000000000000
+      internalID: -6163919883122465200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_31
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 84
+        width: 72
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7617c7deed0ef24e0800000000000000
+      internalID: -2004136061084864153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_32
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 86
+        width: 63
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f10e678831cc6fb0800000000000000
+      internalID: -4653131866446102031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_33
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 87
+        width: 56
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc043505378154610800000000000000
+      internalID: 1604715725775388876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_34
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 84
+        width: 68
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b279326f4dc332a0800000000000000
+      internalID: -6758832874918939982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_35
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 84
+        width: 63
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e24b6e5cf442d990800000000000000
+      internalID: -7362746590090804509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_36
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 48
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88cb4a92afa09330800000000000000
+      internalID: 3715662805488879756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_37
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 42
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449ee8e621a3938a0800000000000000
+      internalID: -6324960350826469052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_38
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 38
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07842b996df1b9300800000000000000
+      internalID: 259836410065995888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_39
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 55
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d617e33e48bf30990800000000000000
+      internalID: -7420811212809670291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_40
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 56
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca10bff8ac229f30800000000000000
+      internalID: 4580772875345074882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_41
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 57
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dde014dd094e280800000000000000
+      internalID: -9014921274135225027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_42
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 39
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76eda7eb499f06650800000000000000
+      internalID: 6224249102272224871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_43
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 55
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90799509942cd96b0800000000000000
+      internalID: -5287856766252902647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_44
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 56
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22be66b82db72b40800000000000000
+      internalID: 5415505059493360173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_45
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 59
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69db17cd26c3159d0800000000000000
+      internalID: -2787380299062723178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_46
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 37
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856b6c700181bc4e0800000000000000
+      internalID: -1960446755660712360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_47
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 57
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8268ff73284e06670800000000000000
+      internalID: 8530068942176093736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_48
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 55
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f114860d7a6bda0800000000000000
+      internalID: -5929367345842544795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_49
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 56
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c61f33afd929330800000000000000
+      internalID: 3716206340472925336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_50
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 60
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e38b24025bd9850800000000000000
+      internalID: 6385458996844183070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_51
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 59
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb813b4df3c26020800000000000000
+      internalID: 2333643049587018729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_52
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 55
+        width: 23
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29d3ccbea8a88760800000000000000
+      internalID: 7460398251183954220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_53
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 55
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e016657783a2a70800000000000000
+      internalID: 8802910506850520719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_54
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 57
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663e0f72613e6ad00800000000000000
+      internalID: 983723252925916006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_55
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 61
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a6ee61373a84310800000000000000
+      internalID: 1389540199745088159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_56
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 56
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b08fa194c6801810800000000000000
+      internalID: 1734034035353551032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_57
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 55
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3a78bb5d1cc9db0800000000000000
+      internalID: -4783735580455885857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_58
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 57
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb27155f709d0c460800000000000000
+      internalID: 7260041227524993724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_59
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 47
+        width: 33
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1976350c4b253a0800000000000000
+      internalID: -6678076559311007241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_60
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 54
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d2862a449e838e0800000000000000
+      internalID: -1713363177222689481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_61
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 46
+        width: 53
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1461e6a5afbc340800000000000000
+      internalID: 4885273487114387892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_62
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 48
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5239d9f30f50d1d0800000000000000
+      internalID: -3328055653945494949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_63
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 35
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ea304f610a20ef0800000000000000
+      internalID: -143376217678827976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_64
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 46
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d439407e0f9e3910800000000000000
+      internalID: 1819066183866463440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_65
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 32
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aed4e785cc76a2d0800000000000000
+      internalID: -3267787291780391263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_66
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 45
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12bccda31eb91a830800000000000000
+      internalID: 4080714129031875361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_67
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 35
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9f15a070d1be1a0800000000000000
+      internalID: -6779292898001028635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_68
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 49
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2644c38795389caf0800000000000000
+      internalID: -375624673616182174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_69
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 40
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79063a7c9af3997c0800000000000000
+      internalID: -4064147190293765993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_70
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 46
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a29677701080300800000000000000
+      internalID: 218425713507248761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_71
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 44
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335b6f2839bef34c0800000000000000
+      internalID: -4305463699952978637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_72
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 48
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69cf55ab0abf8f60800000000000000
+      internalID: 8038848419061549418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_73
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 38
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48fc36df75b4ab5d0800000000000000
+      internalID: -3046039356677304444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_74
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 45
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b766aafeab232eb20800000000000000
+      internalID: 3162145666833737339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_75
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 43
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b509604c56adff790800000000000000
+      internalID: -7494031124305899429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_76
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 44
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c567a67e7f9df3e70800000000000000
+      internalID: 9097229431074354780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_77
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 43
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0733066d4c700a8b0800000000000000
+      internalID: -5143102232465493136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_78
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 45
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a706d4f70b889f6c0800000000000000
+      internalID: -4109102893367467910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_79
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 42
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef81651268c31f900800000000000000
+      internalID: 716420362511194366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_80
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 29
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e7b3237c2779cc0800000000000000
+      internalID: -3704365968622125522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_81
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 27
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e005f1a0fe7dea0800000000000000
+      internalID: -5847942764363248001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_82
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 33
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40d135fa277c27e0800000000000000
+      internalID: -1788923925586915251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_83
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 25
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89aa7a40591db040800000000000000
+      internalID: 4664912621663332751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_84
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 31
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6e89160e55c76d0800000000000000
+      internalID: -2991421630282406199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_85
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 37
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f22aa1323d541f0800000000000000
+      internalID: -1061209989451731156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_86
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 36
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef6a49c058fafd40800000000000000
+      internalID: 5619076510956285921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AmbushCast_87
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 34
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9eee33bd590db060800000000000000
+      internalID: 6970738096283250332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AmbushCast_0: -617924544682450509
+      AmbushCast_1: -2224826542424381862
+      AmbushCast_10: 2862902947481513572
+      AmbushCast_11: 3050450467743182787
+      AmbushCast_12: -4779745019055289858
+      AmbushCast_13: -1990907776682117106
+      AmbushCast_14: -782323052533189679
+      AmbushCast_15: -8837898388587229351
+      AmbushCast_16: -8726156079336185383
+      AmbushCast_17: 7633719660305977321
+      AmbushCast_18: 4409682561138865037
+      AmbushCast_19: -1610205830581884715
+      AmbushCast_2: 8335400693449419053
+      AmbushCast_20: -5006537360969495035
+      AmbushCast_21: -610106520868009503
+      AmbushCast_22: -6440016818496891677
+      AmbushCast_23: 8190254183847963051
+      AmbushCast_24: -6484623691022299054
+      AmbushCast_25: -2829807833374564737
+      AmbushCast_26: -7568869391426797600
+      AmbushCast_27: 9056483393945562544
+      AmbushCast_28: 7103686662265809261
+      AmbushCast_29: 5296731388542363605
+      AmbushCast_3: 2629488744649023920
+      AmbushCast_30: -6163919883122465200
+      AmbushCast_31: -2004136061084864153
+      AmbushCast_32: -4653131866446102031
+      AmbushCast_33: 1604715725775388876
+      AmbushCast_34: -6758832874918939982
+      AmbushCast_35: -7362746590090804509
+      AmbushCast_36: 3715662805488879756
+      AmbushCast_37: -6324960350826469052
+      AmbushCast_38: 259836410065995888
+      AmbushCast_39: -7420811212809670291
+      AmbushCast_4: -822298368059889399
+      AmbushCast_40: 4580772875345074882
+      AmbushCast_41: -9014921274135225027
+      AmbushCast_42: 6224249102272224871
+      AmbushCast_43: -5287856766252902647
+      AmbushCast_44: 5415505059493360173
+      AmbushCast_45: -2787380299062723178
+      AmbushCast_46: -1960446755660712360
+      AmbushCast_47: 8530068942176093736
+      AmbushCast_48: -5929367345842544795
+      AmbushCast_49: 3716206340472925336
+      AmbushCast_5: 490133813549149357
+      AmbushCast_50: 6385458996844183070
+      AmbushCast_51: 2333643049587018729
+      AmbushCast_52: 7460398251183954220
+      AmbushCast_53: 8802910506850520719
+      AmbushCast_54: 983723252925916006
+      AmbushCast_55: 1389540199745088159
+      AmbushCast_56: 1734034035353551032
+      AmbushCast_57: -4783735580455885857
+      AmbushCast_58: 7260041227524993724
+      AmbushCast_59: -6678076559311007241
+      AmbushCast_6: -7886734134782048202
+      AmbushCast_60: -1713363177222689481
+      AmbushCast_61: 4885273487114387892
+      AmbushCast_62: -3328055653945494949
+      AmbushCast_63: -143376217678827976
+      AmbushCast_64: 1819066183866463440
+      AmbushCast_65: -3267787291780391263
+      AmbushCast_66: 4080714129031875361
+      AmbushCast_67: -6779292898001028635
+      AmbushCast_68: -375624673616182174
+      AmbushCast_69: -4064147190293765993
+      AmbushCast_7: 7836236267926050749
+      AmbushCast_70: 218425713507248761
+      AmbushCast_71: -4305463699952978637
+      AmbushCast_72: 8038848419061549418
+      AmbushCast_73: -3046039356677304444
+      AmbushCast_74: 3162145666833737339
+      AmbushCast_75: -7494031124305899429
+      AmbushCast_76: 9097229431074354780
+      AmbushCast_77: -5143102232465493136
+      AmbushCast_78: -4109102893367467910
+      AmbushCast_79: 716420362511194366
+      AmbushCast_8: -8290657283939788082
+      AmbushCast_80: -3704365968622125522
+      AmbushCast_81: -5847942764363248001
+      AmbushCast_82: -1788923925586915251
+      AmbushCast_83: 4664912621663332751
+      AmbushCast_84: -2991421630282406199
+      AmbushCast_85: -1061209989451731156
+      AmbushCast_86: 5619076510956285921
+      AmbushCast_87: 6970738096283250332
+      AmbushCast_9: -2529369950755331087
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

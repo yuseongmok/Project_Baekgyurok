@@ -1,0 +1,3367 @@
+fileFormatVersion: 2
+guid: d0b2718952f4fbc47bd904797228084b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6173866001441479035
+    second: RiteLines_0
+  - first:
+      213: -8820057628448030914
+    second: RiteLines_1
+  - first:
+      213: 6302823553287090832
+    second: RiteLines_2
+  - first:
+      213: -4887316228579561
+    second: RiteLines_3
+  - first:
+      213: -3073879782323120552
+    second: RiteLines_4
+  - first:
+      213: 2796006328752429104
+    second: RiteLines_5
+  - first:
+      213: -8425425546142415092
+    second: RiteLines_6
+  - first:
+      213: 6072366926330113859
+    second: RiteLines_7
+  - first:
+      213: 7701123462934148500
+    second: RiteLines_8
+  - first:
+      213: -7398319200402261681
+    second: RiteLines_9
+  - first:
+      213: -1379763942842994643
+    second: RiteLines_10
+  - first:
+      213: 4787484710662767579
+    second: RiteLines_11
+  - first:
+      213: 4222762081499049983
+    second: RiteLines_12
+  - first:
+      213: 5513750053098328441
+    second: RiteLines_13
+  - first:
+      213: -716909613187147353
+    second: RiteLines_14
+  - first:
+      213: -5288798480193591733
+    second: RiteLines_15
+  - first:
+      213: -6823857331558166989
+    second: RiteLines_16
+  - first:
+      213: 1357434675135603054
+    second: RiteLines_17
+  - first:
+      213: -353017561767513655
+    second: RiteLines_18
+  - first:
+      213: 8832374991512950976
+    second: RiteLines_19
+  - first:
+      213: -5549993371487969352
+    second: RiteLines_20
+  - first:
+      213: 7796640459494708589
+    second: RiteLines_21
+  - first:
+      213: -4813048400891812494
+    second: RiteLines_22
+  - first:
+      213: -4026528126418920608
+    second: RiteLines_23
+  - first:
+      213: -877077766525476356
+    second: RiteLines_24
+  - first:
+      213: 3514658253729558887
+    second: RiteLines_25
+  - first:
+      213: 6099867790237021525
+    second: RiteLines_26
+  - first:
+      213: -7527189147737314913
+    second: RiteLines_27
+  - first:
+      213: -2990091129459252765
+    second: RiteLines_28
+  - first:
+      213: -2715866811214111607
+    second: RiteLines_29
+  - first:
+      213: -6900567806484277049
+    second: RiteLines_30
+  - first:
+      213: 4067647784591467147
+    second: RiteLines_31
+  - first:
+      213: 8997818483036809477
+    second: RiteLines_32
+  - first:
+      213: -9101891825255764819
+    second: RiteLines_33
+  - first:
+      213: -6179218107049534474
+    second: RiteLines_34
+  - first:
+      213: -1888680552482525554
+    second: RiteLines_35
+  - first:
+      213: 7083456484495055713
+    second: RiteLines_36
+  - first:
+      213: 6619140351872695501
+    second: RiteLines_37
+  - first:
+      213: -7072012000052334059
+    second: RiteLines_38
+  - first:
+      213: 5113708781985588757
+    second: RiteLines_39
+  - first:
+      213: 5511582109709267292
+    second: RiteLines_40
+  - first:
+      213: 4204315894697873531
+    second: RiteLines_41
+  - first:
+      213: -4620727613074738651
+    second: RiteLines_42
+  - first:
+      213: -8495589216379208185
+    second: RiteLines_43
+  - first:
+      213: 482083858088149737
+    second: RiteLines_44
+  - first:
+      213: 375340887910940439
+    second: RiteLines_45
+  - first:
+      213: 8989237769167415559
+    second: RiteLines_46
+  - first:
+      213: 4782246055059338424
+    second: RiteLines_47
+  - first:
+      213: -3742681870252713698
+    second: RiteLines_48
+  - first:
+      213: 4497435509654922384
+    second: RiteLines_49
+  - first:
+      213: -2206138155527572174
+    second: RiteLines_50
+  - first:
+      213: 7347953800665364388
+    second: RiteLines_51
+  - first:
+      213: 7394903375286207533
+    second: RiteLines_52
+  - first:
+      213: -9039073941538008993
+    second: RiteLines_53
+  - first:
+      213: -8768278976827065091
+    second: RiteLines_54
+  - first:
+      213: -5939884246289068670
+    second: RiteLines_55
+  - first:
+      213: 226246562330054992
+    second: RiteLines_56
+  - first:
+      213: -6028653059614766673
+    second: RiteLines_57
+  - first:
+      213: -8190545622822879117
+    second: RiteLines_58
+  - first:
+      213: -6908017375573455869
+    second: RiteLines_59
+  - first:
+      213: 2865746291962924266
+    second: RiteLines_60
+  - first:
+      213: -7436308416687031183
+    second: RiteLines_61
+  - first:
+      213: 3428348355582172163
+    second: RiteLines_62
+  - first:
+      213: -8954324725502641610
+    second: RiteLines_63
+  - first:
+      213: -5709647364949760376
+    second: RiteLines_64
+  - first:
+      213: -8018239900219601424
+    second: RiteLines_65
+  - first:
+      213: 8912768691233928135
+    second: RiteLines_66
+  - first:
+      213: -4684439594036385229
+    second: RiteLines_67
+  - first:
+      213: -8973483329671952189
+    second: RiteLines_68
+  - first:
+      213: -499655881581040562
+    second: RiteLines_69
+  - first:
+      213: 4418744059394055259
+    second: RiteLines_70
+  - first:
+      213: 3330416478444504707
+    second: RiteLines_71
+  - first:
+      213: 4812225602361673176
+    second: RiteLines_72
+  - first:
+      213: 2920379021411417309
+    second: RiteLines_73
+  - first:
+      213: -462360720041830011
+    second: RiteLines_74
+  - first:
+      213: 6389466367819798523
+    second: RiteLines_75
+  - first:
+      213: -5093661944709769544
+    second: RiteLines_76
+  - first:
+      213: -8567736156669896408
+    second: RiteLines_77
+  - first:
+      213: -7012795919388425223
+    second: RiteLines_78
+  - first:
+      213: -8955943821787199300
+    second: RiteLines_79
+  - first:
+      213: -6881628711178947697
+    second: RiteLines_80
+  - first:
+      213: -7065796696713728915
+    second: RiteLines_81
+  - first:
+      213: -4881967945807236435
+    second: RiteLines_82
+  - first:
+      213: -1355947342297226233
+    second: RiteLines_83
+  - first:
+      213: 82238655713921747
+    second: RiteLines_84
+  - first:
+      213: -5925182964736397262
+    second: RiteLines_85
+  - first:
+      213: -6319474602765614731
+    second: RiteLines_86
+  - first:
+      213: -1254875454442650726
+    second: RiteLines_87
+  - first:
+      213: 7157211324627889465
+    second: RiteLines_88
+  - first:
+      213: -2977356460660306695
+    second: RiteLines_89
+  - first:
+      213: -1532618193197097551
+    second: RiteLines_90
+  - first:
+      213: -3177762006295327425
+    second: RiteLines_91
+  - first:
+      213: -7206379018475519685
+    second: RiteLines_92
+  - first:
+      213: 6087485814094592166
+    second: RiteLines_93
+  - first:
+      213: 1530530131945742207
+    second: RiteLines_94
+  - first:
+      213: 6465056790053557884
+    second: RiteLines_95
+  - first:
+      213: 202964643471406930
+    second: RiteLines_96
+  - first:
+      213: -6829888395353831995
+    second: RiteLines_97
+  - first:
+      213: 3619489642126194638
+    second: RiteLines_98
+  - first:
+      213: -3188783646324122609
+    second: RiteLines_99
+  - first:
+      213: -4819752320571725422
+    second: RiteLines_100
+  - first:
+      213: -3034979584952837472
+    second: RiteLines_101
+  - first:
+      213: -1638971051561373516
+    second: RiteLines_102
+  - first:
+      213: 7585065904259516829
+    second: RiteLines_103
+  - first:
+      213: -1356724783095029917
+    second: RiteLines_104
+  - first:
+      213: 5527178172896992754
+    second: RiteLines_105
+  - first:
+      213: 3764580670834559186
+    second: RiteLines_106
+  - first:
+      213: 8998643193312124769
+    second: RiteLines_107
+  - first:
+      213: 1420168172429378064
+    second: RiteLines_108
+  - first:
+      213: 1906081863748538586
+    second: RiteLines_109
+  - first:
+      213: 6233024706054242271
+    second: RiteLines_110
+  - first:
+      213: 3176367471219887238
+    second: RiteLines_111
+  - first:
+      213: -3906808969636905554
+    second: RiteLines_112
+  - first:
+      213: 4060061585177728270
+    second: RiteLines_113
+  - first:
+      213: 6035097633910748119
+    second: RiteLines_114
+  - first:
+      213: 8968702029217456212
+    second: RiteLines_115
+  - first:
+      213: -2543924752464459921
+    second: RiteLines_116
+  - first:
+      213: 25826152659668285
+    second: RiteLines_117
+  - first:
+      213: 5038390724768006478
+    second: RiteLines_118
+  - first:
+      213: -4354957640025237602
+    second: RiteLines_119
+  - first:
+      213: -5534834443197621398
+    second: RiteLines_120
+  - first:
+      213: -7969045857646747717
+    second: RiteLines_121
+  - first:
+      213: -1513077940681132137
+    second: RiteLines_122
+  - first:
+      213: 1038443507738120449
+    second: RiteLines_123
+  - first:
+      213: -2995079278101707202
+    second: RiteLines_124
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RiteLines_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 482
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586283d0595025aa0800000000000000
+      internalID: -6173866001441479035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 493
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f71ed415cd89580800000000000000
+      internalID: -8820057628448030914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_2
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 490
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09274afb0a0287750800000000000000
+      internalID: 6302823553287090832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 489
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f5a440303aeeff0800000000000000
+      internalID: -4887316228579561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_4
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 495
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8561064cf926755d0800000000000000
+      internalID: -3073879782323120552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 490
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038580f21f86dc620800000000000000
+      internalID: 2796006328752429104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_6
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 491
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c070ea80b10e21b80800000000000000
+      internalID: -8425425546142415092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_7
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 490
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34facb5fb81654450800000000000000
+      internalID: 6072366926330113859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_8
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 497
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495bd9bbcf2efda60800000000000000
+      internalID: 7701123462934148500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 493
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49321d92e3e35990800000000000000
+      internalID: -7398319200402261681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 426
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2073f811081adce0800000000000000
+      internalID: -1379763942842994643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 434
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd30baaaaff807240800000000000000
+      internalID: 4787484710662767579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_12
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 439
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff6dbe6db34a9a30800000000000000
+      internalID: 4222762081499049983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_13
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 435
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971973fc576c48c40800000000000000
+      internalID: 5513750053098328441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_14
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 434
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9dae151860d06f0800000000000000
+      internalID: -716909613187147353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_15
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 435
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b466f63bdc96a96b0800000000000000
+      internalID: -5288798480193591733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_16
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 439
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ec78a49e9cc41a0800000000000000
+      internalID: -6823857331558166989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 434
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61614125a396d210800000000000000
+      internalID: 1357434675135603054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_18
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 435
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c17f5fd564d91bf0800000000000000
+      internalID: -353017561767513655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_19
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 437
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c85c244246e29a70800000000000000
+      internalID: 8832374991512950976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_20
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 439
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bfdfaa0f667af2b0800000000000000
+      internalID: -5549993371487969352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_21
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 434
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65de95803b333c60800000000000000
+      internalID: 7796640459494708589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_22
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 435
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275e412eafd943db0800000000000000
+      internalID: -4813048400891812494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_23
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 434
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b5ea2a006ee18c0800000000000000
+      internalID: -4026528126418920608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_24
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 434
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf12bd51b6ef3d3f0800000000000000
+      internalID: -877077766525476356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_25
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 441
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761f1707f0396c030800000000000000
+      internalID: 3514658253729558887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 437
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555bcedcf6517a450800000000000000
+      internalID: 6099867790237021525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 370
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9921f3d95d0a8790800000000000000
+      internalID: -7527189147737314913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_28
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 379
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1e88eb5ff0186d0800000000000000
+      internalID: -2990091129459252765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_29
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 383
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c5f44468d4f4ad0800000000000000
+      internalID: -2715866811214111607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_30
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 378
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8120a04224c30a0800000000000000
+      internalID: -6900567806484277049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_31
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 379
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82aaf7db10337830800000000000000
+      internalID: 4067647784591467147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_32
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 382
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5096ad2ec3caedc70800000000000000
+      internalID: 8997818483036809477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_33
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 383
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac299bdb959fa180800000000000000
+      internalID: -9101891825255764819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_34
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 378
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb96abded10f3aa0800000000000000
+      internalID: -6179218107049534474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_35
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 381
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e271f4b0f0ac5e0800000000000000
+      internalID: -1888680552482525554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_36
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 378
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16bd344942e7d4260800000000000000
+      internalID: 7083456484495055713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_37
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 378
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc73df8419ebdb50800000000000000
+      internalID: 6619140351872695501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_38
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 378
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512b4991e8a2bdd90800000000000000
+      internalID: -7072012000052334059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_39
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 379
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 516eb0b2b0b87f640800000000000000
+      internalID: 5113708781985588757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_40
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 378
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c517e972ab21d7c40800000000000000
+      internalID: 5511582109709267292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_41
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 381
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70def2e70bb85a30800000000000000
+      internalID: 4204315894697873531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_42
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 381
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52277d2b7b0efdfb0800000000000000
+      internalID: -4620727613074738651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 314
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ef3188e9a991a80800000000000000
+      internalID: -8495589216379208185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 327
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e24b49f6b4b0b600800000000000000
+      internalID: 482083858088149737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_45
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 327
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f7c958c8a753500800000000000000
+      internalID: 375340887910940439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_46
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 322
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709afb0cf1030cc70800000000000000
+      internalID: 8989237769167415559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_47
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 325
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4335c1373fd5240800000000000000
+      internalID: 4782246055059338424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_48
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 325
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19da482ba25f0cc0800000000000000
+      internalID: -3742681870252713698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 258
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094a53184c91a6e30800000000000000
+      internalID: 4497435509654922384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 271
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235f75249093261e0800000000000000
+      internalID: -2206138155527572174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_51
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 271
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7f3a2fc0d29f560800000000000000
+      internalID: 7347953800665364388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_52
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 266
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d248540a079ff9660800000000000000
+      internalID: 7394903375286207533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_53
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 269
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5013282422ce8280800000000000000
+      internalID: -9039073941538008993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_54
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 269
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc72b61ab0d05680800000000000000
+      internalID: -8768278976827065091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 202
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d4005bfba419da0800000000000000
+      internalID: -5939884246289068670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 215
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051165bbc0ac32300800000000000000
+      internalID: 226246562330054992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_57
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 215
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa90793cbfbe55ca0800000000000000
+      internalID: -6028653059614766673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_58
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 210
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3700303c626555e80800000000000000
+      internalID: -8190545622822879117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_59
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 213
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cc7b21ccac120a0800000000000000
+      internalID: -6908017375573455869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_60
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 213
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecc7d4b11d25c720800000000000000
+      internalID: 2865746291962924266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 146
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c3f1fe4ececc890800000000000000
+      internalID: -7436308416687031183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 157
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c15cc4aa0f39f20800000000000000
+      internalID: 3428348355582172163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_63
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 154
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63afaecaa19dbb380800000000000000
+      internalID: -8954324725502641610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_64
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 161
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886ac6bf8f143c0b0800000000000000
+      internalID: -5709647364949760376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_65
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 155
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd0c8f0b4d79b090800000000000000
+      internalID: -8018239900219601424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_66
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 154
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3b83e17e380bb70800000000000000
+      internalID: 8912768691233928135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_67
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 157
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33aafa922078dfeb0800000000000000
+      internalID: -4684439594036385229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_68
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 154
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c883098478c77380800000000000000
+      internalID: -8973483329671952189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_69
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 154
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c6d6c7f9dd019f0800000000000000
+      internalID: -499655881581040562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_70
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 161
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cdc8d7f48825d30800000000000000
+      internalID: 4418744059394055259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_71
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 160
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386cacf4424083e20800000000000000
+      internalID: 3330416478444504707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_72
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 154
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5cec760b578c240800000000000000
+      internalID: 4812225602361673176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_73
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 155
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddcfab44f35478820800000000000000
+      internalID: 2920379021411417309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_74
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 154
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58910d3ff5d5599f0800000000000000
+      internalID: -462360720041830011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_75
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 158
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf754360fc1fba850800000000000000
+      internalID: 6389466367819798523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_76
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 154
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b616abd27daf49b0800000000000000
+      internalID: -5093661944709769544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_77
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 154
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8299b6cfb59491980800000000000000
+      internalID: -8567736156669896408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_78
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 157
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f34b86444b8dae90800000000000000
+      internalID: -7012795919388425223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_79
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 157
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb805027b8816b380800000000000000
+      internalID: -8955943821787199300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f83bc0ac52b8f70a0800000000000000
+      internalID: -6881628711178947697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_81
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cef3d275f31fd90800000000000000
+      internalID: -7065796696713728915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_82
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 105
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2f051e404cf3cb0800000000000000
+      internalID: -4881967945807236435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_83
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7042d388315be2de0800000000000000
+      internalID: -1355947342297226233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_84
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 103
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da42a42f9b242100800000000000000
+      internalID: 82238655713921747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_85
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 98
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230f0bd8c7585cda0800000000000000
+      internalID: -5925182964736397262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_86
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 103
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5718d0fa457bc48a0800000000000000
+      internalID: -6319474602765614731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_87
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 98
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93c69c3c69c59ee0800000000000000
+      internalID: -1254875454442650726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_88
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 98
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d29da77c5835360800000000000000
+      internalID: 7157211324627889465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_89
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 98
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fcc0a0e21e4ea6d0800000000000000
+      internalID: -2977356460660306695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_90
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 103
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd9f2a9fdb0bbae0800000000000000
+      internalID: -1532618193197097551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_91
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 98
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dc802ba4256e3d0800000000000000
+      internalID: -3177762006295327425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_92
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3140f6b67ccdfb90800000000000000
+      internalID: -7206379018475519685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_93
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 98
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8765458181b7450800000000000000
+      internalID: 6087485814094592166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_94
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f58a0cb098d3510800000000000000
+      internalID: 1530530131945742207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_95
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 103
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c769edfa5ee78b950800000000000000
+      internalID: 6465056790053557884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_96
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 98
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257b314944311d200800000000000000
+      internalID: 202964643471406930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_97
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 98
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c54f53d0bc5731a0800000000000000
+      internalID: -6829888395353831995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_98
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 99
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7332317a20b3230800000000000000
+      internalID: 3619489642126194638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_99
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 101
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c96472b2a2fb3d0800000000000000
+      internalID: -3188783646324122609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_100
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 98
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29925f2fccccc1db0800000000000000
+      internalID: -4819752320571725422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_101
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 98
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aad252c52691e5d0800000000000000
+      internalID: -3034979584952837472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_102
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 101
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b0398223843149e0800000000000000
+      internalID: -1638971051561373516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_103
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 101
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99c055a041934960800000000000000
+      internalID: 7585065904259516829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36fd6ad7ff1fb2de0800000000000000
+      internalID: -1356724783095029917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_105
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd51d5934b74bc40800000000000000
+      internalID: 5527178172896992754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_106
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 49
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8456dac2a7e3430800000000000000
+      internalID: 3764580670834559186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_107
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 43
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f1bd5be4a91ec70800000000000000
+      internalID: 8998643193312124769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_108
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 42
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01208fead6375b310800000000000000
+      internalID: 1420168172429378064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_109
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 42
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0db813b53c37a10800000000000000
+      internalID: 1906081863748538586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_110
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 45
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdfb89832f6208650800000000000000
+      internalID: 6233024706054242271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_111
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 41
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68cca2ec269b41c20800000000000000
+      internalID: 3176367471219887238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_112
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 42
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead7b77f0f938c9c0800000000000000
+      internalID: -3906808969636905554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_113
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 45
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e055ab6208c385830800000000000000
+      internalID: 4060061585177728270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_114
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 48
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3fc0e9259f0c350800000000000000
+      internalID: 6035097633910748119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_115
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 42
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450e4d33afa377c70800000000000000
+      internalID: 8968702029217456212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_116
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 47
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67480a7ae922bcd0800000000000000
+      internalID: -2543924752464459921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_117
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 42
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dc13fbfb0cb5000800000000000000
+      internalID: 25826152659668285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_118
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 42
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e418b6d6ba5fbe540800000000000000
+      internalID: 5038390724768006478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_119
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e971c6699151093c0800000000000000
+      internalID: -4354957640025237602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_120
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 47
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bdb9216615033b0800000000000000
+      internalID: -5534834443197621398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_121
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 42
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfda28a303486190800000000000000
+      internalID: -7969045857646747717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_122
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 42
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797b83c21a7700be0800000000000000
+      internalID: -1513077940681132137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_123
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 45
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1019a0e4eda496e00800000000000000
+      internalID: 1038443507738120449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteLines_124
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 45
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e364d92e3475f66d0800000000000000
+      internalID: -2995079278101707202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RiteLines_0: -6173866001441479035
+      RiteLines_1: -8820057628448030914
+      RiteLines_10: -1379763942842994643
+      RiteLines_100: -4819752320571725422
+      RiteLines_101: -3034979584952837472
+      RiteLines_102: -1638971051561373516
+      RiteLines_103: 7585065904259516829
+      RiteLines_104: -1356724783095029917
+      RiteLines_105: 5527178172896992754
+      RiteLines_106: 3764580670834559186
+      RiteLines_107: 8998643193312124769
+      RiteLines_108: 1420168172429378064
+      RiteLines_109: 1906081863748538586
+      RiteLines_11: 4787484710662767579
+      RiteLines_110: 6233024706054242271
+      RiteLines_111: 3176367471219887238
+      RiteLines_112: -3906808969636905554
+      RiteLines_113: 4060061585177728270
+      RiteLines_114: 6035097633910748119
+      RiteLines_115: 8968702029217456212
+      RiteLines_116: -2543924752464459921
+      RiteLines_117: 25826152659668285
+      RiteLines_118: 5038390724768006478
+      RiteLines_119: -4354957640025237602
+      RiteLines_12: 4222762081499049983
+      RiteLines_120: -5534834443197621398
+      RiteLines_121: -7969045857646747717
+      RiteLines_122: -1513077940681132137
+      RiteLines_123: 1038443507738120449
+      RiteLines_124: -2995079278101707202
+      RiteLines_13: 5513750053098328441
+      RiteLines_14: -716909613187147353
+      RiteLines_15: -5288798480193591733
+      RiteLines_16: -6823857331558166989
+      RiteLines_17: 1357434675135603054
+      RiteLines_18: -353017561767513655
+      RiteLines_19: 8832374991512950976
+      RiteLines_2: 6302823553287090832
+      RiteLines_20: -5549993371487969352
+      RiteLines_21: 7796640459494708589
+      RiteLines_22: -4813048400891812494
+      RiteLines_23: -4026528126418920608
+      RiteLines_24: -877077766525476356
+      RiteLines_25: 3514658253729558887
+      RiteLines_26: 6099867790237021525
+      RiteLines_27: -7527189147737314913
+      RiteLines_28: -2990091129459252765
+      RiteLines_29: -2715866811214111607
+      RiteLines_3: -4887316228579561
+      RiteLines_30: -6900567806484277049
+      RiteLines_31: 4067647784591467147
+      RiteLines_32: 8997818483036809477
+      RiteLines_33: -9101891825255764819
+      RiteLines_34: -6179218107049534474
+      RiteLines_35: -1888680552482525554
+      RiteLines_36: 7083456484495055713
+      RiteLines_37: 6619140351872695501
+      RiteLines_38: -7072012000052334059
+      RiteLines_39: 5113708781985588757
+      RiteLines_4: -3073879782323120552
+      RiteLines_40: 5511582109709267292
+      RiteLines_41: 4204315894697873531
+      RiteLines_42: -4620727613074738651
+      RiteLines_43: -8495589216379208185
+      RiteLines_44: 482083858088149737
+      RiteLines_45: 375340887910940439
+      RiteLines_46: 8989237769167415559
+      RiteLines_47: 4782246055059338424
+      RiteLines_48: -3742681870252713698
+      RiteLines_49: 4497435509654922384
+      RiteLines_5: 2796006328752429104
+      RiteLines_50: -2206138155527572174
+      RiteLines_51: 7347953800665364388
+      RiteLines_52: 7394903375286207533
+      RiteLines_53: -9039073941538008993
+      RiteLines_54: -8768278976827065091
+      RiteLines_55: -5939884246289068670
+      RiteLines_56: 226246562330054992
+      RiteLines_57: -6028653059614766673
+      RiteLines_58: -8190545622822879117
+      RiteLines_59: -6908017375573455869
+      RiteLines_6: -8425425546142415092
+      RiteLines_60: 2865746291962924266
+      RiteLines_61: -7436308416687031183
+      RiteLines_62: 3428348355582172163
+      RiteLines_63: -8954324725502641610
+      RiteLines_64: -5709647364949760376
+      RiteLines_65: -8018239900219601424
+      RiteLines_66: 8912768691233928135
+      RiteLines_67: -4684439594036385229
+      RiteLines_68: -8973483329671952189
+      RiteLines_69: -499655881581040562
+      RiteLines_7: 6072366926330113859
+      RiteLines_70: 4418744059394055259
+      RiteLines_71: 3330416478444504707
+      RiteLines_72: 4812225602361673176
+      RiteLines_73: 2920379021411417309
+      RiteLines_74: -462360720041830011
+      RiteLines_75: 6389466367819798523
+      RiteLines_76: -5093661944709769544
+      RiteLines_77: -8567736156669896408
+      RiteLines_78: -7012795919388425223
+      RiteLines_79: -8955943821787199300
+      RiteLines_8: 7701123462934148500
+      RiteLines_80: -6881628711178947697
+      RiteLines_81: -7065796696713728915
+      RiteLines_82: -4881967945807236435
+      RiteLines_83: -1355947342297226233
+      RiteLines_84: 82238655713921747
+      RiteLines_85: -5925182964736397262
+      RiteLines_86: -6319474602765614731
+      RiteLines_87: -1254875454442650726
+      RiteLines_88: 7157211324627889465
+      RiteLines_89: -2977356460660306695
+      RiteLines_9: -7398319200402261681
+      RiteLines_90: -1532618193197097551
+      RiteLines_91: -3177762006295327425
+      RiteLines_92: -7206379018475519685
+      RiteLines_93: 6087485814094592166
+      RiteLines_94: 1530530131945742207
+      RiteLines_95: 6465056790053557884
+      RiteLines_96: 202964643471406930
+      RiteLines_97: -6829888395353831995
+      RiteLines_98: 3619489642126194638
+      RiteLines_99: -3188783646324122609
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

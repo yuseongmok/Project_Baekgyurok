@@ -31,7 +31,7 @@ namespace Baekgyurok.Playground
             var m=state[i];
             float dx=state[1-i].x-m.x;
             int face=dx>0?1:-1;
-            if(i==1){
+            if(i==1&&!online){
                 if(cmd.Direction!=0||cmd.Jump||cmd.Attack||cmd.Skill||cmd.Dash)partnerHold=2.4f;
                 if(partnerHold<=0){
                     if(Abs(dx)>1.75f)cmd.Direction=face;

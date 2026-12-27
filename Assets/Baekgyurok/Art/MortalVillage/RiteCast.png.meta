@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: feb69a2a2553d9a41aa2c1d6c66f673e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9073442788235852048
+    second: RiteCast_0
+  - first:
+      213: -4266250497095965088
+    second: RiteCast_1
+  - first:
+      213: 5160915692187431141
+    second: RiteCast_2
+  - first:
+      213: 716722974736383054
+    second: RiteCast_3
+  - first:
+      213: 5111142513368297125
+    second: RiteCast_4
+  - first:
+      213: 5628774149797581140
+    second: RiteCast_5
+  - first:
+      213: -197053976829606037
+    second: RiteCast_6
+  - first:
+      213: 7368217551345351308
+    second: RiteCast_7
+  - first:
+      213: 6632829978641295543
+    second: RiteCast_8
+  - first:
+      213: -5598639611739799891
+    second: RiteCast_9
+  - first:
+      213: -8819764130358605788
+    second: RiteCast_10
+  - first:
+      213: -5104580611257830209
+    second: RiteCast_11
+  - first:
+      213: 4130533313410207264
+    second: RiteCast_12
+  - first:
+      213: 7935243780041253272
+    second: RiteCast_13
+  - first:
+      213: 3370740192436175639
+    second: RiteCast_14
+  - first:
+      213: -845997140857287592
+    second: RiteCast_15
+  - first:
+      213: -3724187519222230733
+    second: RiteCast_16
+  - first:
+      213: -7926959307317482495
+    second: RiteCast_17
+  - first:
+      213: 8374298192362555962
+    second: RiteCast_18
+  - first:
+      213: 8177994537916936698
+    second: RiteCast_19
+  - first:
+      213: -1978011768331172086
+    second: RiteCast_20
+  - first:
+      213: 6682614683736780407
+    second: RiteCast_21
+  - first:
+      213: -5780076899775393431
+    second: RiteCast_22
+  - first:
+      213: -7071624957482791503
+    second: RiteCast_23
+  - first:
+      213: -826690225093562659
+    second: RiteCast_24
+  - first:
+      213: 5273473465145658183
+    second: RiteCast_25
+  - first:
+      213: 2959439054441772365
+    second: RiteCast_26
+  - first:
+      213: -7348981583704717553
+    second: RiteCast_27
+  - first:
+      213: -3365271483452129636
+    second: RiteCast_28
+  - first:
+      213: 936041208268140488
+    second: RiteCast_29
+  - first:
+      213: -13885197225849972
+    second: RiteCast_30
+  - first:
+      213: 5321811757151108559
+    second: RiteCast_31
+  - first:
+      213: 1283897484801936333
+    second: RiteCast_32
+  - first:
+      213: 6521708912523590758
+    second: RiteCast_33
+  - first:
+      213: -3445761332111413245
+    second: RiteCast_34
+  - first:
+      213: -1735394518234565321
+    second: RiteCast_35
+  - first:
+      213: -5031548874086659782
+    second: RiteCast_36
+  - first:
+      213: 2533412166176327529
+    second: RiteCast_37
+  - first:
+      213: -8925244763265477531
+    second: RiteCast_38
+  - first:
+      213: 536337598846401920
+    second: RiteCast_39
+  - first:
+      213: 5962447591831796352
+    second: RiteCast_40
+  - first:
+      213: -3580836092575487506
+    second: RiteCast_41
+  - first:
+      213: -4590179955037722103
+    second: RiteCast_42
+  - first:
+      213: 3575657513051990346
+    second: RiteCast_43
+  - first:
+      213: 787678287578517073
+    second: RiteCast_44
+  - first:
+      213: 3449670025550542044
+    second: RiteCast_45
+  - first:
+      213: -7224381375152288364
+    second: RiteCast_46
+  - first:
+      213: 1970881983795895769
+    second: RiteCast_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RiteCast_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 251
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019b0aa84285bed70800000000000000
+      internalID: 9073442788235852048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 251
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066e2c5c6cb3bc4c0800000000000000
+      internalID: -4266250497095965088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 251
+        width: 45
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e032947a714f9740800000000000000
+      internalID: 5160915692187431141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_3
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 251
+        width: 44
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4cf5878fbf42f900800000000000000
+      internalID: 716722974736383054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_4
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 251
+        width: 47
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aee6b1390d6ee640800000000000000
+      internalID: 5111142513368297125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_5
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 251
+        width: 50
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4511697444c6d1e40800000000000000
+      internalID: 5628774149797581140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_6
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 251
+        width: 53
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b674e7db37ce34df0800000000000000
+      internalID: -197053976829606037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_7
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 251
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8afcbf03da214660800000000000000
+      internalID: 7368217551345351308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_8
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 251
+        width: 52
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8e97c29bb8c0c50800000000000000
+      internalID: 6632829978641295543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_9
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 251
+        width: 49
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae71dc9fe2ad42b0800000000000000
+      internalID: -5598639611739799891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_10
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 251
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4284e37a047e99580800000000000000
+      internalID: -8819764130358605788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_11
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 251
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb471a2baf2e829b0800000000000000
+      internalID: -5104580611257830209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_12
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e8bbef92a925930800000000000000
+      internalID: 4130533313410207264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_13
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891ac7bdc26af1e60800000000000000
+      internalID: 7935243780041253272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_14
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7134a48985647ce20800000000000000
+      internalID: 3370740192436175639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_15
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c843a251a6244f0800000000000000
+      internalID: -845997140857287592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_16
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331d0dfce27015cc0800000000000000
+      internalID: -3724187519222230733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_17
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 167
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c6d524288cdf190800000000000000
+      internalID: -7926959307317482495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_18
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 167
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a47f646db773470800000000000000
+      internalID: 8374298192362555962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_19
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1bf9f04b21e7170800000000000000
+      internalID: 8177994537916936698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_20
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a070413d6c0bc84e0800000000000000
+      internalID: -1978011768331172086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_21
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ea0fa16aa6dbc50800000000000000
+      internalID: 6682614683736780407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_22
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961527e0faa09cfa0800000000000000
+      internalID: -5780076899775393431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_23
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 167
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd8378719a8cdd90800000000000000
+      internalID: -7071624957482791503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_24
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 83
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddea20ace910784f0800000000000000
+      internalID: -826690225093562659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_25
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 83
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b847e2d242f2940800000000000000
+      internalID: 5273473465145658183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_26
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 83
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d457b66e32a021920800000000000000
+      internalID: 2959439054441772365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_27
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 83
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07846aaf2c230a90800000000000000
+      internalID: -7348981583704717553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_28
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 83
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e75107a672c41d0800000000000000
+      internalID: -3365271483452129636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_29
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 83
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf23f1058c7dfc00800000000000000
+      internalID: 936041208268140488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_30
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 83
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b87b79c7baecff0800000000000000
+      internalID: -13885197225849972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_31
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 83
+        width: 45
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd3d72d89fdad940800000000000000
+      internalID: 5321811757151108559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_32
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 83
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb03a5c5f151d110800000000000000
+      internalID: 1283897484801936333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_33
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 83
+        width: 45
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66cb773d3b3c18a50800000000000000
+      internalID: 6521708912523590758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_34
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 83
+        width: 45
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300f8ba23523e20d0800000000000000
+      internalID: -3445761332111413245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_35
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 83
+        width: 42
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735f77351e3aae7e0800000000000000
+      internalID: -1735394518234565321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_36
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 50
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a394c0215f85c2ab0800000000000000
+      internalID: -5031548874086659782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_37
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 49
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967c79a41fc782320800000000000000
+      internalID: 2533412166176327529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_38
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 49
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56455200d29232480800000000000000
+      internalID: -8925244763265477531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_39
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08dfcea5434717700800000000000000
+      internalID: 536337598846401920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_40
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a740f8e7edeb250800000000000000
+      internalID: 5962447591831796352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_41
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee9e32fbb805e4ec0800000000000000
+      internalID: -3580836092575487506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_42
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90aabd496a76c40c0800000000000000
+      internalID: -4590179955037722103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_43
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49abef30994f9130800000000000000
+      internalID: 3575657513051990346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_44
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 48
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ec760ba356eea00800000000000000
+      internalID: 787678287578517073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_45
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 49
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4b0417c90bfdf20800000000000000
+      internalID: 3449670025550542044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_46
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 49
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d891c6a67ddbb90800000000000000
+      internalID: -7224381375152288364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RiteCast_47
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 50
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd1f5ad8baf95b10800000000000000
+      internalID: 1970881983795895769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RiteCast_0: 9073442788235852048
+      RiteCast_1: -4266250497095965088
+      RiteCast_10: -8819764130358605788
+      RiteCast_11: -5104580611257830209
+      RiteCast_12: 4130533313410207264
+      RiteCast_13: 7935243780041253272
+      RiteCast_14: 3370740192436175639
+      RiteCast_15: -845997140857287592
+      RiteCast_16: -3724187519222230733
+      RiteCast_17: -7926959307317482495
+      RiteCast_18: 8374298192362555962
+      RiteCast_19: 8177994537916936698
+      RiteCast_2: 5160915692187431141
+      RiteCast_20: -1978011768331172086
+      RiteCast_21: 6682614683736780407
+      RiteCast_22: -5780076899775393431
+      RiteCast_23: -7071624957482791503
+      RiteCast_24: -826690225093562659
+      RiteCast_25: 5273473465145658183
+      RiteCast_26: 2959439054441772365
+      RiteCast_27: -7348981583704717553
+      RiteCast_28: -3365271483452129636
+      RiteCast_29: 936041208268140488
+      RiteCast_3: 716722974736383054
+      RiteCast_30: -13885197225849972
+      RiteCast_31: 5321811757151108559
+      RiteCast_32: 1283897484801936333
+      RiteCast_33: 6521708912523590758
+      RiteCast_34: -3445761332111413245
+      RiteCast_35: -1735394518234565321
+      RiteCast_36: -5031548874086659782
+      RiteCast_37: 2533412166176327529
+      RiteCast_38: -8925244763265477531
+      RiteCast_39: 536337598846401920
+      RiteCast_4: 5111142513368297125
+      RiteCast_40: 5962447591831796352
+      RiteCast_41: -3580836092575487506
+      RiteCast_42: -4590179955037722103
+      RiteCast_43: 3575657513051990346
+      RiteCast_44: 787678287578517073
+      RiteCast_45: 3449670025550542044
+      RiteCast_46: -7224381375152288364
+      RiteCast_47: 1970881983795895769
+      RiteCast_5: 5628774149797581140
+      RiteCast_6: -197053976829606037
+      RiteCast_7: 7368217551345351308
+      RiteCast_8: 6632829978641295543
+      RiteCast_9: -5598639611739799891
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

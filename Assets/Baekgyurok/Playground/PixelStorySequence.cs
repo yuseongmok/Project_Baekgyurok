@@ -24,6 +24,8 @@ namespace Baekgyurok.Playground
         Camera view;
         float elapsed;
         int last;
+        StoryGate gate;
+        bool scheduled;
 
         protected abstract float Length { get; }
         protected abstract string StageName { get; }
@@ -44,7 +46,9 @@ namespace Baekgyurok.Playground
             stage.GetComponent<SpriteRenderer>().sprite=display;
             PrepareSequence();
             Present(0);
-            ScheduleSound();
+            if (RoomSession.Current) gate = GetComponent<StoryGate>();
+            if (gate) gate.Prepared(nextScenePath);
+            else { ScheduleSound(); scheduled = true; }
         }
 
         void Present(float seconds)
@@ -64,6 +68,12 @@ namespace Baekgyurok.Playground
         {
             FitCamera();
             if(Finished)return;
+            if (!scheduled)
+            {
+                if (!gate || !gate.CanPlay) return;
+                ScheduleSound();
+                scheduled = true;
+            }
             elapsed=AudioSettings.outputSampleRate>0
                 ? Clamp((float)(AudioSettings.dspTime-startDsp),0,Length)
                 : Min(Length,elapsed+Time.unscaledDeltaTime);
@@ -82,6 +92,7 @@ namespace Baekgyurok.Playground
         {
             // Keep this camera and its last frame until the replacement is ready.
             yield return null;
+            if (gate) { gate.Finish(); yield break; }
             int index=SceneUtility.GetBuildIndexByScenePath(nextScenePath);
             if(index<0){
                 Debug.LogError("Story scene missing from build: "+nextScenePath,this);

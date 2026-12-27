@@ -19,23 +19,25 @@ namespace Baekgyurok.Playground
         const float Briefing=40.4f;
         void BeginLesson(){
             training.lessonActive=true;
-            selected=1;
+            if(!online)selected=1;
             state[0].x=-TossMark;
             state[1].x=TossMark;
             state[1].facing=-1;
             CreateProps();
             Change(Lesson.Pass);
-            DrawActors();
+            if(!online)DrawActors();
         }
         Lesson pending;
         void CompleteStep(Lesson next){
+            if(pending==Lesson.Free)completedAt=elapsedLesson;
             pending=next;
         }
         void Change(Lesson next){
             pending=Lesson.Free;
+            pressedAt=-1;
             lesson=next;
             elapsedLesson=0;
-            foreach(var marker in markers)marker.gameObject.SetActive(Solo||Sparring||next==Lesson.Free);
+            foreach(var marker in markers)marker.gameObject.SetActive(next==Lesson.Free);
         }
         void FinishLesson(){
             Change(Lesson.Free);
@@ -44,7 +46,13 @@ namespace Baekgyurok.Playground
             training.ClearTrails();
             ReleaseProps();
             showHelp=true;
-            ResetActors();
+            if(online){
+                for(int i=0;i<2;i++){
+                    state[i]=Initial(i);
+                    training.combat[i]=state[i].combat;
+                    training.impacts[i]=default;
+                }
+            }else ResetActors();
         }
         void Arm(int i){
             state[i].combat = InitialCombat(i);
@@ -60,13 +68,13 @@ namespace Baekgyurok.Playground
         }
         // Only the local story route calls this. Ordinary training and Fusion
         // keep their own equipment, input mapping and target simulation.
-        bool DirectLesson(float dt,Keyboard k){
-            skipHold=k!=null&&k.backspaceKey.isPressed?skipHold+dt:0;
+        bool DirectLesson(float dt,Keyboard k,bool skip=false){
+            skipHold=skip||(k!=null&&k.backspaceKey.isPressed)?skipHold+dt:0;
             if(skipHold>=1){FinishLesson();return true;}
             elapsedLesson+=dt;
-            if(pending!=Lesson.Free&&elapsedLesson>=2.65f)Change(pending);
+            if(pending!=Lesson.Free&&elapsedLesson>=Max(SpeechEnd,completedAt+SealDuration))Change(pending);
             float t=elapsedLesson;
-            if(Solo||Sparring)return false;
+            if(Solo||Sparring){CaptureGuideKey(k);return false;}
             AgeImpacts(dt);
             switch(lesson){
                 case Lesson.Pass:
@@ -87,7 +95,7 @@ namespace Baekgyurok.Playground
                 case Lesson.Warning:
                     if(t>36.6f&&!state[0].combat.armed)Arm(0);
                     if(t>=Briefing){
-                        selected=0;
+                        if(!online)selected=0;
                         Arm(1);
                         training.sparring=true;
                         Change(Lesson.Duel);
@@ -97,7 +105,7 @@ namespace Baekgyurok.Playground
                     if(t>12.9f){FinishLesson();return true;}
                     break;
             }
-            DrawActors();
+            if(!online)DrawActors();
             return true;
         }
         void CheckLesson(Motion before){
@@ -212,35 +220,17 @@ namespace Baekgyurok.Playground
         }
         void DrawLesson(System.Action<float,float,float,float,Color> fill,
             System.Action<float,float,float,string,int,Color> label){
-            Color gold=new Color(1,.76f,.43f),jade=new Color(.36f,.93f,.87f);
+            Color gold=new Color(1,.76f,.43f);
             Color paper=new Color(1,.93f,.81f),ink=new Color(.085f,.045f,.10f,.93f);
             float t=elapsedLesson;
             if(lesson==Lesson.Pass)Talk(0,4,12.5f);
             if(lesson==Lesson.Warning)Talk(9,22,Briefing);
-            if(lesson==Lesson.Victory)Talk(27,31,12.25f);
-            if(Solo||Sparring){
-                int step=(int)lesson-(int)(Solo?Lesson.Strike:Lesson.Duel);
-                int cue=(Solo?5:23)+step;
-                Talk(cue,cue,2.9f);
-                Color accent=Solo?jade:gold;
-                string goal=lesson switch{
-                    Lesson.Strike=>"← →  허수아비에 접근해  A  로 베기",
-                    Lesson.Air=>"Space  점프 후 공중에서  A  로 베기",
-                    Lesson.Dodge=>"← →  방향을 잡고  Shift  로 대시",
-                    Lesson.Skill=>"S  목검의 영력으로 발도참 사용",
-                    Lesson.Duel=>"← →  이현에게 접근해  A  로 한 합 겨루기",
-                    Lesson.High=>"Space  점프 후  A  공중 베기",
-                    Lesson.Evade=>"Shift  대시로 이현의 반격 피하기",
-                    _=>state[0].combat.drawCooldown>0?"영력 회복 중……":"이현을 향해  S  발도참으로 대련 마무리"
-                };
-                fill(148,9,344,43,ink);fill(148,9,2,43,accent);
-                label(148,10,344,(Solo?"이현   ·   목검 수련":"강림   ·   사제 대련")+"     "+(step+1)+" / 4",10,accent);
-                label(148,28,344,pending==Lesson.Free?goal:"성공",11,pending==Lesson.Free?paper:accent);
-                fill(86,327,468,23,ink);
-                label(86,327,468,Solo?"← → 이동     Space 점프     Shift 대시     A 공격     S 무기 스킬":
-                    "강림   ← →  Space  Shift  A  S       /       이현   J L  I  U  K  O",10,paper);
+            if(lesson==Lesson.Victory){
+                Talk(27,31,12.25f);
+                DrawCompletion(7,0,48,t);
             }
-            if(skipHold>0||lesson==Lesson.Pass&&t<2.8f){
+            if(Solo||Sparring)DrawGuide();
+            if((!online||HasStateAuthority)&&(skipHold>0||lesson==Lesson.Pass&&t<2.8f)){
                 fill(493,9,138,19,ink);
                 label(493,7,138,"Backspace 꾹  ·  건너뛰기",9,paper);
                 fill(493,27,138*Clamp01(skipHold),2,gold);

@@ -15,7 +15,7 @@ namespace Baekgyurok
         public NetworkBool Talk, Cancel;
         public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill;
         // 연무장 모형 전환 요청
-        public NetworkBool ChangeModel;
+        public NetworkBool ChangeModel, SkipLesson;
     }
 
     /// <summary>
@@ -27,6 +27,15 @@ namespace Baekgyurok
         public static string Notice;
         public string Code { get; private set; }
         public bool Host { get; private set; }
+        internal bool StartYardLesson { get; set; }
+
+        internal async void EndPrologue(string message = "상대 사자가 퇴장하여 훈련이 중단되었습니다.")
+        {
+            await Awaitable.NextFrameAsync();
+            if (!this || Current != this || leaving) return;
+            Notice = message;
+            Leave();
+        }
         const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         NetworkRunner runner;
         bool connected, leaving;
@@ -167,7 +176,7 @@ namespace Baekgyurok
                 {
                     var scenes = new NetworkSceneInfo();
                     scenes.AddSceneRef(SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(
-                        training ? "Assets/Scenes/BaekgyurokTraining.unity" : "Assets/Scenes/BaekgyurokNightHall.unity")), LoadSceneMode.Single);
+                        training ? "Assets/Scenes/BaekgyurokTraining.unity" : "Assets/Scenes/BaekgyurokConscription.unity")), LoadSceneMode.Single);
                     args.Scene = scenes;
                 }
                 var result = await runner.StartGame(args);
@@ -197,6 +206,7 @@ namespace Baekgyurok
             if (keys == null) { pending = default; return; }
             pending.Direction = (keys.rightArrowKey.isPressed ? 1 : 0) - (keys.leftArrowKey.isPressed ? 1 : 0);
             pending.Hold = keys.spaceKey.isPressed;
+            pending.SkipLesson = Host && keys.backspaceKey.isPressed;
             if (keys.spaceKey.wasPressedThisFrame) pending.Jump = true;
             if (keys.shiftKey.wasPressedThisFrame) pending.Dash = true;
             if (keys.aKey.wasPressedThisFrame) pending.Attack = true;

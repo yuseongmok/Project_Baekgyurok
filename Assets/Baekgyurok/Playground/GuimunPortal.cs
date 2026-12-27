@@ -69,7 +69,22 @@ namespace Baekgyurok.Playground
             if(u<=1)c=Color32.Lerp(bronze,ivory,charge);
             return c;
         }
-        void Paint(){
+        public void SampleRite(float age){
+            time=age;
+            proximity=1;
+            opening=Clamp01((age-.65f)/OpenSeconds);
+            pulse=IsOpen?age-.65f-OpenSeconds:PulseSeconds;
+            Paint(false);
+            for(int y=-63;y<=63;y++)for(int x=-63;x<=63;x++){
+                float r=Sqrt(x*x+y*y);
+                if(r>=56 && r<=63)
+                    Dot(x,y,r<57||r>62?gold:r>59&&r<61?new Color32(166,79,38,255):new Color32(69,23,38,255));
+            }
+            output.SetPixels32(pixels);
+            output.Apply(false);
+        }
+
+        void Paint(bool upload=true){
             System.Array.Clear(pixels,0,pixels.Length);
             float t=time,calm=1-proximity;
             float charge=SmoothStep(0,1,opening/.2f);
@@ -127,6 +142,7 @@ namespace Baekgyurok.Playground
                 var c=ivory;c.a=(byte)(255*(1-q));
                 for(int i=0;i<720;i++)Dot(RoundToInt(r*Cos(i*PI/360)),RoundToInt(r*Sin(i*PI/360)),c);
             }
+            if(!upload)return;
             output.SetPixels32(pixels);output.Apply(false,false);
         }
     }

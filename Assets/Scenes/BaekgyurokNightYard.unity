@@ -687,6 +687,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 47f2b0b592b649d2900d12443582d0a6, type: 3}
   - {fileID: 2800000, guid: 298f9f262d394fe1807dc0efc2f2a27c, type: 3}
   - {fileID: 2800000, guid: 170dd06791da4f15b13e004be554885b, type: 3}
+  yardGuide: {fileID: 2800000, guid: bcd3e2cf2d96473fbe93feb4e23138bb, type: 3}
   yardLetters: {fileID: 2800000, guid: 903033cccf3f452d8d99831de9b8fd98, type: 3}
   pavilion: {fileID: 730333037}
 --- !u!4 &1861336141

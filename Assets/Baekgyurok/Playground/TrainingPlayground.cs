@@ -191,8 +191,17 @@ namespace Baekgyurok.Playground
                 BowPositions=HwandoTraining.InitialBows;
                 CharmPositions=HwandoTraining.InitialCharms;
                 KnifePositions=HwandoTraining.InitialKnives;
+                if (gameObject.scene.path == TrainingRoute.Yard && RoomSession.Current && RoomSession.Current.StartYardLesson)
+                {
+                    RoomSession.Current.StartYardLesson = false;
+                    Stage = (int)Lesson.Pass;
+                }
             }
-            else Runner.SetIsSimulated(Object,true);
+            else
+            {
+                Runner.SetIsSimulated(Object,true);
+                if (gameObject.scene.path == TrainingRoute.Yard) RPC_YardReady();
+            }
         }
 
         public override void FixedUpdateNetwork()
@@ -204,6 +213,11 @@ namespace Baekgyurok.Playground
                     if (player!=Runner.LocalPlayer) other=player;
                 if (Guest!=other)
                 {
+                    if (Stage != 0 && Guest != PlayerRef.None)
+                    {
+                        InterruptLesson();
+                        return;
+                    }
                     Guest=other;
                     if (LeftHit.attacker == 1) LeftHit = default;
                     if (RightHit.attacker == 1) RightHit = default;
@@ -215,6 +229,15 @@ namespace Baekgyurok.Playground
             Restore();
             training.Predicting = !HasStateAuthority;
             float dt=Runner.DeltaTime;
+            if (Stage != 0)
+            {
+                if (!HasStateAuthority) return;
+                TickLesson(dt);
+                Gangrim=state[0];
+                Ihyeon=state[1];
+                PublishTraining();
+                return;
+            }
             AgeImpacts(dt);
             if (HasStateAuthority)
             {
@@ -247,7 +270,11 @@ namespace Baekgyurok.Playground
                 Gangrim=state[0];
             }
             // 공유 장비와 피격 결과는 호스트만 확정
-            if (!HasStateAuthority) return;
+            if (HasStateAuthority) PublishTraining();
+        }
+
+        void PublishTraining()
+        {
             PickupPositions=training.pickupPositions;
             SpearPositions=training.spearPositions;
             BowPositions=training.bowPositions;
@@ -286,6 +313,7 @@ namespace Baekgyurok.Playground
                 shownDash[1]=0;
             }
             actors[1].gameObject.SetActive(Guest!=PlayerRef.None);
+            if (!HasStateAuthority) ReadLesson();
             DrawActors();
         }
 
@@ -331,7 +359,11 @@ namespace Baekgyurok.Playground
                 RoomSession.Current.Leave();
             if(returning)return;
             float dt=Mathf.Min(Time.deltaTime,.05f);
-            if(lesson!=Lesson.Free && DirectLesson(dt,k))return;
+            if(online && Object && Object.IsValid && Stage!=0){
+                if((Solo||Sparring)&&selected==GuideActor)CaptureGuideKey(k);
+                return;
+            }
+            if(!online && lesson!=Lesson.Free && DirectLesson(dt,k))return;
             if(k!=null){
                 if(visit && lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
                     returning=TrainingRoute.Travel(true,selected,online?Runner:null);
