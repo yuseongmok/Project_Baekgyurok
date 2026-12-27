@@ -18,7 +18,7 @@ namespace Baekgyurok.Playground
         public Texture2D[] jukjang,mokgung,hosinbu,eunjangdo;
         HwandoTraining training;
         public float speed = 5, jump = 9, gravity = 26, dashSpeed = 14;
-        const float Floor = -3.25f;
+        float Floor => village ? -109f/32 : -3.25f;
         const float Limit = 8.6f;
         public const float DashTime = .2f;
         const float Recharge = 1.5f;
@@ -44,7 +44,7 @@ namespace Baekgyurok.Playground
         static readonly int Land = Animator.StringToHash("Base Layer.Land");
         static readonly int Running = Animator.StringToHash("Running");
         Transform runtimeRoot;
-        void Awake() => BuildRuntime();
+        void Awake() { BuildRuntime(); if(village) BindVillage(); }
 
         void BuildRuntime()
         {
@@ -92,6 +92,7 @@ namespace Baekgyurok.Playground
             UnityEditor.AssemblyReloadEvents.beforeAssemblyReload+=BeforeReload;
             if(animators[0])return;
             BuildRuntime();
+            if(village){BindVillage();return;}
             if(online)return; // Fusion supplies the authoritative state in Restore.
             if(savedLocal && training!=null){
                 training.pickupPositions=savedPickups;
@@ -168,6 +169,7 @@ namespace Baekgyurok.Playground
         void Start()
         {
             online=online || RoomSession.Current;
+            if(village)return;
             var arrival=TrainingRoute.Arrive(false,out int slot,out _);
             visit=gameObject.scene.path==TrainingRoute.Yard;
             if (!online){
@@ -200,7 +202,7 @@ namespace Baekgyurok.Playground
             else
             {
                 Runner.SetIsSimulated(Object,true);
-                if (gameObject.scene.path == TrainingRoute.Yard) RPC_YardReady();
+                if (gameObject.scene.path == TrainingRoute.Yard || village) RPC_YardReady();
             }
         }
 
@@ -213,7 +215,7 @@ namespace Baekgyurok.Playground
                     if (player!=Runner.LocalPlayer) other=player;
                 if (Guest!=other)
                 {
-                    if (Stage != 0 && Guest != PlayerRef.None)
+                    if ((Stage != 0 || village) && Guest != PlayerRef.None)
                     {
                         InterruptLesson();
                         return;
@@ -229,6 +231,7 @@ namespace Baekgyurok.Playground
             Restore();
             training.Predicting = !HasStateAuthority;
             float dt=Runner.DeltaTime;
+            if(village){NetworkBattle(dt);return;}
             if (Stage != 0)
             {
                 if (!HasStateAuthority) return;
@@ -305,6 +308,7 @@ namespace Baekgyurok.Playground
         public override void Render()
         {
             Restore();
+            if(village){fight=SharedFight;return;}
             if (displayedGuest!=Guest)
             {
                 guestNoticeUntil=HasStateAuthority && Guest==PlayerRef.None ? Time.unscaledTime+4 : 0;
@@ -357,6 +361,7 @@ namespace Baekgyurok.Playground
             var k=Keyboard.current;
             if (online && k != null && k.escapeKey.wasPressedThisFrame && RoomSession.Current)
                 RoomSession.Current.Leave();
+            if(village){if(!online)LocalBattle(k);return;}
             if(returning)return;
             float dt=Mathf.Min(Time.deltaTime,.05f);
             if(online && Object && Object.IsValid && Stage!=0){
@@ -367,7 +372,8 @@ namespace Baekgyurok.Playground
             if(k!=null){
                 if(visit && lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
                     returning=TrainingRoute.Travel(true,selected,online?Runner:null);
-                    if(returning)return;
+                    if(village){if(!online)LocalBattle(k);return;}
+            if(returning)return;
                 }
                 if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
                 if(k.hKey.wasPressedThisFrame) showHelp=!showHelp;
@@ -565,6 +571,7 @@ namespace Baekgyurok.Playground
 
         void LateUpdate()
         {
+            if(village)return;
             training?.Sync();
             training?.RenderTrails(Time.deltaTime);
             if(visit){
@@ -627,6 +634,7 @@ namespace Baekgyurok.Playground
 
         void OnGUI()
         {
+            if(village){BattleNotice();return;}
             if(visit){DrawYard(view.pixelRect);return;}
             if (!showHelp) return;
             var area=view.pixelRect;

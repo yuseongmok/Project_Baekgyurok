@@ -13,7 +13,7 @@ namespace Baekgyurok
     {
         public int Direction, Climb;
         public NetworkBool Talk, Cancel;
-        public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill;
+        public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill, Spell, HoldingAttack;
         // 연무장 모형 전환 요청
         public NetworkBool ChangeModel, SkipLesson;
     }
@@ -206,6 +206,8 @@ namespace Baekgyurok
             if (keys == null) { pending = default; return; }
             pending.Direction = (keys.rightArrowKey.isPressed ? 1 : 0) - (keys.leftArrowKey.isPressed ? 1 : 0);
             pending.Hold = keys.spaceKey.isPressed;
+            pending.HoldingAttack = keys.aKey.isPressed;
+            if (keys.dKey.wasPressedThisFrame) pending.Spell = true;
             pending.SkipLesson = Host && keys.backspaceKey.isPressed;
             if (keys.spaceKey.wasPressedThisFrame) pending.Jump = true;
             if (keys.shiftKey.wasPressedThisFrame) pending.Dash = true;
@@ -224,7 +226,7 @@ namespace Baekgyurok
             input.Set(pending);
             pending.ChangeModel = false;
             pending.Talk = pending.Cancel = false;
-            pending.Jump = pending.Dash = pending.Attack = pending.Skill = pending.Drop = pending.Reset = false;
+            pending.Jump = pending.Dash = pending.Attack = pending.Skill = pending.Spell = pending.Drop = pending.Reset = false;
         }
 
         async void Disconnected(NetworkRunner source, ShutdownReason reason)

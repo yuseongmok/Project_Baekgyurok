@@ -42,6 +42,16 @@ namespace Baekgyurok.Playground
             return arrival;
         }
 
+        internal static bool EnterVillage(NetworkRunner runner)
+        {
+            int index = SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/BaekgyurokMortalVillage.unity");
+            if (index < 0) return false;
+            if (!runner) return SceneManager.LoadSceneAsync(index) != null;
+            if (!runner.IsSceneAuthority || runner.SceneManager.IsBusy) return false;
+            var load = runner.LoadScene(SceneRef.FromIndex(index), LoadSceneMode.Single);
+            return !load.IsDone || load.Error == null;
+        }
+
         internal static bool Travel(bool toHall, int selected, NetworkRunner runner, int broken = 0)
         {
             if (next != Arrival.Direct) return false;

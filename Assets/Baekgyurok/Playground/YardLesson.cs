@@ -102,7 +102,7 @@ namespace Baekgyurok.Playground
                     }
                     break;
                 case Lesson.Victory:
-                    if(t>12.9f){FinishLesson();return true;}
+                    if(t>12.9f && !returning) returning=TrainingRoute.EnterVillage(online?Runner:null);
                     break;
             }
             if(!online)DrawActors();

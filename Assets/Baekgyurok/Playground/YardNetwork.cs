@@ -16,7 +16,7 @@ namespace Baekgyurok.Playground
         [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
         void RPC_YardReady(RpcInfo info = default)
         {
-            if (Stage == (int)Lesson.Pass && info.Source != Runner.LocalPlayer)
+            if ((village || Stage == (int)Lesson.Pass) && info.Source != Runner.LocalPlayer)
                 readyGuest = info.Source;
         }
 

@@ -141,7 +141,9 @@ namespace Baekgyurok.Playground
         public static readonly Vector2 InitialBows=new Vector2(-8,8);
         public Vector2 bowPositions=InitialBows;
         float PickupX(int slot)=>slot>=10?knifePositions[slot-10]:slot>=8?charmPositions[slot-8]:slot>=6?bowPositions[slot-6]:slot>=4?spearPositions[slot-4]:pickupPositions[slot];
-        static float TargetX(int i)=>i==0?-4.5f:4.5f;
+        internal bool villageBattle;
+        internal float bossX;
+        float TargetX(int i)=>villageBattle ? (i==0?bossX:1000) : i==0?-4.5f:4.5f;
         public HwandoTraining(Transform root,SpriteRenderer[] actors,Texture2D[] sheets,float floor,Texture2D[] clubs=null,Texture2D[] spears=null,Texture2D[] bows=null,Texture2D[] charms=null,Texture2D[] knives=null,Texture2D[] drawCut=null,Texture2D[] windStrike=null,Texture2D[] flameRush=null)
         {
             BuildBursts();
@@ -325,7 +327,7 @@ namespace Baekgyurok.Playground
             }
             ShowKnives(i,target.body.transform.position.y);
             ShowCharm(i,target.body.transform.position.y);
-            target.body.enabled=!sparring;
+            target.body.enabled=!sparring && !villageBattle;
             var hit=impacts[i];
             target.body.color=hit.flash>.27f ? new Color(1,.45f,.35f):Color.white;
             bool elemental=hit.spark>=GustHit && hit.spark<=FinisherHit;
@@ -563,7 +565,7 @@ namespace Baekgyurok.Playground
                 if(Miss(i,j,y))continue;
                 float ahead=(BladeTarget(j)-x)*facing;
                 float reach=f.spear?spearReach[f.move]:f.club?1.85f:2.25f;
-                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>reach || (!sparring && y>.99f))continue;
+                if((f.hits & (1<<j))!=0 || ahead<-.3f || ahead>reach || (!sparring && y>(villageBattle?2.1f:.99f)))continue;
                 f.hits|=1<<j;
                 target.damage=sparring ? sparringDamage[f.move] : PracticeHit(i,j,f.spear?Data.Family.창:f.club?Data.Family.둔기:Data.Family.도검,false,f.move,f.move==3);
                 target.flash=.36f;
