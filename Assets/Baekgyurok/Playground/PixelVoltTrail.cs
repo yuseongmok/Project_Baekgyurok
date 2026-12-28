@@ -5,7 +5,7 @@ namespace Baekgyurok.Playground
 {
     sealed class PixelVoltTrail : PixelTrailLayer
     {
-        static readonly Color32[] gold={
+        internal static readonly Color32[] gold={
             new(82,43,68,255),new(192,94,22,255),new(255,165,22,255),
             new(255,222,50,255),new(255,246,157,255),new(255,249,238,255)
         };

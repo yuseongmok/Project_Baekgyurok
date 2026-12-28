@@ -42,6 +42,9 @@ namespace Baekgyurok.Playground
             surface.enabled=false;
         }
 
+        internal void FollowShake(Vector3 offset) => surface.transform.position=Vector3.down*5.625f+offset;
+
+
         internal void SetHealth(bool ihyeon,float current,float maximum){
             int id=ihyeon?1:0;
             int max=Max(1,CeilToInt(maximum)),value=Clamp(CeilToInt(current),0,max);

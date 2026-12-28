@@ -7,6 +7,7 @@ namespace Baekgyurok.Playground
     internal sealed class VillageBossGauge
     {
         internal float Health = 1;
+        internal void FollowShake(Vector3 offset) => surface.transform.position=Vector3.up*5.5f+offset;
         const int Width=420,Height=42,Inset=68,Length=289,Top=23,Thickness=5;
         readonly Texture2D texture;
         readonly SpriteRenderer surface;

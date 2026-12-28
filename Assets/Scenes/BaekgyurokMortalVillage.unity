@@ -4140,6 +4140,26 @@ MonoBehaviour:
   village: {fileID: 294877635}
   heukgwiHealth: 600
   heukgwiAttack: 16
+  partnerVolume: 0.55
+  battleSounds:
+    rake: {fileID: 8300000, guid: 48b94b50ca313db4a86330048ade45c6, type: 3}
+    slamRise: {fileID: 8300000, guid: 90dc9ee12008eb54fb53335e8044c600, type: 3}
+    slam: {fileID: 8300000, guid: eefc2124365838e43a0e47b6625af572, type: 3}
+    clawWave: {fileID: 8300000, guid: 100a2de6e86c03d468779ed74420c107, type: 3}
+    barrage: {fileID: 8300000, guid: 294f37ebe515a774a8d231d630c3e27a, type: 3}
+    jump: {fileID: 8300000, guid: b350f557c392e51488a46ff64ead426c, type: 3}
+    dash: {fileID: 8300000, guid: 0c390d86b121aaa4180a6027b062b3c4, type: 3}
+    slash: {fileID: 8300000, guid: ddd07734a42bf79438312033b446544f, type: 3}
+    third: {fileID: 8300000, guid: 0f78b2dfac921aa409d47e8d1e641c90, type: 3}
+    draw: {fileID: 8300000, guid: aa14fa5625507fe4da2342115cbff2c8, type: 3}
+    steel: {fileID: 8300000, guid: dd5152b914e91bb4b87add9839e86571, type: 3}
+    thrust: {fileID: 8300000, guid: ba0deb8da3356a1499ba92ba4f4e8749, type: 3}
+    thrustTwo: {fileID: 8300000, guid: 0c1f629d3481a0643ab3e47e9dbcd433, type: 3}
+    thrustThree: {fileID: 8300000, guid: 4bd65d4e6cc48ad459fd8cf7ab2f96b2, type: 3}
+    rush: {fileID: 8300000, guid: 6e68b7d432dd8fe43b3ab465ca822bee, type: 3}
+    flame: {fileID: 8300000, guid: 323511331fb6ad142bf64247cb9c8009, type: 3}
+    hit: {fileID: 8300000, guid: 9c8ed94cd8d297c429759452f7d685af, type: 3}
+    growl: {fileID: 8300000, guid: 6986e2ae1f4995a4f858fad740e88455, type: 3}
   yardGuide: {fileID: 2800000, guid: bcd3e2cf2d96473fbe93feb4e23138bb, type: 3}
   pavilion: {fileID: 0}
   yardLetters: {fileID: 2800000, guid: 903033cccf3f452d8d99831de9b8fd98, type: 3}

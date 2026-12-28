@@ -85,7 +85,7 @@ namespace Baekgyurok.Playground
                 if(p.life==0 || p.age>=p.life)continue;
                 float fade=1-p.age/(float)p.life;
                 int u=(p.x-ox)*dir,v=p.y-oy+p.age*(1+p.seed%3);
-                int radius=CeilToInt(p.size*fade);
+                int radius=CeilToInt(p.size*fade*effectSize);
                 for(int h=0;h<radius*3;h++){
                     int center=u+RoundToInt(Sin(h*.4f+p.seed+tick*.6f)*h*.24f);
                     int w=RoundToInt(radius*(1-h/(radius*3f))*.73f);
@@ -123,6 +123,7 @@ namespace Baekgyurok.Playground
                         Tongue(paint,9,6+j*8,37+(tick*13+j*21)%47,5,7+(tick+j)%9,tick+j);
                 }else{
                     int size=rush?key==2?7:4:key==4?c.move==2?10:7:key==3?4:2;
+                    size=RoundToInt(size*effectSize);
                     Tongue(paint,tx+2,ty,size*5,size,4,tick);
                     for(int d=0;d<size;d++){
                         int half=(size-d)/3;
@@ -135,7 +136,7 @@ namespace Baekgyurok.Playground
                     bool peak=key==4 || rush && key==2;
                     Glow(tx,ty,peak?19:11,fire[2],peak?135:72);
                     if(peak)for(int sign=-1;sign<=1;sign+=2){
-                        int length=c.move==2?39:28;
+                        int length=RoundToInt((c.move==2?39:28)*effectSize);
                         for(int d=0;d<length;d++){
                             float t=d/(float)length;
                             int h=RoundToInt(sign*(4+7*Sin(t*PI))+t*Sin(tick)*3);
@@ -179,9 +180,9 @@ namespace Baekgyurok.Playground
 
         // The outer flame opens behind a single point. Two incandescent
         // bands travel around the cone, disappearing on its far side.
-        static void FlameDrill(System.Action<int,int,int> dot,int key,float power,int x,int y){
+        void FlameDrill(System.Action<int,int,int> dot,int key,float power,int x,int y){
             float spin=key*1.13f;
-            int length=RoundToInt(104*power);
+            int length=RoundToInt(104*power*effectSize);
             for(int d=0;d<=length;d++){
                 float t=d/(float)length;
                 float r=.32f*d;

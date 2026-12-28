@@ -5,7 +5,7 @@ namespace Baekgyurok.Playground
 {
     sealed class PixelFrostSeal : PixelTrailLayer
     {
-        static readonly Color32[] ice={
+        internal static readonly Color32[] ice={
             new(28,45,106,255),new(49,88,200,255),new(71,159,255,255),
             new(134,213,255,255),new(209,243,255,255),new(255,249,238,255)
         };

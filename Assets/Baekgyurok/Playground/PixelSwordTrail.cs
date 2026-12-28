@@ -94,7 +94,7 @@ namespace Baekgyurok.Playground
                     var p=u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;
                     var tangent=(u*u*(b-a)+2*u*t*(c-b)+t*t*(d-c)).normalized;
                     var inside=new Vector2(tangent.y,-tangent.x)*(up?-1:1);
-                    float w=(heavy?14:10)*(1-decay*.84f)*Pow(Max(0,Sin(PI*f)),.75f)*(.55f+.84f*f);
+                    float w=effectSize*(heavy?14:10)*(1-decay*.84f)*Pow(Max(0,Sin(PI*f)),.75f)*(.55f+.84f*f);
                     void Line(float offset,int ink){
                         var q=p+inside*offset;
                         Put(RoundToInt(q.x),RoundToInt(q.y),ink);
@@ -133,7 +133,7 @@ namespace Baekgyurok.Playground
                 float t=(x-start)/(float)(end-start);
                 int y=RoundToInt(20+9*t+16*Pow(Max(0,x/64f),2));
                 float pulse=Sin(PI*t);
-                int width=RoundToInt((k==3?3:6)*pulse*(1-fade));
+                int width=RoundToInt(effectSize*(k==3?3:6)*pulse*(1-fade));
                 if(fade>.18f && Sin(x*.21f+tick*.3f)<fade*1.8f-1)continue;
                 for(int j=-width;j<=width;j++)
                     Put(x,y+j,j==0?5:j==1?4:j<0?0:j==width?1:2);

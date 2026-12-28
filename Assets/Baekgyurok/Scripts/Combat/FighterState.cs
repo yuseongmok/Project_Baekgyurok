@@ -41,6 +41,8 @@ namespace Baekgyurok.Combat
 
         // 공격자별로 확정된 타격 순번과 누적 피해
         public int HitSequence;
+        // 연출에 동일한 치명타 결과를 전달한다. 추가 난수 소비 없음.
+        public NetworkBool LastCritical;
 
         // 연무장 측정용 누적 피해량
         public float TotalDamage;
@@ -104,6 +106,7 @@ namespace Baekgyurok.Combat
 
             // 치명타 판정과 단일 타격 피해
             bool critical = Roll(CriticalChancePercent + extraCriticalPoints);
+            LastCritical = critical;
 
             // 피해는 정수화하지 않고 게이지와 별도로 누적
             float damage = DamageCalculator.Hit(Attack, coefficientPercent, defense, increasePercent,

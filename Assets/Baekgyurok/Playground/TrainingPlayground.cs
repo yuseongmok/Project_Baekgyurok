@@ -361,7 +361,15 @@ namespace Baekgyurok.Playground
             var k=Keyboard.current;
             if (online && k != null && k.escapeKey.wasPressedThisFrame && RoomSession.Current)
                 RoomSession.Current.Leave();
-            if(village){if(!online)LocalBattle(k);return;}
+            if(village)
+            {
+                if(k!=null && k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed)
+                    training.showWake=!training.showWake;
+                if(k!=null && k.f8Key.wasPressedThisFrame)
+                    impactShake=impactShake>.5f?.5f:impactShake>0?0:1;
+                if(!online)LocalBattle(k);
+                return;
+            }
             if(returning)return;
             float dt=Mathf.Min(Time.deltaTime,.05f);
             if(online && Object && Object.IsValid && Stage!=0){
@@ -372,7 +380,15 @@ namespace Baekgyurok.Playground
             if(k!=null){
                 if(visit && lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
                     returning=TrainingRoute.Travel(true,selected,online?Runner:null);
-                    if(village){if(!online)LocalBattle(k);return;}
+                    if(village)
+            {
+                if(k!=null && k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed)
+                    training.showWake=!training.showWake;
+                if(k!=null && k.f8Key.wasPressedThisFrame)
+                    impactShake=impactShake>.5f?.5f:impactShake>0?0:1;
+                if(!online)LocalBattle(k);
+                return;
+            }
             if(returning)return;
                 }
                 if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
@@ -565,6 +581,7 @@ namespace Baekgyurok.Playground
 
         Vector3 appliedKick;
         void OnDisable(){
+            if(village)StopCombatAudio();
             if(view)view.transform.position-=appliedKick;
             appliedKick=Vector3.zero;
         }
@@ -676,6 +693,7 @@ namespace Baekgyurok.Playground
             UnityEditor.AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;
 #endif
             training?.Dispose();
+            feedback?.Dispose();
             DisposeReport();
             if(noticeFont)Destroy(noticeFont);
         }

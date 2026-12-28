@@ -7,6 +7,8 @@ namespace Baekgyurok.Playground
     {
         protected const int W=320,H=128,Base=24;
         protected readonly int Origin;
+        // 궤적의 폭과 광량 범위만 변경한다. 무기 끝과 손의 접점은 그대로 둔다.
+        internal float effectSize=1;
         protected const float Step=1f/30f;
         protected readonly Color32[] pixels=new Color32[W*H];
         protected readonly Texture2D texture;
@@ -42,6 +44,7 @@ namespace Baekgyurok.Playground
 
         // Local falloff around the blade or ground contact. Never tint solid pixels.
         protected void Glow(int x,int y,int radius,Color32 color,int alpha){
+            if(effectSize!=1)radius=Mathf.RoundToInt(radius*effectSize);
             int limit=radius*radius;
             for(int dy=-radius;dy<=radius;dy++)for(int dx=-radius;dx<=radius;dx++){
                 int u=Origin+x+dx,v=Base+y+dy;

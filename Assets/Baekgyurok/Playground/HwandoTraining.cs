@@ -251,6 +251,7 @@ namespace Baekgyurok.Playground
             }
         }
         public void Dispose(){
+            ReleaseContacts();
             foreach(var sprite in bursts)if(sprite)Object.Destroy(sprite);
             Object.Destroy(burstSheet);
             foreach(var f in fighters){
@@ -328,6 +329,8 @@ namespace Baekgyurok.Playground
             ShowKnives(i,target.body.transform.position.y);
             ShowCharm(i,target.body.transform.position.y);
             target.body.enabled=!sparring && !villageBattle;
+            // 현세에서는 두 무기의 접점을 각각 ShowContact에서 표시한다.
+            if(villageBattle)return;
             var hit=impacts[i];
             target.body.color=hit.flash>.27f ? new Color(1,.45f,.35f):Color.white;
             bool elemental=hit.spark>=GustHit && hit.spark<=FinisherHit;
@@ -454,6 +457,8 @@ namespace Baekgyurok.Playground
             }
             return slot;
         }
+        internal void ResumeStrike(int i,int move)=>Begin(ref combat[i],move);
+
         static void Begin(ref Combat f,int move,float elapsed=0){
             f.move=move;
             f.landed=false;
@@ -573,7 +578,7 @@ namespace Baekgyurok.Playground
                 target.spark=f.hwando?CrossHit+f.move:f.club?(f.move==0?GustHit:SmashHit):f.spear?(f.move==2?PierceHit:ThrustHit):f.move<2?33:39;
                 target.height=f.hwando?y+(f.move==2?.12f:.31f):f.club?(f.move==0?.32f:-.1875f):f.spear?y+(f.move==1?.69f:f.move==2?.125f:.32f):y;
                 target.facing=facing;
-                f.stop=f.club?.075f:f.move==2?.06f:.03f;
+                if(!villageBattle) f.stop=f.club?.075f:f.move==2?.06f:.03f;
             }
         }
         public bool showWake=true;

@@ -13,6 +13,8 @@ namespace Baekgyurok.Playground
         readonly Sprite[] entry=new Sprite[24];
         readonly Sprite[] lockFrames=new Sprite[20];
         readonly Sprite[] heukgwi=new Sprite[50];
+        // 피격 전용 전신 6컷. 대기와 같은 176×112 셀과 발 기준점.
+        readonly Sprite[] recoilFrames=new Sprite[6];
         readonly Sprite[] roar=new Sprite[6];
         const float RoarStart=41.33f, Cry=RoarStart+.63f;
         static readonly float[] roarKeys={0,.18f,.49f,.63f,.73f,1.19f,1.49f,1.76f};
@@ -196,6 +198,22 @@ namespace Baekgyurok.Playground
             var lockSheet=Resources.Load<Texture2D>("VillageBind");
             for(int i=0;i<lockFrames.Length;i++)lockFrames[i]=Frame(lockSheet,i);
             var ghost=Resources.Load<Texture2D>("VillageHeukgwi");
+            // 두 줄의 전신 원화를 원본 픽셀 크기 그대로 읽는다.
+            var recoilSheet=Resources.Load<Texture2D>("VillageRecoil");
+            for(int i=0;i<recoilFrames.Length;i++)
+            {
+                var cell=new Rect((i%3)*176,(1-i/3)*112,176,112);
+                recoilFrames[i]=Sprite.Create(recoilSheet,cell,new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
+                recoilFrames[i].name="HeukgwiRecoil"+i;
+            }
+            var breathSheet=Resources.Load<Texture2D>("VillageBreath");
+            for(int i=0;i<breathFrames.Length;i++)
+            {
+                var cell=new Rect(i%3*176,(1-i/3)*112,176,112);
+                breathFrames[i]=Sprite.Create(breathSheet,cell,new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
+                breathFrames[i].name="HeukgwiBreath"+i;
+            }
+            LoadClaws();
             var howl=Resources.Load<Texture2D>("VillageRoar");
             for(int i=0;i<roar.Length;i++)
                 roar[i]=Sprite.Create(howl,new Rect(i*176,0,176,144),new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
@@ -254,6 +272,9 @@ namespace Baekgyurok.Playground
             foreach(var s in entry)if(s)Destroy(s);
             foreach(var s in lockFrames)if(s)Destroy(s);
             foreach(var s in heukgwi)if(s)Destroy(s);
+            foreach(var s in breathFrames)if(s)Destroy(s);
+            ReleaseClaws();
+            foreach(var s in recoilFrames)if(s)Destroy(s);
             foreach(var s in roar)if(s)Destroy(s);
             foreach(var s in poses)if(s)Destroy(s);
             foreach(var s in highlights)if(s)Destroy(s);
@@ -501,7 +522,14 @@ namespace Baekgyurok.Playground
         // Relative to blade contact. Crouch, wind up, jump, claw, bind, recoil, land.
         static readonly float[] pounceKeys={0,.045f,.09f,.135f,.18f,.26f,.36f,.48f,.62f,.76f,.89f,1.02f,1.20f,1.36f};
         static readonly float[] recoilKeys={.09f,.14f,.20f,.26f,.33f,.39f,.45f,.50f,.54f,.61f,.73f,.88f};
-        static readonly int[] breathing={46,47,48,49};
+        readonly Sprite[] breathFrames=new Sprite[6];
+        static readonly float[] breathKeys={0,.12f,.25f,.43f,.58f,.76f};
+
+        // 들숨과 날숨의 끝에서 잠시 무게가 머문다. 전신 프레임의 발 기준점은 고정한다.
+        Sprite BreathPose(float seconds)
+        {
+            return breathFrames[GuardKey(Repeat(seconds,.90f),breathKeys)];
+        }
         // World-space puffs stay where the sandals scraped the road.
         void SkidDust(DustTrack track,float seconds){
             bool impact=track==landing;
@@ -699,13 +727,12 @@ namespace Baekgyurok.Playground
                 x=anchor+98;
                 y=289;
             }else{
-                pose=recoil<1.06f?34+GuardKey(recoil,recoilKeys):
-                    breathing[FloorToInt((recoil-1.06f)*3.5f)%breathing.Length];
+                pose=recoil<1.06f?34+GuardKey(recoil,recoilKeys):-1;
                 float release=InverseLerp(launch,.54f,recoil);
                 x=406+48*release*(1.82f-.82f*release)-PixelCinema.Pan(recoil,.54f,1.06f,0,9);
                 y=289-80*release*(1-release);
             }
-            fiend.sprite=heukgwi[pose];
+            fiend.sprite=pose<0?BreathPose(recoil-1.06f):heukgwi[pose];
             float howlAge=now-RoarStart;
             if(howlAge>=0 && howlAge<1.94f)
                 fiend.sprite=roar[roarPose[GuardKey(howlAge,roarKeys)]];
