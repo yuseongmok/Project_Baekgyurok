@@ -41,6 +41,14 @@ namespace Baekgyurok.Playground
                 for(int i=0;i<2 && age>=Interval-Lock;i++)age-=Interval;
             return age;
         }
+        // 다음 발의 조준이 잠기는 순간에 모션과 음색도 같이 전환한다.
+        public static int BarrageShot(TrainingPlayground.Encounter f)
+        {
+            if(f.pattern!=HeukgwiMove.Barrage)return 0;
+            if(Finale(f))return 3;
+            return f.phase>=Release(f.pattern)+Interval-Lock?2:1;
+        }
+
         public static bool Finale(TrainingPlayground.Encounter f)=>
             f.pattern==HeukgwiMove.Barrage && f.phase>=Last(f.pattern)-Lock;
         public static bool Committed(TrainingPlayground.Encounter f)=>f.phase>=.18f && f.phase<Last(f.pattern)+.35f;
@@ -108,9 +116,9 @@ namespace Baekgyurok.Playground
 
     public sealed partial class VillageRite
     {
-        const int LinkStart=20, SlamStart=36, SlamCount=9;
-        readonly Sprite[] attackFrames=new Sprite[SlamStart+SlamCount];
-        readonly Vector2Int[] attackEyes=new Vector2Int[SlamStart+SlamCount];
+        const int LinkStart=20, SlamStart=36, VolleyStart=45, VolleyCount=12;
+        readonly Sprite[] attackFrames=new Sprite[VolleyStart+VolleyCount];
+        readonly Vector2Int[] attackEyes=new Vector2Int[VolleyStart+VolleyCount];
         readonly Color32[][] clawInk=new Color32[4][];
 
         SpriteRenderer roarLayer;
@@ -142,10 +150,11 @@ namespace Baekgyurok.Playground
             var accents=Resources.Load<Texture2D>("VillageClawAccents");
             var links=Resources.Load<Texture2D>("VillageClawLinks");
             var slam=Resources.Load<Texture2D>("VillageSlam");
+            var volley=Resources.Load<Texture2D>("VillageBarrage");
             for(int i=0;i<attackFrames.Length;i++)
             {
-                var source=i>=SlamStart?slam:i>=LinkStart?links:i<12?sheet:accents;
-                int slot=i>=SlamStart?i-SlamStart:i>=LinkStart?i-LinkStart:i%12;
+                var source=i>=VolleyStart?volley:i>=SlamStart?slam:i>=LinkStart?links:i<12?sheet:accents;
+                int slot=i>=VolleyStart?i-VolleyStart:i>=SlamStart?i-SlamStart:i>=LinkStart?i-LinkStart:i%12;
                 int columns=source.width/192;
                 int row=source.height/144-1-slot/columns;
                 var cell=new Rect(slot%columns*192,row*144,192,144);
@@ -181,7 +190,7 @@ namespace Baekgyurok.Playground
 
         // 각 키는 완성된 전신 한 장이다. 공격 시각을 공유해 스냅샷을 건너뛰어도
         // 별도 애니메이션 타이머 없이 같은 자세와 눈 신호를 복원한다.
-        // 0~11 기본, 12~19 강조, 20~35 연결, 36~44 내리찍기. 포효 전용 시트는 별도 참조한다.
+        // 0~11 기본, 12~19 강조, 20~35 연결, 36~44 내리찍기, 45~56 연격. 포효 전용 시트는 별도 참조한다.
         static readonly (float start,int pose)[] rakeKeys=
         {
             (-.75f,0),(-.65f,20),(-.54f,12),(-.42f,1),(-.13f,21),(-.055f,13),
@@ -207,9 +216,19 @@ namespace Baekgyurok.Playground
             (-.05f,30),(0,10),(.105f,30),(.17f,11),(.25f,31),(.38f,0),(.52f,28)
         };
 
+        // 앞팔을 내리긋고 반대 팔을 아래에서 올린다. 51번은 앞팔이 겹쳐 제외했다.
+        static readonly (float start,int pose)[] overhandKeys=
+        {
+            (-.8f,31),(-.64f,45),(-.45f,20),(-.33f,46),(-.055f,21),
+            (0,47),(.105f,48),(.26f,23),(.39f,27),(.53f,45),(.72f,49)
+        };
+        static readonly (float start,int pose)[] underhandKeys=
+        {
+            (-.39f,49),(-.28f,50),(0,52),(.17f,49),(.32f,45),(.50f,53),(.79f,54)
+        };
         static readonly (float start,int pose)[] spentKeys=
         {
-            (.17f,19),(.29f,32),(.39f,31),(.50f,34),(.62f,17),(.78f,35),
+            (-.39f,54),(0,55),(.19f,56),(.38f,23),(.50f,34),(.62f,17),(.78f,35),
             (1.12f,17),(1.26f,34),(1.37f,27),(1.47f,4),(1.58f,31)
         };
 
@@ -240,11 +259,12 @@ namespace Baekgyurok.Playground
                     if(t<1.25f)return attackFrames[33];
                     if(t<1.36f)return attackFrames[32];
                     return roar[5];
+                case HeukgwiMove.Barrage:
+                    if(a>=1.71f)return idle;
+                    int shot=HeukgwiTiming.BarrageShot(f);
+                    return SampleAttack(shot==1?overhandKeys:shot==2?underhandKeys:spentKeys,a);
                 default:
-                    if(HeukgwiTiming.Finale(f) && a>=spentKeys[0].start)
-                        return a<1.71f?SampleAttack(spentKeys,a):idle;
-                    if(f.pattern==HeukgwiMove.Slash && a>=.52f)return idle;
-                    return SampleAttack(castKeys,a);
+                    return a>=.52f?idle:SampleAttack(castKeys,a);
             }
         }
 
@@ -288,7 +308,7 @@ namespace Baekgyurok.Playground
             }
         }
 
-        void StampClaw(int frame,int x,int y,int dir,float opacity)
+        void StampClaw(int frame,int x,int y,int dir,float opacity,bool giant=false)
         {
             var ink=clawInk[frame];
             for(int i=0;i<ink.Length;i++)
@@ -304,12 +324,13 @@ namespace Baekgyurok.Playground
                 // 칼날의 앞쪽은 고정하고 실제 높이를 넘는 잔광은 흐리게 처리한다.
                 int dx=i%192-96, h=i/192;
                 int pivot=frame==0?-36:frame==1?-41:frame==2?-39:0;
-                int u=FloorToInt((dx-pivot)*1.5f)+pivot;
-                int end=FloorToInt((dx+1-pivot)*1.5f)+pivot;
-                int v=h*3/2;
-                int top=frame==0?72:frame==1?88:frame==2?110:92;
+                float scale=giant?1.9f:1.5f;
+                int u=FloorToInt((dx-pivot)*scale)+pivot;
+                int end=FloorToInt((dx+1-pivot)*scale)+pivot;
+                int v=FloorToInt(h*scale);
+                int top=frame==0?72:frame==1?(giant?113:88):frame==2?110:92;
                 if(v>top-8)c.a=(byte)(c.a*Lerp(1,.18f,InverseLerp(top-8,top+18,v)));
-                for(int j=v;j<(h+1)*3/2;j++)
+                for(int j=v;j<FloorToInt((h+1)*scale);j++)
                 for(int k=u;k<end;k++)Fleck(x-dir*k,y-j,c);
             }
         }
@@ -325,7 +346,8 @@ namespace Baekgyurok.Playground
             float age=HeukgwiTiming.Age(f);
             bool strong=f.pattern==HeukgwiMove.Barrage;
             System.Array.Clear(cutPixels,0,cutPixels.Length);
-            cutLayer.sortingOrder=age<0?12:6;
+            // 연격의 파동은 뻗은 손 뒤에서 출발해 팔의 교대가 보이도록 한다.
+            cutLayer.sortingOrder=age<0?12:strong?-1:6;
             if(f.pattern==HeukgwiMove.Slam)
             {
                 int height=HeukgwiTiming.Height(f.phase);
@@ -408,7 +430,35 @@ namespace Baekgyurok.Playground
             {
                 bool rake=f.pattern==HeukgwiMove.Rake;
                 if(age<-HeukgwiTiming.Lock || age>(rake?.28f:HeukgwiTiming.Active(f.pattern)))return;
-                if(age<0)
+                int shot=HeukgwiTiming.BarrageShot(f);
+                if(age<0 && strong)
+                {
+                    // 양손이 모이는 위치로 두 가닥이 수렴한다. 눈의 회피 신호는 마지막에 그린다.
+                    float p=InverseLerp(-HeukgwiTiming.Lock,0,age);
+                    int cx=336+dir*(shot==3?40:shot==2?48:25);
+                    int cy=shot==3?233:shot==2?255:192;
+                    for(int i=0;i<(shot==3?42:16);i++)
+                    {
+                        float q=Repeat(i*.317f-p*1.3f,1);
+                        float angle=i*2.4f+p*(shot==2?-2:2);
+                        int r=RoundToInt(q*(shot==3?34:20));
+                        int u=cx+RoundToInt(r*Cos(angle));
+                        int v=cy+RoundToInt(r*Sin(angle));
+                        Fleck(u,v,new Color32(255,59,78,(byte)(240-170*q)));
+                    }
+                    if(shot==3)
+                    {
+                        for(int side=-1;side<=1;side+=2)
+                        for(int j=0;j<32;j++)
+                        {
+                            float q=j/32f;
+                            int u=cx+side*RoundToInt((1-q)*(26-14*p));
+                            int v=cy+side*RoundToInt((1-q)*(16-10*p)+3*Sin(q*6+p*5));
+                            Fleck(u,v,new Color32(255,(byte)(54+160*q),119,(byte)(128+120*q)));
+                        }
+                    }
+                }
+                else if(age<0)
                 {
                     int cx=336+dir*(rake?29:age<-.14f?-54:-40);
                     int cy=rake?185:age<-.14f?217:190;
@@ -437,12 +487,14 @@ namespace Baekgyurok.Playground
                 {
                     x+=dir*RoundToInt(32*HeukgwiTiming.Front(age,strong));
                     bool last=HeukgwiTiming.Finale(f);
-                    if(last)StampClaw(1,336-dir*43,286,dir,.35f);
-                    StampClaw(strong?1:0,336-dir*27,288,dir,1);
+                    if(last)StampClaw(1,336-dir*50,286,dir,.42f,true);
+                    int lift=strong&&!last?RoundToInt(13*(1-Clamp01(age/.14f))):0;
+                    int baseY=288+(shot==1?-lift:lift/2);
+                    StampClaw(strong?1:0,336-dir*27,baseY,dir,1,last);
                     for(int i=0;i<(last?56:strong?36:24);i++)
                     {
                         float p=Repeat(age*4+i*.317f,1);
-                        int y=286-i*17%(strong?82:68);
+                        int y=baseY-2-i*17%(last?105:strong?82:68);
                         for(int j=0;j<1+(1-p)*7;j++)
                             Fleck(336-dir*(20+RoundToInt(145*p)+j),y,new Color32(238,52,91,(byte)(170*(1-p))));
                     }

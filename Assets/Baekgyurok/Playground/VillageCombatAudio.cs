@@ -180,7 +180,8 @@ namespace Baekgyurok.Playground
             float age=HeukgwiTiming.Age(fight);
             bool rake=fight.pattern==HeukgwiMove.Rake;
             bool last=HeukgwiTiming.Finale(fight);
-            float pitch=last?.89f:volley?1.12f:1;
+            int shot=HeukgwiTiming.BarrageShot(fight);
+            float pitch=shot switch {1=>1.12f,2=>1.24f,3=>.86f,_=>1};
             // 할퀴기와 참격은 강한 파형을 발동에 맞추고 내려찍기는 착지 순간 첫 타음을 낸다.
             float lead=slam?0:rake?.33f:.30f/pitch;
             float elapsed=age+lead;
@@ -194,8 +195,13 @@ namespace Baekgyurok.Playground
                     PlayBossCue(13,s.slam,elapsed,.48f,.98f,.13f,.81f);
                 }
                 else if(rake)PlayBossCue(12,s.rake,elapsed,.10f,1.35f,.49f,1);
-                else PlayBossCue(12,s.clawWave,elapsed,.08f,volley && !last?.65f:1.24f,
-                    last?.68f:volley?.55f:.52f,pitch);
+                else
+                {
+                    PlayBossCue(12,s.clawWave,elapsed,.08f,volley && !last?.65f:1.24f,
+                        last?.61f:volley?.55f:.52f,pitch);
+                    // 양손 발사 때만 낮은 할퀴기 소리를 겹쳐 두 원음의 강세를 발사 시각에 맞춘다.
+                    if(last)PlayBossCue(13,s.rake,elapsed,.43f-lead*.78f,.96f,.28f,.78f);
+                }
             }
             clawSound=playing;
         }
