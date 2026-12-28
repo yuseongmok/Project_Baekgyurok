@@ -71,8 +71,15 @@ namespace Baekgyurok.Playground
         // 투사체의 발사 계열을 사용하여 장비 교체 뒤에도 원래 무기 계수 적용
         private float PracticeHit(int actor, int target, Family family, bool skill, int step = 0, bool airborne = false)
         {
+            return PracticeHit(actor, ref Models[target], family, skill, step, airborne);
+        }
+
+
+        // 훈련용 모형과 MonsterStrike.cs의 움직이는 요괴가 함께 사용하는 피해 확정
+        private float PracticeHit(int actor, ref MonsterState target, Family family, bool skill, int step, bool airborne)
+        {
             // 게스트의 임시 접촉은 네트워크 상태에 합산하지 않음
-            if (Predicting || Models[target].Defeated) return 0;
+            if (Predicting || target.Defeated) return 0;
 
             // 연무장은 계열별 최초 희귀 무기만 제공
             var weapon = Database.WeaponTable[StarterIds[(int)family - 1]];
@@ -85,7 +92,7 @@ namespace Baekgyurok.Playground
 
             // 명중 유형에 따른 충전량 및 상태 부여 확률
             var rules = Database.CombatRuleTable[1];
-            return Models[target].ReceiveHit(Database, ref combat[actor].fighter, weapon.Element, coefficient.Value,
+            return target.ReceiveHit(Database, ref combat[actor].fighter, weapon.Element, coefficient.Value,
                 skill ? rules.SkillChargePercent : rules.BasicChargePercent,
                 skill ? rules.SkillStatusPercent : rules.BasicStatusPercent);
         }

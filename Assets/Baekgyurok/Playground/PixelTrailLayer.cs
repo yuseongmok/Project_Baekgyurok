@@ -12,6 +12,8 @@ namespace Baekgyurok.Playground
         protected const float Step=1f/30f;
         protected readonly Color32[] pixels=new Color32[W*H];
         protected readonly Texture2D texture;
+        // 씬 종료 시 렌더러가 먼저 파괴되어도 해제할 수 있는 동적 스프라이트
+        private readonly Sprite canvasSprite;
         protected readonly SpriteRenderer layer;
         protected readonly ParticleSystem sparks;
 
@@ -20,7 +22,8 @@ namespace Baekgyurok.Playground
             layer=new GameObject(name).AddComponent<SpriteRenderer>();
             layer.transform.SetParent(root,false);
             texture=new Texture2D(W,H,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-            layer.sprite=Sprite.Create(texture,new Rect(0,0,W,H),new Vector2(Origin/(float)W,Base/(float)H),32,0,SpriteMeshType.FullRect);
+            canvasSprite=Sprite.Create(texture,new Rect(0,0,W,H),new Vector2(Origin/(float)W,Base/(float)H),32,0,SpriteMeshType.FullRect);
+            layer.sprite = canvasSprite;
             layer.enabled=false;
             var go=new GameObject(emitter);
             go.transform.SetParent(root,false);
@@ -58,10 +61,10 @@ namespace Baekgyurok.Playground
         }
 
         public void Dispose(){
-            Object.Destroy(layer.sprite);
+            Object.Destroy(canvasSprite);
             Object.Destroy(texture);
-            Object.Destroy(layer.gameObject);
-            Object.Destroy(sparks.gameObject);
+            if (layer) Object.Destroy(layer.gameObject);
+            if (sparks) Object.Destroy(sparks.gameObject);
         }
     }
 }

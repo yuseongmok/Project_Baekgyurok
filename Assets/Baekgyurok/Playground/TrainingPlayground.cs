@@ -19,7 +19,7 @@ namespace Baekgyurok.Playground
         HwandoTraining training;
         public float speed = 5, jump = 9, gravity = 26, dashSpeed = 14;
         float Floor => village ? -109f/32 : -3.25f;
-        const float Limit = 8.6f;
+        internal const float Limit = 8.6f;
         public const float DashTime = .2f;
         const float Recharge = 1.5f;
         public struct Motion : INetworkStruct
@@ -427,7 +427,14 @@ namespace Baekgyurok.Playground
 
         void Simulate(int i,PlayerCommand input,float dt)
         {
-            ref var m=ref state[i];
+            StepMotion(ref state[i], training, i, input, dt, speed, jump, gravity, dashSpeed);
+        }
+
+
+        // 훈련장과 단독 테스트 씬에서 공유하는 이동 및 무기 처리
+        internal static void StepMotion(ref Motion m, HwandoTraining training, int i, PlayerCommand input,
+            float dt, float speed, float jump, float gravity, float dashSpeed)
+        {
             if (training != null && m.combat.fighter.Down) return;
             int dir=Mathf.Clamp(input.Direction,-1,1);
             bool press=input.Jump,hold=input.Hold,dash=input.Dash,attack=input.Attack;
@@ -549,7 +556,16 @@ namespace Baekgyurok.Playground
             actor.transform.position=new Vector3(Mathf.Round(m.x*32)/32,Floor+Mathf.Round(m.y*32)/32,0);
             actor.flipX=m.facing<0;
             actor.sortingOrder=i==selected ? 3:2;
-            var animator=animators[i];
+            AnimateMotion(animators[i], ref airState[i], idleState[i], m, moving, dashSample, speed);
+            bool overlap=actors[1].gameObject.activeSelf && Mathf.Abs(state[0].x-state[1].x)<.55f;
+            markers[i].localPosition=new Vector3(overlap ? (i==0 ? -.22f:.22f):0,MarkerHeight,0);
+        }
+
+
+        // 무장 프레임의 기준이 되는 이동 애니메이션
+        internal static void AnimateMotion(Animator animator, ref int airPose, int idlePose,
+            Motion m, bool moving, float dashSample, float speed)
+        {
             // Follow vertical velocity, so variable-height jumps and late air jumps
             // do not wait for a fixed clip or delay landing and movement inputs.
             int pose=0;
@@ -567,16 +583,14 @@ namespace Baekgyurok.Playground
             {
                 animator.speed=0;
                 animator.Play(Dash,0,dashSample);
-                airState[i]=Dash;
+                airPose=Dash;
             }
-            else if (pose!=airState[i])
+            else if (pose!=airPose)
             {
-                animator.Play(pose!=0 ? pose : moving ? Run : idleState[i],0,0);
-                airState[i]=pose;
+                animator.Play(pose!=0 ? pose : moving ? Run : idlePose,0,0);
+                airPose=pose;
             }
             if(pose!=Dash) animator.speed=pose==0 && moving ? speed/5f : 1;
-            bool overlap=actors[1].gameObject.activeSelf && Mathf.Abs(state[0].x-state[1].x)<.55f;
-            markers[i].localPosition=new Vector3(overlap ? (i==0 ? -.22f:.22f):0,MarkerHeight,0);
         }
 
         Vector3 appliedKick;

@@ -30,7 +30,7 @@ namespace Baekgyurok.Playground
         }
         // Animator updates the unarmed sprite after Update. Match its exact frame here.
         public void Sync(){
-            for(int i=0;i<2;i++){
+            for(int i=0;i<fighters.Length;i++){
                 var f=fighters[i];
                 if(!combat[i].armed || combat[i].move>=0 || !f.actor.gameObject.activeSelf)continue;
                 var src=f.actor.sprite;
@@ -146,13 +146,19 @@ namespace Baekgyurok.Playground
         float TargetX(int i)=>villageBattle ? (i==0?bossX:1000) : i==0?-4.5f:4.5f;
         public HwandoTraining(Transform root,SpriteRenderer[] actors,Texture2D[] sheets,float floor,Texture2D[] clubs=null,Texture2D[] spears=null,Texture2D[] bows=null,Texture2D[] charms=null,Texture2D[] knives=null,Texture2D[] drawCut=null,Texture2D[] windStrike=null,Texture2D[] flameRush=null)
         {
-            BuildBursts();
+            // 단독 환도 테스트에서는 교체 무기와 타격 모형 제외
+            if (actors.Length == 1)
+            {
+                fighters = new[] { new Fighter() };
+                targets = System.Array.Empty<Target>();
+            }
+            else BuildBursts();
             bool hasClubs=clubs?.Length==2 && clubs[0] && clubs[1];
             bool hasSpears=hasClubs && spears?.Length==2 && spears[0] && spears[1];
             bool hasBows=hasSpears && bows?.Length==2 && bows[0] && bows[1];
             bool hasCharms=hasBows && charms?.Length==2 && charms[0] && charms[1];
             bool hasKnives=hasCharms && knives?.Length==2 && knives[0] && knives[1];
-            pickups=new SpriteRenderer[hasKnives?12:hasCharms?10:hasBows?8:hasSpears?6:hasClubs?4:2];
+            pickups=new SpriteRenderer[actors.Length==1?0:hasKnives?12:hasCharms?10:hasBows?8:hasSpears?6:hasClubs?4:2];
             SpriteRenderer Place(string name,float x,int order){
                 var r=new GameObject(name).AddComponent<SpriteRenderer>();
                 r.transform.SetParent(root,false);
@@ -160,7 +166,7 @@ namespace Baekgyurok.Playground
                 r.sortingOrder=order;
                 return r;
             }
-            for(int i=0;i<2;i++){
+            for(int i=0;i<fighters.Length;i++){
                 var f=fighters[i];
                 f.steel=new PixelSwordTrail(root,actors[i].name);
                 if(hasClubs)f.gust=new PixelWindTrail(root,actors[i].name);
@@ -177,7 +183,7 @@ namespace Baekgyurok.Playground
                         f.wind[j]=Sprite.Create(windStrike[i],area,new Vector2(WindPivot/256f,16/128f),32,0,SpriteMeshType.FullRect);
                     }
                 }
-                if(drawCut?.Length==2 && drawCut[i]){
+                if(drawCut?.Length==fighters.Length && drawCut[i]){
                     for(int j=0;j<f.draw.Length;j++){
                         var area=new Rect(j%4*256,j/4*128,256,128);
                         f.draw[j]=Sprite.Create(drawCut[i],area,new Vector2(DrawPivot/256f,16/128f),32,0,SpriteMeshType.FullRect);
@@ -205,6 +211,7 @@ namespace Baekgyurok.Playground
                         f.motion.Add(actors[i].name+"_"+action.name+"_"+k.ToString("00"),slot++);
                 f.actor=actors[i];
                 f.overlay=Place("Hwando "+actors[i].name,0,4);
+                if (targets.Length == 0) continue;
 
                 pickups[i]=Place("Hwando pickup",pickupPositions[i],1);
                 pickups[i].sprite=f.frames[32];
@@ -307,6 +314,7 @@ namespace Baekgyurok.Playground
                     f.overlay.sprite=f.Sheet(c)[slot];
                 }
             }
+            if (targets.Length == 0) return;
             for(int slot=i;slot<pickups.Length;slot+=2){
                 var p=pickups[slot];
                 p.enabled=!lessonActive && Available(slot);

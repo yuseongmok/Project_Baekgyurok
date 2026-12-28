@@ -192,7 +192,7 @@ namespace Baekgyurok.Playground
         }
 
 
-        static PlayerCommand ReadBattle(Keyboard k, bool main)
+        internal static PlayerCommand ReadBattle(Keyboard k, bool main)
         {
             if(k==null)return default;
             var jumpKey = main?k.spaceKey:k.iKey;

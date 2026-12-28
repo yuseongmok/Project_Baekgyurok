@@ -89,11 +89,8 @@ namespace Baekgyurok.Playground
             Meter(1-viewer,53,121,81,2);
             Timer(77,skill);
             Timer(115,spell);
-            int cursor=193;
-            Number(capacity[viewer],ref cursor,58);
-            Glyph(10,ref cursor,58);
-            Number(hp[viewer],ref cursor,58);
-            cursor=482;
+            HealthText();
+            int cursor=482;
             Number(coins,ref cursor,38);
             cursor=482;
             Number(merit,ref cursor,19);
@@ -107,6 +104,30 @@ namespace Baekgyurok.Playground
             Marker(h,1,5,new Color32(56,154,255,255));
             texture.SetPixels32(pixels);
             texture.Apply(false,false);
+        }
+
+        // 동료와 기술, 지도 없이 한 명의 초상과 체력만 표시
+        internal void SampleHealth(int local){
+            surface.enabled=true;
+            if(!dirty && viewer==local)return;
+            dirty=false;
+            viewer=local;
+            System.Array.Clear(pixels,0,pixels.Length);
+            // 71번 줄부터는 동료 칸, 38번 줄 아래의 초상 오른쪽은 기술 칸
+            for(int y=0;y<71;y++)
+                System.Array.Copy(atlas,(16+(1-viewer)*Height+y)*Width,pixels,y*Width,y<38?72:212);
+            Meter(viewer,80,191,50,4);
+            HealthText();
+            texture.SetPixels32(pixels);
+            texture.Apply(false,false);
+        }
+
+        // 체력 막대 위의 현재 체력과 최대 체력
+        void HealthText(){
+            int cursor=193;
+            Number(capacity[viewer],ref cursor,58);
+            Glyph(10,ref cursor,58);
+            Number(hp[viewer],ref cursor,58);
         }
 
         void Meter(int id,int left,int right,int y,int height){
