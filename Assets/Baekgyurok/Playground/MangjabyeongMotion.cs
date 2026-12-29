@@ -4,7 +4,8 @@ namespace Baekgyurok.Playground
     /// 망자병 동작의 길이와 이동 거리, 칼이 닿는 범위
     ///
     /// 연관 스크립트
-    /// - Mangjabyeong.cs의 이동과 공격 판정에 시간과 거리 제공
+    /// - YokaiAttack.cs의 전진 베기 이동과 타격 판정에 시간과 거리 제공
+    /// - MangjabyeongPose.cs의 자세 전환과 재생에 프레임 길이 제공
     /// - MangjabyeongDrawing.cs가 같은 값으로 프레임을 그려 그림과 판정 일치
     /// </summary>
     public static class MangjabyeongMotion

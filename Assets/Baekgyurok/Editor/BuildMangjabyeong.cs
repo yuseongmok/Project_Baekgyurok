@@ -41,7 +41,7 @@ namespace Baekgyurok.Editor
 
         // 동작별 생성
 
-        // 대기 자산만 다시 만들고 열린 씬은 변경하지 않음, 전환 없이 Mangjabyeong.cs에서 직접 재생
+        // 대기 자산만 다시 만들고 열린 씬은 변경하지 않음, 전환 없이 MangjabyeongPose.cs에서 직접 재생
         [MenuItem("Baekgyurok/Rebuild Mangjabyeong idle")]
         public static void BuildIdle()
         {
@@ -65,7 +65,7 @@ namespace Baekgyurok.Editor
         }
 
 
-        // 칼을 넣고 기다리거나 뽑는 자산만 다시 만들고 열린 씬은 변경하지 않음, 전환 없이 Mangjabyeong.cs에서 직접 재생
+        // 칼을 넣고 기다리거나 뽑는 자산만 다시 만들고 열린 씬은 변경하지 않음, 전환 없이 MangjabyeongPose.cs에서 직접 재생
         [MenuItem("Baekgyurok/Rebuild Mangjabyeong sheathing")]
         public static void BuildSheathing()
         {
@@ -96,7 +96,7 @@ namespace Baekgyurok.Editor
             ConnectHit(controller);
             Save("Hit", controller);
 
-            // 칼집에 넣은 상태의 피격은 Mangjabyeong.cs에서 직접 재생
+            // 칼집에 넣은 상태의 피격은 MangjabyeongPose.cs에서 직접 재생
             BuildLink("HitSheathed", MangjabyeongMotion.HitTicks, MangjabyeongDrawing.DrawHitSheathed);
 
             controller = Build("Death", ActionRate, MangjabyeongMotion.DeathTicks, false,

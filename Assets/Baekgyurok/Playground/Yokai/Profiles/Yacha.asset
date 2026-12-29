@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ce1de75d62262acdec9299ec497746, type: 3}
+  m_Name: Yacha
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.YokaiProfile
+  monsterId: 4004
+  body: {fileID: 21300000, guid: c18e8a12bd7d8ae41a3cd4f50ebfd373, type: 3}
+  swordController: {fileID: 0}
+  idle: []
+  walk: []
+  chase: []
+  hit: []
+  death: []
+  idleRate: 6
+  walkRate: 10
+  chaseRate: 12
+  bottomPadding: 0
+  hover: 0
+  roamRange: 2.5
+  restSeconds: {x: 1, y: 2.5}
+  walkSpeed: 0.9375
+  chaseSpeed: 2
+  sightRange: 3.5
+  backRange: 1.8
+  loseRange: 6.5
+  stopRange: 1.2
+  retreatRange: 0
+  noticeSeconds: 0.35
+  attackInterval: 1.2
+  staggerScale: 0.45
+  moves:
+  - patternId: 7004
+    skill: 0
+    delivery: 0
+    farthest: 0
+    minRange: 0
+    range: 2.2
+    windup: 0.95
+    recovery: 0.4
+    active: 0.15
+    interval: 0.3
+    hits: 1
+    reach: 2.2
+    height: 2.2
+    advance: 0
+    retreat: 0
+    jump: 0
+    haste: 0
+    bilateral: 0
+    fear: 0
+    snare: 0
+    frames: []
+  - patternId: 7004
+    skill: 1
+    delivery: 5
+    farthest: 0
+    minRange: 0
+    range: 4.2
+    windup: 0.82
+    recovery: 0.4
+    active: 0.72
+    interval: 0.3
+    hits: 1
+    reach: 4.5
+    height: 0.55
+    advance: 0
+    retreat: 0
+    jump: 0
+    haste: 0
+    bilateral: 0
+    fear: 0
+    snare: 0
+    frames: []

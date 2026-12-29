@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ce1de75d62262acdec9299ec497746, type: 3}
+  m_Name: Agwi
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.YokaiProfile
+  monsterId: 4001
+  body: {fileID: 21300000, guid: 7e1eaff34917e1c45b0bf7fe447f76b3, type: 3}
+  swordController: {fileID: 0}
+  idle:
+  - {fileID: 5123663230000000000, guid: 2fcf9b5f69f848b2a8b721d70b0746e0, type: 3}
+  - {fileID: 5123663230000000001, guid: 2fcf9b5f69f848b2a8b721d70b0746e0, type: 3}
+  - {fileID: 5123663230000000002, guid: 2fcf9b5f69f848b2a8b721d70b0746e0, type: 3}
+  - {fileID: 5123663230000000003, guid: 2fcf9b5f69f848b2a8b721d70b0746e0, type: 3}
+  walk:
+  - {fileID: 168481878243006053, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: 9071396415707892885, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: 3427106759345149061, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: 6042616770378764090, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: -2808525773026181924, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: 7039151238778544331, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: 6701688611748734952, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  - {fileID: -3013702086978416687, guid: 6b29d81b5c59cb34c94ca6fbacbb513f, type: 3}
+  chase: []
+  hit: []
+  death: []
+  idleRate: 6
+  walkRate: 10
+  chaseRate: 12
+  bottomPadding: 0
+  hover: 0
+  roamRange: 2.5
+  restSeconds: {x: 1, y: 2.5}
+  walkSpeed: 0.9375
+  chaseSpeed: 3.7
+  sightRange: 3.5
+  backRange: 1.8
+  loseRange: 6.5
+  stopRange: 1.2
+  retreatRange: 0
+  noticeSeconds: 0.35
+  attackInterval: 1.2
+  staggerScale: 1
+  moves:
+  - patternId: 7001
+    skill: 0
+    delivery: 0
+    farthest: 0
+    minRange: 0
+    range: 1.65
+    windup: 0.4
+    recovery: 0.4
+    active: 0.15
+    interval: 0.3
+    hits: 1
+    reach: 1.5
+    height: 1.15
+    advance: 0
+    retreat: 0
+    jump: 0
+    haste: 0
+    bilateral: 0
+    fear: 0
+    snare: 0
+    frames: []
+  - patternId: 7001
+    skill: 1
+    delivery: 0
+    farthest: 0
+    minRange: 0
+    range: 2.6
+    windup: 0.48
+    recovery: 0.4
+    active: 0.15
+    interval: 0.3
+    hits: 1
+    reach: 1.3
+    height: 1.25
+    advance: 1.25
+    retreat: 0
+    jump: 0.48
+    haste: 0
+    bilateral: 0
+    fear: 0
+    snare: 0
+    frames: []

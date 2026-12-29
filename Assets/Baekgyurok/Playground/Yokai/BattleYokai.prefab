@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 531200660}
   - component: {fileID: 531200661}
   m_Layer: 0
-  m_Name: Mangjabyeong
+  m_Name: BattleYokai
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,7 +68,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1a361b864de24929b8c8f9fb5ac9b449, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_Size: {x: 3, y: 2.625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &531200659
 Transform:
@@ -103,7 +103,7 @@ Animator:
   m_GameObject: {fileID: 531200657}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ade91bd143fcdeb4fa139bd037e88994, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -126,16 +126,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c1e5a0b93d84f26a5d17e42c6b90f31, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.Mangjabyeong
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.YokaiActor
+  profile: {fileID: 11400000, guid: f71ba87e46da02f836653bfcd35b6b61, type: 2}
   players: []
-  monsterId: 4002
-  roamRange: 2.5
-  restSeconds: {x: 1, y: 2.5}
-  sightRange: 3.5
-  backRange: 1.8
-  loseRange: 6.5
-  noticeSeconds: 0.35
-  attackInterval: 1.2
-  slashRange: 2.6
-  slashPercent: 100
-  lungePercent: 100
+  useSword: 0

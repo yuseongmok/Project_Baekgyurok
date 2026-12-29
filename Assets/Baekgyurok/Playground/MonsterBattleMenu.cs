@@ -1,30 +1,21 @@
+using Baekgyurok.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Baekgyurok.Playground
 {
     /// <summary>
-    /// BaekgyurokMonsterBattle 전용 요괴 크기 비교 메뉴
-    /// 망자병1 생성 시 Mangjabyeong.cs에 VillageGangrim.cs의 전투 대상 전달
+    /// 전투 씬의 등급별 생성 메뉴
+    /// YokaiProfile.cs 목록의 원본을 공통 YokaiActor.cs에 전달하고 사자탈은 외형만 표시
     /// </summary>
     public sealed class MonsterBattleMenu : MonoBehaviour
     {
-        // 전투 객체와 등급별 원본
-
-        // 망자병1의 전투 대상
+        // 공통 전투 대상과 비활성 프리팹
         [SerializeField] private VillageGangrim player;
+        [SerializeField] private YokaiActor template;
 
-        // 대상 연결 전까지 비활성 상태인 원본
-        [SerializeField] private Mangjabyeong soldier;
-
-        // 일반 요괴
-        [SerializeField] private Sprite mangjabyeong, agwi, bidugwi, hwagwi, yacha, changgwi, deungronggwi, talgwi;
-
-        // 정예 요괴
-        [SerializeField] private Sprite gwangdaegwi, gosugwi, munyeogwi;
-
-        // 상급 요괴
-        [SerializeField] private Sprite kkokdugaksi;
+        // 표시 순서와 외형은 목록에서, 등급과 이름은 데이터 표에서 결정
+        [SerializeField] private YokaiProfile[] roster;
 
         // 사자탈의 두 모습
         [SerializeField] private Sprite sajatal1, sajatal2;
@@ -47,12 +38,84 @@ namespace Baekgyurok.Playground
         private GUIStyle button, title;
 
 
-        // 메뉴 입력과 그리기
+        // 등급과 선택 외형별로 한 번만 구성하는 버튼
+        private struct Entry
+        {
+            internal YokaiProfile profile;
+            internal string label;
+            internal bool sword;
+            internal int column, row;
+        }
 
-        // 전투 씬에서만 P 키 처리
+        // 네 열을 넘으면 다음 줄로 자동 확장
+        private Entry[] entries;
+        private readonly int[] rows = new int[4];
+
+
+        // 편집 중 데이터 표와 씬의 비보스 요괴가 일대일로 연결됐는지 검사
+        [ContextMenu("요괴 목록 검사")]
+        private void ValidateRoster()
+        {
+            // 프리팹이 활성 상태이면 대상 지정 전에 초기화되므로 조기 검출
+            if (!template || template.gameObject.activeSelf || !player)
+                throw new System.InvalidOperationException("비활성 공통 프리팹과 강림 연결 확인 필요");
+
+            // 이름 대신 요괴 ID로 중복과 누락 검출
+            var data = CombatAssets.Load().Database;
+            var ids = new System.Collections.Generic.HashSet<int>();
+            foreach (var source in roster)
+            {
+                if (!source || !ids.Add(source.Resolve(data).Id))
+                    throw new System.InvalidOperationException($"요괴 목록에 빈 항목 또는 중복된 원본 존재 {source}");
+            }
+
+            foreach (var monster in data.MonsterTable)
+                if ((monster.Rank is Rank.일반 or Rank.정예 or Rank.상급) && !ids.Contains(monster.Id))
+                    throw new System.InvalidOperationException($"요괴 목록 누락 {monster.Name} ({monster.Id})");
+
+            Debug.Log($"요괴 목록 검사 통과 {ids.Count}종", this);
+        }
+
+
+        // 원본 목록으로부터 등급별 행 구성
+        private void Awake()
+        {
+            var data = CombatAssets.Load().Database;
+            var buttons = new System.Collections.Generic.List<Entry>();
+            int row = 0;
+            for (int group = 0; group < 3; group++)
+            {
+                rows[group] = row;
+                int count = 0;
+                foreach (var source in roster)
+                {
+                    var monster = source.Resolve(data);
+                    if ((int)monster.Rank != group + 1) continue;
+
+                    // 전용 환도 외형은 같은 원본의 첫 번째 모습
+                    if (source.swordController)
+                    {
+                        buttons.Add(new Entry { profile = source, label = monster.Name + "1", sword = true,
+                            column = count % 4, row = row + count / 4 });
+                        count++;
+                    }
+
+                    buttons.Add(new Entry { profile = source, label = source.swordController ? monster.Name + "2" : monster.Name,
+                        column = count % 4, row = row + count / 4 });
+                    count++;
+                }
+
+                row += Mathf.Max(1, (count + 3) / 4);
+            }
+
+            rows[3] = row;
+            entries = buttons.ToArray();
+        }
+
+
+        // 전투 씬의 메뉴 열기와 닫기
         private void Update()
         {
-            if (gameObject.scene.name != "BaekgyurokMonsterBattle") return;
             if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
                 open = !open;
         }
@@ -72,40 +135,32 @@ namespace Baekgyurok.Playground
             }
 
             // 저해상도에서도 삭제 버튼까지 보이도록 메뉴만 축소
-            float scale = Mathf.Min(1f, Mathf.Min(Screen.width / 460f, Screen.height / 338f));
+            float height = 54 + (rows[3] + 1) * 44;
+            float scale = Mathf.Min(1f, Mathf.Min(Screen.width / 460f, Screen.height / (height + 20)));
 
             // 다른 GUI에 영향을 주지 않도록 원래 행렬 보관
             Matrix4x4 previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            GUI.BeginGroup(new Rect(10, 10, 440, 318));
-            GUI.DrawTexture(new Rect(0, 0, 440, 318), Texture2D.whiteTexture, ScaleMode.StretchToFill,
+            GUI.BeginGroup(new Rect(10, 10, 440, height));
+            GUI.DrawTexture(new Rect(0, 0, 440, height), Texture2D.whiteTexture, ScaleMode.StretchToFill,
                 true, 0, new Color(.05f, .07f, .13f, .96f), 0, 0);
             GUI.Label(new Rect(14, 9, 260, 28), "요괴 생성    [P] 닫기", title);
 
-            // 일반 9종
-            GUI.Label(new Rect(14, 50, 54, 28), "일반", title);
-            Choice(0, 0, "망자병1", null);
-            Choice(1, 0, "망자병2", mangjabyeong);
-            Choice(2, 0, "아귀", agwi);
-            Choice(3, 0, "비두귀", bidugwi);
-            Choice(0, 1, "화귀", hwagwi);
-            Choice(1, 1, "야차", yacha);
-            Choice(2, 1, "창귀", changgwi);
-            Choice(3, 1, "등롱귀", deungronggwi);
-            Choice(0, 2, "탈귀", talgwi);
+            GUI.Label(new Rect(14, 50 + rows[0] * 44, 54, 28), "일반", title);
+            GUI.Label(new Rect(14, 50 + rows[1] * 44, 54, 28), "정예", title);
+            GUI.Label(new Rect(14, 50 + rows[2] * 44, 54, 28), "상급", title);
+            for (int i = 0; i < entries.Length; i++)
+            {
+                var entry = entries[i];
+                if (GUI.Button(new Rect(68 + entry.column * 90, 44 + entry.row * 44, 86, 38), entry.label, button))
+                    Spawn(i);
+            }
 
-            // 정예와 상급
-            GUI.Label(new Rect(14, 183, 54, 28), "정예", title);
-            Choice(0, 3, "광대귀", gwangdaegwi);
-            Choice(1, 3, "고수귀", gosugwi);
-            Choice(2, 3, "무녀귀", munyeogwi);
-            GUI.Label(new Rect(14, 227, 54, 28), "상급", title);
-            Choice(0, 4, "꼭두각시", kkokdugaksi);
-
-            // 사자탈은 한 종류로 두고 생성할 모습만 전환
-            GUI.Label(new Rect(14, 271, 54, 28), "보스", title);
-            Choice(0, 5, "사자탈", secondForm ? sajatal2 : sajatal1);
-            if (GUI.Button(new Rect(158, 264, 128, 38), secondForm ? "모습 2 → 1" : "모습 1 → 2", button))
+            // 보스는 기존 외형 비교 기능만 유지
+            int y = 44 + rows[3] * 44;
+            GUI.Label(new Rect(14, y + 7, 54, 28), "보스", title);
+            if (GUI.Button(new Rect(68, y, 86, 38), "사자탈", button)) PreviewBoss();
+            if (GUI.Button(new Rect(158, y, 128, 38), secondForm ? "모습 2 → 1" : "모습 1 → 2", button))
                 secondForm = !secondForm;
 
             // 현재 요괴 제거
@@ -117,47 +172,30 @@ namespace Baekgyurok.Playground
         }
 
 
-        // 선택 즉시 교체하고 메뉴를 닫아 전체 크기 표시
-        private void Choice(int column, int row, string label, Sprite sprite)
+        // 모든 등급과 외형에 동일한 생성 경로 사용
+        private void Spawn(int index)
         {
-            if (!GUI.Button(new Rect(68 + column * 90, 44 + row * 44, 86, 38), label, button)) return;
-
-            Spawn(label, sprite);
+            Clear();
+            var entry = entries[index];
+            var instance = Instantiate(template, transform.position, Quaternion.identity, transform);
+            current = instance.gameObject;
+            current.name = entry.label;
+            instance.Activate(entry.profile, entry.sword, player);
             open = false;
         }
 
 
-        // 생성과 정리
-
-        // 씬의 지정 지점에서 원본 배율로 생성
-        private void Spawn(string label, Sprite sprite)
+        // 사자탈은 전투 대상으로 등록하지 않음
+        private void PreviewBoss()
         {
             Clear();
-
-            // 첫 번째 망자병만 전투 로직 활성화
-            if (sprite == null)
-            {
-                // 전투 대상 등록 전 위치 확정
-                Mangjabyeong instance = Instantiate(soldier, transform.position, Quaternion.identity, transform);
-                current = instance.gameObject;
-                current.name = label;
-                instance.Activate(player);
-                return;
-            }
-
-            // 나머지는 충돌체와 전투 상태 없이 그림만 표시
-            current = new GameObject(label);
+            current = new GameObject("사자탈");
             current.transform.SetParent(transform, false);
-
-            // 고수귀 원본의 하단 투명 여백 14픽셀 보정
-            if (sprite == gosugwi)
-                current.transform.localPosition = Vector3.down * (14f / sprite.pixelsPerUnit);
-
-            // 강림 쪽을 바라보도록 좌우 반전
-            SpriteRenderer body = current.AddComponent<SpriteRenderer>();
-            body.sprite = sprite;
+            var body = current.AddComponent<SpriteRenderer>();
+            body.sprite = secondForm ? sajatal2 : sajatal1;
             body.flipX = true;
             body.sortingOrder = 2;
+            open = false;
         }
 
 

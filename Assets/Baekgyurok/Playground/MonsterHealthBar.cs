@@ -3,10 +3,10 @@ using UnityEngine;
 namespace Baekgyurok.Playground
 {
     /// <summary>
-    /// 일반 요괴의 발밑을 따라다니는 도트 체력바
+    /// 일반, 정예, 상급 요괴의 발밑을 따라다니는 도트 체력바
     ///
     /// 연관 스크립트
-    /// - Mangjabyeong.cs에서 위치와 체력을 전달받음
+    /// - YokaiView.cs에서 위치와 체력을 전달받음
     /// - VillageBossGauge.cs와 같은 보라색 계열로 요괴의 체력임을 표시
     /// </summary>
     internal sealed class MonsterHealthBar

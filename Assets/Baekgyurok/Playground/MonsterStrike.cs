@@ -57,9 +57,19 @@ namespace Baekgyurok.Playground
             weight = target.Defeated ? HitWeight.Finish : skill ? HitWeight.Skill : critical ? HitWeight.Critical :
                 heavy ? HitWeight.Heavy : c.move == 1 ? HitWeight.Follow : HitWeight.Light;
 
-            // GDD-006 일반 요괴 처치 충전
+            // GDD-006 일반과 정예 처치만 충전, 상급은 미정
             if (target.Defeated)
-                c.fighter.Gauge = Mathf.Min(100, c.fighter.Gauge + Database.CombatRuleTable[1].NormalKillChargePercent);
+            {
+                // 등급별 처치 보너스 (%)
+                var rules = Database.CombatRuleTable[1];
+                float gain = Database.MonsterTable[target.MonsterId].Rank switch
+                {
+                    Rank.일반 => rules.NormalKillChargePercent,
+                    Rank.정예 => rules.EliteKillChargePercent,
+                    _ => 0
+                };
+                c.fighter.Gauge = Mathf.Min(100, c.fighter.Gauge + gain);
+            }
             return true;
         }
 

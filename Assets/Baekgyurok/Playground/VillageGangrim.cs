@@ -1,4 +1,5 @@
 using Baekgyurok.Combat;
+using Baekgyurok.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,8 +10,8 @@ namespace Baekgyurok.Playground
     ///
     /// 연관 스크립트
     /// - TrainingPlayground.cs의 이동과 HwandoTraining.cs의 무기 처리를 훈련장과 공유
-    /// - MonsterStrike.cs로 요괴 명중을 판정하고 결과를 Mangjabyeong.cs에 전달
-    /// - Mangjabyeong.cs에서 확정된 공격을 받아 FighterState.cs의 체력 변경
+    /// - MonsterStrike.cs로 요괴 명중을 판정하고 결과를 YokaiActor.cs에 전달
+    /// - YokaiActor.cs에서 확정된 공격을 받아 FighterState.cs의 체력 변경
     /// - VillagePlayerHud.cs에 현재 체력을 전달하여 강림의 체력 UI만 표시
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
@@ -51,8 +52,12 @@ namespace Baekgyurok.Playground
         // GDD-005 피격 무적과 경직의 남은 시간 (초)
         private float grace, stun;
 
-        // 요괴별 명중 기록 자리의 사용 여부 비트
-        private int joined;
+        // GDD-006 공포가 남아 있는 시간 (초)
+        private float fear;
+
+        // 환도 명중 비트와 같은 순서의 전장 참여 개체, 주변 강화 대상 조회에도 사용
+        private readonly YokaiActor[] opponents = new YokaiActor[32];
+        internal System.ReadOnlySpan<YokaiActor> Opponents => opponents;
 
         // 다시 시작할 때 돌아갈 위치와 방향
         private float startX;
@@ -108,7 +113,7 @@ namespace Baekgyurok.Playground
             training.Equip(ref motion.combat, 1);
             training.combat[0] = motion.combat;
             before = motion;
-            grace = stun = 0;
+            grace = stun = fear = 0;
             airPose = 0;
         }
 
@@ -116,20 +121,27 @@ namespace Baekgyurok.Playground
         // 요괴와 주고받는 타격
 
         // 한 번의 휘두름에 요괴마다 한 번만 맞도록 비어 있는 자리 배정
-        internal int Join()
+        internal int Join(YokaiActor actor)
         {
-            // 명중 비트로 쓸 수 있는 자리 번호
-            int slot = 0;
-            while (slot < 31 && (joined & (1 << slot)) != 0) slot++;
-            joined |= 1 << slot;
-            return slot;
+            for (int slot = 0; slot < opponents.Length; slot++)
+            {
+                if (opponents[slot]) continue;
+
+                // 같은 프레임에 교체된 이전 요괴의 피격 기록 제거
+                opponents[slot] = actor;
+                motion.combat.hits &= ~(1 << slot);
+                if (training != null) training.combat[0].hits &= ~(1 << slot);
+                return slot;
+            }
+
+            throw new System.InvalidOperationException("환도 동시 판정 대상 32개 초과");
         }
 
 
         // 사라진 요괴의 자리 반환
         internal void Leave(int slot)
         {
-            joined &= ~(1 << slot);
+            opponents[slot] = null;
         }
 
 
@@ -148,7 +160,7 @@ namespace Baekgyurok.Playground
 
 
         // 무적이 아니면 요괴의 공격을 받아 체력을 줄이고 경직과 넉백 적용
-        internal bool TakeHit(float attack, float percent, int push)
+        internal bool TakeHit(float attack, float percent, int push, bool inflictFear)
         {
             if (Down || grace > 0 || Evading) return false;
 
@@ -158,7 +170,11 @@ namespace Baekgyurok.Playground
             training.Cancel(0);
             motion.combat = training.combat[0];
             ref var fighter = ref motion.combat.fighter;
-            fighter.TakeDamage(DamageCalculator.Hit(attack, percent, fighter.Defense));
+            // 공포는 부여한 타격 이후의 피해에만 반영
+            var effect = training.Database.ElementStatusTable[Element.독기];
+            fighter.TakeDamage(DamageCalculator.Hit(attack, percent, fighter.Defense,
+                fear > 0 ? effect.DamageTakenPercent : 0));
+            if (inflictFear) fear = effect.DurationSeconds;
             training.combat[0] = motion.combat;
 
             // 넉백 거리는 흑귀 전투와 같은 초기값
@@ -213,6 +229,7 @@ namespace Baekgyurok.Playground
             }
 
             // 경직 중에는 모든 조작 차단
+            fear = Mathf.Max(0, fear - dt);
             grace = Mathf.Max(0, grace - dt);
             if (stun > 0)
             {
@@ -221,7 +238,16 @@ namespace Baekgyurok.Playground
             }
 
             before = motion;
-            TrainingPlayground.StepMotion(ref motion, training, 0, input, dt, speed, jump, gravity, dashSpeed);
+            // GDD-013 실타래 내부에서만 보행 감속, 중첩과 대시 거리 변경 방지
+            float walk = speed;
+            foreach (var opponent in opponents)
+            {
+                if (!opponent || !opponent.Snares(X, Y)) continue;
+                walk *= .5f;
+                break;
+            }
+
+            TrainingPlayground.StepMotion(ref motion, training, 0, input, dt, walk, jump, gravity, dashSpeed);
 
             if (previousDash != motion.dashCount)
                 trail.Start(training.CurrentBody(0), transform.position, motion.facing, motion.y <= 0);

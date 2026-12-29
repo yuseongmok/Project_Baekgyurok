@@ -904,21 +904,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.MonsterBattleMenu
   player: {fileID: 961260515}
-  soldier: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  template: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  roster:
+  - {fileID: 11400000, guid: f71ba87e46da02f836653bfcd35b6b61, type: 2}
+  - {fileID: 11400000, guid: ea128ce36741ba28e6e573a28cc6cb52, type: 2}
+  - {fileID: 11400000, guid: a945c177ffda8cb406ba31379c498d60, type: 2}
+  - {fileID: 11400000, guid: a9fcb18b51504339a2cf4bdfeda3d9b4, type: 2}
+  - {fileID: 11400000, guid: 322df6869b268b7c8247988152c755f4, type: 2}
+  - {fileID: 11400000, guid: 03b99d214964704eda81b7702d622ecf, type: 2}
+  - {fileID: 11400000, guid: a0f9f366355fca52072be907fd3804ea, type: 2}
+  - {fileID: 11400000, guid: a1fea3469ba0eb4145ce8dfc8797bb92, type: 2}
+  - {fileID: 11400000, guid: e6b7b1bdaf52ae061f28b08a272061e1, type: 2}
+  - {fileID: 11400000, guid: d561e8c0db483b4211235ce36bf892df, type: 2}
+  - {fileID: 11400000, guid: 7c026b26f2bb866f00af33a0733bfeda, type: 2}
+  - {fileID: 11400000, guid: 8d6553abaf99293b6d8b3c2447a27789, type: 2}
   sajatal1: {fileID: 21300000, guid: 368af86b88d4dff40aae1796e4de117a, type: 3}
   sajatal2: {fileID: 21300000, guid: 294926b749662e041969278de916b70b, type: 3}
-  gosugwi: {fileID: 21300000, guid: d03f90002f6c1d74db3abd09773e291a, type: 3}
-  gwangdaegwi: {fileID: 21300000, guid: e286dbd5ed1ad48469275156d4d702ba, type: 3}
-  munyeogwi: {fileID: 21300000, guid: c8848dfd5a275dc43a50bda92a2b4377, type: 3}
-  kkokdugaksi: {fileID: 21300000, guid: afa6683aa618b604a8d70ed8e9f33ba2, type: 3}
-  agwi: {fileID: 21300000, guid: 7e1eaff34917e1c45b0bf7fe447f76b3, type: 3}
-  bidugwi: {fileID: 21300000, guid: 7eb0317166135eb4297da9e91c06c200, type: 3}
-  changgwi: {fileID: 21300000, guid: ec07e2d456ea9bc41a480f46e8350fb4, type: 3}
-  deungronggwi: {fileID: 21300000, guid: 3b6527906e687514a9d529113f1725b3, type: 3}
-  hwagwi: {fileID: 21300000, guid: 6cd0d44dfa91b0242b5f22c6e858d3f2, type: 3}
-  mangjabyeong: {fileID: 21300000, guid: 556b4431950c7614cbebdb34ea41e656, type: 3}
-  talgwi: {fileID: 21300000, guid: 2e8ceb6d81edd314096924306d8b23ee, type: 3}
-  yacha: {fileID: 21300000, guid: c18e8a12bd7d8ae41a3cd4f50ebfd373, type: 3}
 --- !u!1 &558690925
 GameObject:
   m_ObjectHideFlags: 0
