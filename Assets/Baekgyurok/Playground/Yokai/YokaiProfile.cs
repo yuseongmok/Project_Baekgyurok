@@ -29,6 +29,9 @@ namespace Baekgyurok.Playground
 
         // 투명 여백 보정 (픽셀), 배회와 추격 중 뜨는 높이 (유닛)
         [SerializeField] internal int bottomPadding;
+
+        // 공격 준비 중 바닥 범위 표시만 숨김
+        [SerializeField] internal bool hideRangeWarning;
         [SerializeField, Min(0)] internal float hover;
 
         // 아래 수치는 전투 테스트용 초기값, 이동 거리 단위는 유닛
@@ -48,6 +51,8 @@ namespace Baekgyurok.Playground
 
         // 첫 발견 대기와 행동 종료 후 공통 대기 (초)
         [SerializeField, Min(0)] internal float noticeSeconds = .35f, attackInterval = 1.2f;
+        // 공격과 스킬 종료 후 추격 전에 대기 동작을 한 번 재생
+        [SerializeField] internal bool idleAfterAttack;
 
         // 야차처럼 같은 등급 내에서도 경직에 강한 경우의 추가 보정
         [SerializeField, Range(0, 1)] internal float staggerScale = 1;
@@ -142,6 +147,9 @@ namespace Baekgyurok.Playground
 
         // 공격별 단발 그림, 없으면 기본 자세와 예고 연출 사용
         [SerializeField] internal Sprite[] frames;
+
+        // 첫 타격부터 재생할 선택 효과 (초당 25장)
+        [SerializeField] internal Sprite[] effectFrames;
 
         // 유효 구간이 겹치지 않는 타격 시작 간격 (초)
         internal float Period => Mathf.Max(interval, active);

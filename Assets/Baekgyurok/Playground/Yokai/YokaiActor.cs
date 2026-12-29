@@ -57,6 +57,8 @@ namespace Baekgyurok.Playground
 
         // 배회 정지, 감지 대기, 공격 대기, 아군 강화 잔여 시간 (초)
         private float rest, notice, cooldown, powerTime, hasteTime;
+        // 공격 후 추격과 재사용 대기를 시작하기까지 남은 시간
+        private float recovery;
 
         // 공격 판정의 데이터 표와 명중 효과
         private MonsterAttack pattern;
@@ -130,7 +132,7 @@ namespace Baekgyurok.Playground
             target = -1;
             nextMove = 0;
             engaged = false;
-            pause = notice = cooldown = knock = powerTime = hasteTime = 0;
+            pause = notice = cooldown = recovery = knock = powerTime = hasteTime = 0;
             rest = profile.restSeconds.x;
             hurt = dealt = default;
             System.Array.Clear(threat, 0, threat.Length);
@@ -183,6 +185,13 @@ namespace Baekgyurok.Playground
             float before = clock;
             float actionDt = hasteTime > 0 ? dt * 1.2f : dt;
             clock += attack.Move == null ? dt : actionDt;
+            // 대기 동작은 공속과 무관하게 재생하고 피격과 사망 연출은 우선한다.
+            if (recovery > 0 && !Defeated)
+            {
+                recovery = Mathf.Max(0, recovery - dt);
+                if (act != YokaiAct.Hit || clock >= stagger) Continue(YokaiAct.Idle);
+                return;
+            }
             cooldown = Mathf.Max(0, cooldown - actionDt);
 
             if (Defeated) return;
@@ -373,6 +382,8 @@ namespace Baekgyurok.Playground
                 return;
             }
 
+            // 목적지에서 이동이 멈춘 첫 프레임부터 대기 자세로 전환
+            Continue(YokaiAct.Idle);
             rest = Random.Range(profile.restSeconds.x, profile.restSeconds.y);
             PickGoal();
         }
@@ -424,6 +435,7 @@ namespace Baekgyurok.Playground
 
             if (clock < move.Duration) return;
             cooldown = pattern.CooldownSeconds.Value ?? profile.attackInterval * Random.Range(.8f, 1.2f);
+            if (profile.idleAfterAttack) recovery = profile.idle.Length / (float)profile.idleRate;
             Enter(YokaiAct.Idle);
         }
 

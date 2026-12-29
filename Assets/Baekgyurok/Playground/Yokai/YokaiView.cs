@@ -177,7 +177,30 @@ namespace Baekgyurok.Playground
         {
             var move = attack.Move;
             bool warning = time < move.windup;
+            if (warning && profile.hideRangeWarning) return;
+
+            // 전용 효과는 판정 종료 후에도 잔상이 끝날 때까지 같은 행동 시각으로 재생
+            if (!warning && move.effectFrames is { Length: > 0 })
+            {
+                // 원본 이펙트 한 장의 표시 시간은 40ms
+                int frame = Mathf.FloorToInt((time - move.windup) * 25f);
+                if (frame >= move.effectFrames.Length) return;
+
+                front.sprite = move.effectFrames[frame];
+                front.flipX = facing < 0;
+                front.color = Color.white;
+                front.transform.localScale = Vector3.one;
+                front.transform.position = new Vector3(Mathf.Round(feet.x * 32) / 32,
+                    Mathf.Round(feet.y * 32) / 32, feet.z);
+                front.enabled = true;
+                return;
+            }
+
             if (!warning && !attack.Active) return;
+
+            // 전용 효과와 공유하는 렌더러를 예고선으로 복원
+            front.sprite = pixel;
+            front.flipX = false;
 
             // 양방향 파동과 단일 범위 구분
             bool wave = move.delivery == Delivery.Wave;
