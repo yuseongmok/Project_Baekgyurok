@@ -167,6 +167,14 @@ namespace Baekgyurok.Playground
 
         // 생명주기
 
+        // 비활성 프리팹의 전투 대상 연결 후 명중 자리 등록
+        internal void Activate(VillageGangrim player)
+        {
+            players = new[] { player };
+            gameObject.SetActive(true);
+        }
+
+
         // 씬에 놓인 위치를 배회 중심으로 사용
         private void OnEnable()
         {
