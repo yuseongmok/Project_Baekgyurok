@@ -15,7 +15,7 @@ namespace Baekgyurok.Playground
     /// </summary>
     [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
-    public sealed class YokaiActor : MonoBehaviour
+    public sealed partial class YokaiActor : MonoBehaviour
     {
         // 생성 시 주입하는 원본과 대상
 
@@ -96,6 +96,7 @@ namespace Baekgyurok.Playground
         private void OnEnable()
         {
             data = CombatAssets.Load().Database;
+            market = players.Length > 0 && players[0] && players[0].InFestival;
             rank = profile.Resolve(data).Rank;
             origin = transform.position;
             startFacing = GetComponent<SpriteRenderer>().flipX ? -1 : 1;
@@ -146,6 +147,7 @@ namespace Baekgyurok.Playground
         // 플레이어의 이번 프레임 입력이 확정된 뒤 한 번만 판정
         private void Update()
         {
+            if (market) return;
             // 강림과 같은 시간 상한
             float dt = Mathf.Min(Time.deltaTime, .05f);
             now += dt;
@@ -394,14 +396,14 @@ namespace Baekgyurok.Playground
         {
             goal = origin.x + Random.Range(-profile.roamRange, profile.roamRange);
             if (Mathf.Abs(goal - x) < 1) goal = x + (x > origin.x ? -1 : 1);
-            goal = Mathf.Clamp(goal, -TrainingPlayground.Limit, TrainingPlayground.Limit);
+            goal = Mathf.Clamp(goal, -ArenaLimit, ArenaLimit);
         }
 
 
         // 전장 경계 안에서 이동
         private void Move(float distance)
         {
-            x = Mathf.Clamp(x + distance, -TrainingPlayground.Limit, TrainingPlayground.Limit);
+            x = Mathf.Clamp(x + distance, -ArenaLimit, ArenaLimit);
         }
 
 

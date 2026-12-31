@@ -9,7 +9,8 @@ namespace Baekgyurok.Playground
     internal static class TrainingRoute
     {
         internal const string Yard = "Assets/Scenes/BaekgyurokNightYard.unity";
-        const string Hall = "Assets/Scenes/BaekgyurokNightHall.unity";
+        internal const string Hall = "Assets/Scenes/BaekgyurokNightHall.unity";
+        internal const string Festival = "Assets/Scenes/BaekgyurokFestival.unity";
         internal enum Arrival { Direct, Story, Practice, Returning }
         static Arrival next;
         static int crates, slot;
@@ -44,7 +45,23 @@ namespace Baekgyurok.Playground
 
         internal static bool EnterVillage(NetworkRunner runner)
         {
-            int index = SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/BaekgyurokMortalVillage.unity");
+            return Load("Assets/Scenes/BaekgyurokMortalVillage.unity", runner);
+        }
+
+
+        // 본부 집결 확인 후 호스트 또는 직접 실행한 로컬 씬에서만 출격
+        internal static bool EnterFestival(NetworkRunner runner)
+        {
+            if (RoomSession.Current && (!runner || !runner.IsRunning)) return false;
+            return Load(Festival, runner);
+        }
+
+
+        // 현재 세션을 유지하는 단일 씬 전환
+        static bool Load(string path, NetworkRunner runner)
+        {
+            // 빌드에 등록된 목적지 확인
+            int index = SceneUtility.GetBuildIndexByScenePath(path);
             if (index < 0) return false;
             if (!runner) return SceneManager.LoadSceneAsync(index) != null;
             if (!runner.IsSceneAuthority || runner.SceneManager.IsBusy) return false;

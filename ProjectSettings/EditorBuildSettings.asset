@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BaekgyurokMortalVillage.unity
     guid: 84d5a255174ebf545b14abc98e58ee05
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokFestival.unity
+    guid: 2643917a1700b0742bbd53335b6d65e9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

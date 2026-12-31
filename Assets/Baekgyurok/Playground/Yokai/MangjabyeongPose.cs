@@ -32,6 +32,20 @@ namespace Baekgyurok.Playground
         private float clock;
         private bool drawn = true;
 
+        // 야시장 동료 화면에서 납도와 발도 중간 자세까지 동일하게 복원
+        internal int Pose => (int)act;
+        internal float Seconds => clock;
+        internal bool Drawn => drawn;
+
+
+        // 게스트 전용 표시 상태 복원
+        internal void Restore(int pose, float seconds, bool unsheathed)
+        {
+            act = (Act)pose;
+            clock = seconds;
+            drawn = unsheathed;
+        }
+
 
         // 칼을 넣고 뽑는 중에는 이동과 재탐색 보류
         internal bool Busy(float dt)

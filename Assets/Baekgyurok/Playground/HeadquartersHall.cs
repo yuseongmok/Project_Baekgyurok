@@ -51,6 +51,8 @@ namespace Baekgyurok.Playground
         bool online,paired;
         int destroyedCrates;
         bool fromTraining, travelling;
+        // 온라인은 호스트가 확정한 진행률만 표시
+        float? gateProgress;
         internal bool FromTraining => fromTraining;
         internal int CrateMask => destroyedCrates;
         internal Walker HallSpawn(int i)
@@ -120,6 +122,8 @@ namespace Baekgyurok.Playground
             if(keys!=null && keys.f2Key.wasPressedThisFrame)TogglePortraits();
             if(keys!=null && keys.hKey.wasPressedThisFrame)showSigns=!showSigns;
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            // 직접 실행 시 기본 조작 대상인 강림만 출격 가능
+            bool depart=selected==0 && keys!=null && keys.fKey.wasPressedThisFrame && portal && portal.IsOpen;
             for(int i=0;i<2;i++){
                 bool main=i==selected;
                 bool talk=keys!=null && (main?keys.fKey:keys.enterKey).wasPressedThisFrame;
@@ -135,6 +139,8 @@ namespace Baekgyurok.Playground
                     (main?keys.shiftKey:keys.uKey).wasPressedThisFrame,dt);
             }
             Present(dt);
+            if(depart && walkers[0].stairs>=1 && walkers[1].stairs>=1)
+                travelling=TrainingRoute.EnterFestival(null);
         }
         void Step(int i,int move,bool jump,bool hold,bool dash,float dt){
             ref var p=ref walkers[i];
@@ -204,7 +210,7 @@ namespace Baekgyurok.Playground
             v.pose=pose;
         }
         void FrameView(float dt){
-            if(portal)portal.Advance(walkers[0].stairs,online && !paired?0:walkers[1].stairs,dt);
+            if(portal)portal.Advance(walkers[0].stairs,online && !paired?0:walkers[1].stairs,dt,gateProgress);
             float a=walkers[0].x*32,b=walkers[1].x*32;
             float target=Mathf.Clamp(online?walkers[selected].x*32:(a+b)*.5f,-Pan,Pan);
             cameraPixel=Mathf.Lerp(cameraPixel,target,1-Mathf.Exp(-8*dt));
@@ -264,7 +270,9 @@ namespace Baekgyurok.Playground
                 caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(9*scale));
                 float left=second>=0?(i==first?114:338):Mathf.Clamp((x-view.transform.position.x)*32+320-94,3,449);
                 string text=!gate?Facilities[i]:
-                    portal && portal.IsOpen?"귀문   ·   전야제 개방":
+                    travelling?"전야제 진입 중":
+                    portal && portal.IsOpen && (!online || paired) && walkers[0].stairs>=1 && walkers[1].stairs>=1?
+                        (selected==0?"[F] 제1장 전야제 출격":online?"강림의 출격 대기 중":"[Tab] 강림으로 전환"):
                     (!online || paired) && walkers[0].stairs>=1 && walkers[1].stairs>=1?"귀문   ·   봉인 해제 중":
                     walkers[online?selected:0].stairs>=1 || (!online && walkers[1].stairs>=1)?"귀문   ·   동료 대기 중":
                     online?"귀문 계단   ↑ ↓": "귀문 계단   ↑ ↓   /   O K";

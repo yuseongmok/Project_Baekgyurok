@@ -407,7 +407,7 @@ namespace Baekgyurok
             {
                 // 방 코드 충돌만 자동 재시도
                 reason = await RoomSession.Connect(host ? RoomSession.GenerateCode() : code.text, files,
-                    host && !training ? selected : 0, campaign, training);
+                    host && !training ? selected : 0, campaign, training, host && !fresh);
                 if (!this || reason == ShutdownReason.Ok) return;
                 if (!host || reason != ShutdownReason.GameIdAlreadyExists) break;
             }

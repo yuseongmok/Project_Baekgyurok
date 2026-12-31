@@ -17,6 +17,11 @@ namespace Baekgyurok.Playground
         [Networked] public PlayerRef Guest { get; set; }
         [Networked] public int DestroyedCrates { get; set; }
 
+        // 귀문 연출과 출격 허용 시점을 일치시키는 호스트 진행률
+        [Networked] private float Opening { get; set; }
+        // 씬 전환 요청 이후 추가 입력 차단
+        [Networked] private NetworkBool Departing { get; set; }
+
         // 프로필별 수련과 저장된 개인 게이지의 본부 스냅샷
         [Networked] public FighterState GangrimStats { get; set; }
         [Networked] public FighterState IhyeonStats { get; set; }
@@ -101,6 +106,9 @@ namespace Baekgyurok.Playground
         // 참가자 교체 및 입력 처리 후 상태 권한의 결과만 기록
         public override void FixedUpdateNetwork()
         {
+            if (Departing) return;
+            // 게스트의 대화 입력과 분리된 강림의 단발 F 입력
+            bool depart = false;
             if (HasStateAuthority)
             {
                 var other = PlayerRef.None;
@@ -108,6 +116,8 @@ namespace Baekgyurok.Playground
                     if (player != Runner.LocalPlayer) other = player;
                 if (Guest != other || other != PlayerRef.None && guestBuild == null && room)
                 {
+                    // 교체된 동료에게 이전 집결의 개방 상태가 승계되지 않도록 초기화
+                    Opening = 0;
                     Guest = other;
                     guestBuild = null;
                     if (room && room.Host && other != PlayerRef.None)
@@ -123,6 +133,7 @@ namespace Baekgyurok.Playground
                     IhyeonStats = RestoreStats(other, guestBuild);
                 }
                 Runner.TryGetInputForPlayer(Runner.LocalPlayer, out PlayerCommand host);
+                depart = host.Talk && Opening >= 1;
                 Gangrim = Simulate(0, Gangrim, host);
             }
             // Only predict our own slot. The host commits shared crate hits.
@@ -141,6 +152,13 @@ namespace Baekgyurok.Playground
                 room.Campaign.destroyedCrates = DestroyedCrates;
                 room.MarkChanged();
             }
+
+            // GDD-004 두 사람의 이번 틱 이동과 접속 상태를 모두 확인한 뒤 출격
+            bool together = Guest != PlayerRef.None && guestBuild != null &&
+                Gangrim.stairs >= 1 && Ihyeon.stairs >= 1;
+            Opening = GuimunPortal.Progress(Opening, together, Runner.DeltaTime);
+            if (depart && together && room.Campaign.region == 0 && room.Campaign.current.cleared == 0)
+                Departing = TrainingRoute.EnterFestival(Runner);
         }
 
         Walker Simulate(int index, Walker state, PlayerCommand input)
@@ -152,7 +170,7 @@ namespace Baekgyurok.Playground
 
         public override void Render()
         {
-            hall.ShowSession(Gangrim, Ihyeon, DestroyedCrates, Guest != PlayerRef.None, displayedGuest != Guest);
+            hall.ShowSession(Gangrim, Ihyeon, DestroyedCrates, Guest != PlayerRef.None, displayedGuest != Guest, Opening, Departing);
             displayedGuest = Guest;
         }
     }
@@ -174,8 +192,10 @@ namespace Baekgyurok.Playground
             return walkers[i];
         }
 
-        internal void ShowSession(Walker host, Walker guest, int crates, bool present, bool changed)
+        internal void ShowSession(Walker host, Walker guest, int crates, bool present, bool changed, float opening, bool departing)
         {
+            gateProgress = opening;
+            if (departing) travelling = true;
             walkers[0] = host;
             walkers[1] = guest;
             destroyedCrates = crates;

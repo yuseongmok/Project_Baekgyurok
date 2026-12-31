@@ -18,16 +18,12 @@ namespace Baekgyurok.Playground
         private const float MonsterHeight = 1.6f;
 
 
-        // 휘두름마다 요괴 한 마리에 한 번만 피해를 주고 실제로 피해가 들어간 경우에만 참 반환
-        internal bool StrikeMonster(int i, int slot, TrainingPlayground.Motion before, TrainingPlayground.Motion now,
-            float targetX, ref MonsterState target, out HitWeight weight)
+        // 야시장 폭죽과 요괴에 같은 환도 타격 구간과 발도 이동 경로 적용
+        internal bool BladeTouches(int i, TrainingPlayground.Motion before, TrainingPlayground.Motion now, float targetX)
         {
-            weight = HitWeight.None;
-
-            // 현재 휘두름과 이미 맞은 대상 확인
+            // 바닥의 대상과 높이 비교
             ref var c = ref combat[i];
-            int bit = 1 << slot;
-            if (target.Defeated || !c.hwando || c.move < 0 || (c.hits & bit) != 0 || now.y > MonsterHeight) return false;
+            if (!c.hwando || c.move < 0 || now.y > MonsterHeight) return false;
 
             // 바라보는 방향을 기준으로 한 거리
             float ahead = (targetX - now.x) * now.facing;
@@ -46,7 +42,22 @@ namespace Baekgyurok.Playground
                 if (key < (c.move == 1 ? 3 : 4) || key > 4 || ahead < -.3f || ahead > 2.25f) return false;
             }
 
+            return true;
+        }
+
+
+        // 휘두름마다 요괴 한 마리에 한 번만 피해를 주고 실제로 피해가 들어간 경우에만 참 반환
+        internal bool StrikeMonster(int i, int slot, TrainingPlayground.Motion before, TrainingPlayground.Motion now,
+            float targetX, ref MonsterState target, out HitWeight weight)
+        {
+            weight = HitWeight.None;
+            // 현재 휘두름과 이미 맞은 대상 확인
+            ref var c = ref combat[i];
+            int bit = 1 << slot;
+            if (target.Defeated || (c.hits & bit) != 0 || !BladeTouches(i, before, now, targetX)) return false;
+
             // 계수가 미정인 공중 공격은 피해가 없으므로 반응도 생략
+            bool skill = Drawing(i);
             c.hits |= bit;
             float damage = PracticeHit(i, ref target, Family.도검, skill, c.move, c.move == 3);
             if (damage <= 0) return false;

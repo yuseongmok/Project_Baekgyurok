@@ -18,18 +18,24 @@ namespace Baekgyurok.Playground
             if(a==skill && b==spell)return;
             skill=a;spell=b;dirty=true;
         }
-        void Timer(int left,int seconds){
-            if(seconds<=0)return;
+        void Dim(int left){
             for(int y=12;y<37;y++)for(int x=left;x<left+25;x++){
                 int index=y*Width+x;
                 pixels[index]=Color32.Lerp(pixels[index],new Color32(11,8,21,255),.72f);
             }
+        }
+        void Timer(int left,int seconds){
+            if(seconds<=0)return;
+            Dim(left);
             int cursor=left+(seconds>=10?19:16);
             Number(seconds,ref cursor,19);
         }
         bool dirty=true;
         int viewer=-1,coins,merit;
         Vector2Int gangrim,ihyeon,fiend;
+        // 야시장 미니맵은 화면 픽셀 위치나 출현 상태가 바뀔 때만 다시 그림
+        readonly Vector2Int[] monsters = new Vector2Int[FestivalBattle.MaxEnemies];
+        int monsterCount, mapRoom, mapGate;
 
         internal VillagePlayerHud(){
             texture=new Texture2D(Width,Height,TextureFormat.RGBA32,false){
@@ -85,16 +91,21 @@ namespace Baekgyurok.Playground
             ihyeon=h;
             fiend=boss;
             System.Array.Copy(atlas,(16+(1-viewer)*Height)*Width,pixels,0,pixels.Length);
-            Meter(viewer,80,191,50,4);
-            Meter(1-viewer,53,121,81,2);
-            Timer(77,skill);
-            Timer(115,spell);
-            HealthText();
+            Team();
             int cursor=482;
             Number(coins,ref cursor,38);
             cursor=482;
             Number(merit,ref cursor,19);
             Marker(boss,2,7,new Color32(187,105,252,255));
+            Players(g,h);
+            texture.SetPixels32(pixels);
+            texture.Apply(false,false);
+        }
+
+
+        // 두 사자가 같은 자리에 모여도 강림과 이현의 표식을 구분
+        void Players(Vector2Int g, Vector2Int h)
+        {
             if(Abs(g.x-h.x)<4 && Abs(g.y-h.y)<5){
                 int mid=Clamp((g.x+h.x)/2,515,622);
                 g.x=mid+(g.x<h.x?-2:2);
@@ -102,9 +113,135 @@ namespace Baekgyurok.Playground
             }
             Marker(g,1,5,new Color32(255,206,41,255));
             Marker(h,1,5,new Color32(56,154,255,255));
-            texture.SetPixels32(pixels);
-            texture.Apply(false,false);
         }
+
+        // 마을과 전야제 양쪽에서 같은 초상 배치와 체력, 재사용 시간 표시
+        void Team()
+        {
+            Meter(viewer,80,191,50,4);
+            Meter(1-viewer,53,121,81,2);
+            Timer(77,skill);
+            Timer(115,spell);
+            HealthText();
+        }
+
+
+        // FestivalView.cs의 개인 시야와 무관하게 방 전체를 오른쪽 하단에 표시
+        internal void SampleFestival(int local, bool visible, FestivalMotion first, FestivalMotion second, FestivalBattle battle)
+        {
+            surface.enabled = visible;
+            if (!visible) return;
+            var a = first.combat.fighter;
+            var b = second.combat.fighter;
+            SetHealth(false, a.Health, a.MaxHealth);
+            SetHealth(true, b.Health, b.MaxHealth);
+            Cooldowns(local == 0 ? first.combat.drawCooldown : second.combat.drawCooldown, 0);
+            bool mapChanged = MarketMap(battle, first, second);
+            if (!dirty && viewer == local && !mapChanged) return;
+            if (dirty || viewer != local) MarketTeam(local);
+            texture.SetPixels32(pixels);
+            texture.Apply(false, false);
+        }
+
+
+        // 미니맵만 바뀐 경우에는 좌측 체력과 기술 칸을 재사용
+        void MarketTeam(int local)
+        {
+            dirty = false;
+            viewer = local;
+            for (int y = 0; y < Height; y++)
+            {
+                System.Array.Copy(atlas, (16 + (1 - viewer) * Height + y) * Width, pixels, y * Width, 212);
+                // 전야제의 두 사자는 현재 같은 환도 발도를 사용
+                if (viewer == 1 && y >= 12 && y < 37)
+                    System.Array.Copy(atlas, (16 + Height + y) * Width + 77, pixels, y * Width + 77, 25);
+            }
+            Team();
+            // 전야제에서 아직 장착하지 않은 요술 슬롯
+            Dim(115);
+        }
+
+
+        // 마을 HUD의 지도 안쪽 가로 110픽셀, 바닥선 바로 위가 높이 0
+        static Vector2Int MarketPoint(float x, float y) => new Vector2Int(
+            569 + Clamp(RoundToInt(x * 55 / FestivalMotion.Limit), -55, 55),
+            22 + Clamp(RoundToInt(y * 6), 0, 33));
+
+
+        // 미등장 증원과 사망한 적은 제외하고 전멸한 방에서만 귀문 표시
+        bool MarketMap(FestivalBattle battle, FestivalMotion first, FestivalMotion second)
+        {
+            var g = MarketPoint(first.x, first.y);
+            var h = MarketPoint(second.x, second.y);
+            int gate = battle.Remaining > 0 ? -1 : battle.OpenGate;
+            bool changed = mapRoom != battle.Number || gate != mapGate || g != gangrim || h != ihyeon;
+            int count = 0;
+            foreach (var enemy in battle.Enemies)
+            {
+                if (!enemy.isActiveAndEnabled || enemy.Defeated) continue;
+                var point = MarketPoint(enemy.MarketX, enemy.MarketHeight);
+                changed |= monsters[count] != point;
+                monsters[count++] = point;
+            }
+            if (!changed && count == monsterCount) return false;
+            mapRoom = battle.Number;
+            mapGate = gate;
+            monsterCount = count;
+            gangrim = g;
+            ihyeon = h;
+
+            // 기존 지도 테두리와 바닥선 복원 후 실제 발판 폭과 높이 반영
+            for (int y = 8; y < 68; y++)
+                System.Array.Copy(atlas, (16 + y) * Width + 504, pixels, y * Width + 504, 130);
+            Ledge(0, FestivalMotion.PlatformHeight);
+            foreach (var top in battle.Platforms) Ledge(top.x, top.y);
+            if (gate >= 0)
+            {
+                var positions = battle.GatePositions;
+                Portal(positions.x, gate == 1);
+                Portal(positions.y, gate == 2);
+            }
+            for (int i = 0; i < count; i++)
+            {
+                // 붉은 마름모로 살아 있는 요괴 표시
+                var point = monsters[i];
+                int center = (point.y + 4) * Width + point.x;
+                for (int y = -2; y <= 2; y++)
+                    for (int x = Abs(y) - 2; x <= 2 - Abs(y); x++)
+                        pixels[center + y * Width + x] = new Color32(255, 74, 78, 255);
+            }
+            Players(g, h);
+            return true;
+        }
+
+
+        // 좌판의 양 끝을 동일한 좌표계로 변환
+        void Ledge(float x, float y)
+        {
+            var left = MarketPoint(x - FestivalMotion.PlatformHalf, y);
+            var right = MarketPoint(x + FestivalMotion.PlatformHalf, y);
+            for (int i = left.x; i <= right.x; i++)
+                pixels[(left.y - 1) * Width + i] = new Color32(224, 179, 117, 255);
+        }
+
+
+        // 귀문은 금색 고리로 표시하고 두 사자가 함께 연 문의 중심만 청록색으로 채움
+        void Portal(float x, bool open)
+        {
+            // 고리의 맨 아래 픽셀을 두 사자의 발과 같은 높이에 맞춤
+            const int halfSize = 4;
+            var point = MarketPoint(x, 0);
+            int center = (point.y + halfSize) * Width + point.x;
+            for (int j = -halfSize; j <= halfSize; j++)
+                for (int i = -halfSize; i <= halfSize; i++)
+                {
+                    int radius = i * i + j * j;
+                    if (radius > 20) continue;
+                    pixels[center + j * Width + i] = radius >= 10 ? new Color32(255, 178, 68, 255) :
+                        open ? new Color32(98, 255, 225, 255) : new Color32(74, 29, 42, 255);
+                }
+        }
+
 
         // 동료와 기술, 지도 없이 한 명의 초상과 체력만 표시
         internal void SampleHealth(int local){

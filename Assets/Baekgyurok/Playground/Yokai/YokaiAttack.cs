@@ -52,6 +52,15 @@ namespace Baekgyurok.Playground
         }
 
 
+        // FestivalYokai.cs에서 수신한 호스트의 타격 범위만 표시하고 게스트의 명중 판정 생략
+        internal void RestoreView(YokaiMove move, float center, float radius)
+        {
+            Move = move;
+            Center = center;
+            Radius = radius;
+        }
+
+
         // 공격 자세와 동기화할 지상 이동량 (유닛)
         internal float Travel(float before, float time, float ahead)
         {

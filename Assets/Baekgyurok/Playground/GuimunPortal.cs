@@ -41,10 +41,15 @@ namespace Baekgyurok.Playground
             if(screen)Destroy(screen);
             if(output)Destroy(output);
         }
-        public void Advance(float a,float b,float dt){
+        // HallNetwork.cs의 권한 틱과 로컬 미리보기에서 공유하는 개폐 속도
+        internal static float Progress(float value,bool both,float dt) =>
+            MoveTowards(value,both?1:0,dt/(both?OpenSeconds:CloseSeconds));
+
+
+        public void Advance(float a,float b,float dt,float? synced=null){
             bool both=a>=1 && b>=1;
             bool wasOpen=IsOpen;
-            opening=MoveTowards(opening,both?1:0,dt/(both?OpenSeconds:CloseSeconds));
+            opening=synced ?? Progress(opening,both,dt);
             proximity=MoveTowards(proximity,Max(a,b),dt*2);
             time+=dt;step+=dt;
             pulse=!both?PulseSeconds:!wasOpen && IsOpen?0:pulse+dt;
@@ -469,7 +474,22 @@ namespace Baekgyurok.Playground
             }
         }
 
-        void Paint(bool upload=true){
+        // FestivalGates.cs의 동기화된 개방률과 지면 아래 픽셀 가림
+        internal void ShowMarket(float age, int ground, float progress)
+        {
+            PrepareSurface();
+            pulse = progress < 1 ? PulseSeconds : IsOpen ? pulse + Max(0, age - time) : 0;
+            opening = proximity = progress;
+            time = age;
+            Paint(false, true);
+            System.Array.Clear(pixels, 0, (Half + ground) * Size);
+            output.SetPixels32(pixels);
+            output.Apply(false, false);
+        }
+
+
+        // 본부에서는 배경에 그려진 문틀을 사용하고 야시장에서는 청동 테두리를 함께 표시
+        void Paint(bool upload=true, bool freestanding=false){
             System.Array.Clear(pixels,0,pixels.Length);
             float t=time,calm=1-proximity;
             float charge=SmoothStep(0,1,opening/.2f);
@@ -499,6 +519,12 @@ namespace Baekgyurok.Playground
                     }else if(r>63){
                         float glow=Clamp01((74-r)/11);
                         Dot(x,y,new Color32(255,68,37,(byte)(glow*glow*(74+25*Sin(3*t)+proximity*46))));
+                    }else if(freestanding){
+                        // 어두운 철제 띠와 사방의 금색 고정쇠
+                        bool clasp=Min(Abs(x),Abs(y))<5 || Abs(Abs(x)-Abs(y))<4;
+                        var metal=clasp?gold:r<57 || r>61?new Color32(183,104,46,255):
+                            new Color32(45,24,38,255);
+                        Dot(x,y,metal);
                     }
                 }
             }

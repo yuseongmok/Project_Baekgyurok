@@ -137,6 +137,9 @@ namespace Baekgyurok
             foreach (var player in players)
                 if (player == null || !Guid.TryParseExact(player.id, "N", out _) || !ids.Add(player.id)
                     || player.coins < 0 || !float.IsFinite(player.hallX) || !(player.stairs >= 0 && player.stairs <= 1)
+                    || player.marketRoom < 0 || !float.IsFinite(player.marketHealth) || player.marketHealth < 0
+                    || (player.marketRoom > 0 && player.marketHealth == 0)
+                    || !float.IsFinite(player.marketDrawCooldown) || player.marketDrawCooldown < 0
                     || player.equipment == null) return false;
             return true;
         }
@@ -158,6 +161,9 @@ namespace Baekgyurok
         // GDD-011·012 출격 상태
         public int coins;
         public float ultimateGauge;
+        // 전야제 방 입장 시의 개인 상태, 이전 저장 파일은 방 번호 0
+        public int marketRoom;
+        public float marketHealth, marketDrawCooldown;
         public bool initialBenefitsGranted;
         public List<SavedEquipment> equipment = new();
     }

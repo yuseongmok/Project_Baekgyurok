@@ -15,7 +15,7 @@ namespace Baekgyurok.Playground
     /// - VillagePlayerHud.cs에 현재 체력을 전달하여 강림의 체력 UI만 표시
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
-    public sealed class VillageGangrim : MonoBehaviour
+    public sealed partial class VillageGangrim : MonoBehaviour
     {
         // 훈련장과 공유하는 무장 동작과 대시 효과
 
@@ -93,8 +93,11 @@ namespace Baekgyurok.Playground
 
             training = new HwandoTraining(effects, new[] { body }, new[] { hwando }, floor,
                 drawCut: new[] { drawCut });
-            trail = new DashTrail(effects, body, dashSmoke, dashDust);
-            hud = new VillagePlayerHud();
+            if (!InFestival)
+            {
+                trail = new DashTrail(effects, body, dashSmoke, dashDust);
+                hud = new VillagePlayerHud();
+            }
             startX = transform.position.x;
             startFacing = body.flipX ? -1 : 1;
             Spawn();
@@ -162,6 +165,17 @@ namespace Baekgyurok.Playground
         // 무적이 아니면 요괴의 공격을 받아 체력을 줄이고 경직과 넉백 적용
         internal bool TakeHit(float attack, float percent, int push, bool inflictFear)
         {
+            // 공포는 부여한 타격 이후의 피해에만 반영
+            var effect = training.Database.ElementStatusTable[Element.독기];
+            float damage = DamageCalculator.Hit(attack, percent, motion.combat.fighter.Defense,
+                fear > 0 ? effect.DamageTakenPercent : 0);
+            return ReceiveDamage(damage, push, inflictFear ? effect.DurationSeconds : 0);
+        }
+
+
+        // 요괴 공격 및 폭죽의 확정 피해에 같은 회피와 경직 규칙 적용
+        internal bool ReceiveDamage(float damage, int push, float fearSeconds = 0)
+        {
             if (Down || grace > 0 || Evading) return false;
 
             // GDD-005 일반 공격의 경직 0.2초와 피격 후 무적 0.8초
@@ -170,15 +184,13 @@ namespace Baekgyurok.Playground
             training.Cancel(0);
             motion.combat = training.combat[0];
             ref var fighter = ref motion.combat.fighter;
-            // 공포는 부여한 타격 이후의 피해에만 반영
-            var effect = training.Database.ElementStatusTable[Element.독기];
-            fighter.TakeDamage(DamageCalculator.Hit(attack, percent, fighter.Defense,
-                fear > 0 ? effect.DamageTakenPercent : 0));
-            if (inflictFear) fear = effect.DurationSeconds;
+            fighter.TakeDamage(damage);
+            if (fearSeconds > 0) fear = fearSeconds;
             training.combat[0] = motion.combat;
 
             // 넉백 거리는 흑귀 전투와 같은 초기값
-            motion.x = Mathf.Clamp(motion.x + push * .38f, -TrainingPlayground.Limit, TrainingPlayground.Limit);
+            float limit = InFestival ? FestivalMotion.Limit : TrainingPlayground.Limit;
+            motion.x = Mathf.Clamp(motion.x + push * .38f, -limit, limit);
             if (!fighter.Down) return true;
 
             // 쓰러진 뒤에는 이동 처리가 멈추므로 바닥에 내려놓음
@@ -214,6 +226,7 @@ namespace Baekgyurok.Playground
         // 훈련장과 동일한 이동, 공격, 대시 처리
         private void Update()
         {
+            if (InFestival) return;
             int previousDash = motion.dashCount;
             float dt = Mathf.Min(Time.deltaTime, .05f);
             var input = ReadInput();
@@ -258,14 +271,14 @@ namespace Baekgyurok.Playground
             TrainingPlayground.AnimateMotion(animator, ref airPose, Idle, motion, motion.moving, motion.dashSample, speed);
             trail.Tick(dt, motion.dashSample >= 0, transform.position);
             training.Present(0);
-            training.Tint(0, BodyColor());
+            training.Tint(0, BodyColor(Down, grace));
         }
 
 
         // 전투불능과 피격 직후, 무적 점멸에 맞는 몸 색
-        private Color BodyColor()
+        private static Color BodyColor(bool down, float grace)
         {
-            if (Down) return new Color(.46f, .53f, .7f, .62f);
+            if (down) return new Color(.46f, .53f, .7f, .62f);
             if (grace > .68f) return new Color(1, .74f, .7f);
             return grace > 0 && Mathf.FloorToInt(grace * 12) % 2 == 1 ? new Color(1, 1, 1, .5f) : Color.white;
         }
@@ -276,6 +289,7 @@ namespace Baekgyurok.Playground
         {
             training.Sync();
             training.RenderTrails(Time.deltaTime);
+            if (InFestival) return;
 
             // 0번은 강림
             hud.SetHealth(false, motion.combat.fighter.Health, motion.combat.fighter.MaxHealth);
