@@ -21,6 +21,8 @@ namespace Baekgyurok.Playground
         [Networked] private float Opening { get; set; }
         // 씬 전환 요청 이후 추가 입력 차단
         [Networked] private NetworkBool Departing { get; set; }
+        // GDD-004 같은 스토리 진행에서 이미 클리어한 전야제 귀문 비활성
+        [Networked] private NetworkBool FestivalCleared { get; set; }
 
         // 프로필별 수련과 저장된 개인 게이지의 본부 스냅샷
         [Networked] public FighterState GangrimStats { get; set; }
@@ -49,6 +51,7 @@ namespace Baekgyurok.Playground
                 if (room && room.Host)
                 {
                     hostBuild = room.Campaign.current.Player(room.Files.Profile.Id);
+                    FestivalCleared = room.Campaign.current.cleared >= 1;
                     DestroyedCrates = room.Campaign.destroyedCrates;
                 }
                 // 훈련장 동행자만 무철 옆에서 복귀하고 이후 접속자는 저장 위치를 쓴다.
@@ -154,7 +157,7 @@ namespace Baekgyurok.Playground
             }
 
             // GDD-004 두 사람의 이번 틱 이동과 접속 상태를 모두 확인한 뒤 출격
-            bool together = Guest != PlayerRef.None && guestBuild != null &&
+            bool together = !FestivalCleared && Guest != PlayerRef.None && guestBuild != null &&
                 Gangrim.stairs >= 1 && Ihyeon.stairs >= 1;
             Opening = GuimunPortal.Progress(Opening, together, Runner.DeltaTime);
             if (depart && together && room.Campaign.region == 0 && room.Campaign.current.cleared == 0)
@@ -170,7 +173,7 @@ namespace Baekgyurok.Playground
 
         public override void Render()
         {
-            hall.ShowSession(Gangrim, Ihyeon, DestroyedCrates, Guest != PlayerRef.None, displayedGuest != Guest, Opening, Departing);
+            hall.ShowSession(Gangrim, Ihyeon, DestroyedCrates, Guest != PlayerRef.None, displayedGuest != Guest, Opening, Departing, FestivalCleared);
             displayedGuest = Guest;
         }
     }
@@ -192,9 +195,10 @@ namespace Baekgyurok.Playground
             return walkers[i];
         }
 
-        internal void ShowSession(Walker host, Walker guest, int crates, bool present, bool changed, float opening, bool departing)
+        internal void ShowSession(Walker host, Walker guest, int crates, bool present, bool changed, float opening, bool departing, bool cleared)
         {
             gateProgress = opening;
+            festivalCleared = cleared;
             if (departing) travelling = true;
             walkers[0] = host;
             walkers[1] = guest;

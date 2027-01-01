@@ -109,6 +109,20 @@ namespace Baekgyurok.Playground
         }
 
 
+        // 사자탈은 체력 전환 후의 원화와 호스트가 확정한 도약 및 경고 표시 사용
+        internal void ShowLion(SajatalState state)
+        {
+            if (state.second) body.sprite = profile.secondPhase;
+            if (state.act == LionAct.Leap)
+                body.transform.position += Vector3.up * (Mathf.Round(96 * Mathf.Sin(state.JumpProgress * Mathf.PI)) / 32);
+            if (state.act == LionAct.Guard) body.color *= new Color(1, .42f, .39f);
+            else if (state.act == LionAct.Stunned) body.color *= new Color(.56f, .81f, 1);
+            else if (state.act == LionAct.Change) body.color *= new Color(1, 1, 1, .55f + .4f * Mathf.Cos(state.age * 26));
+            else if (state.age < state.Warning)
+                body.color *= Color.Lerp(Color.white, new Color(1, .45f, .3f), state.age / state.Warning);
+        }
+
+
         // 전용 시트가 없는 동작만 기본 그림에 픽셀 단위 이동과 점멸 적용
         private void Pose(YokaiAct act, YokaiAttack attack, float time, int facing, ref Vector3 p, ref Color tint)
         {

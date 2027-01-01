@@ -32,6 +32,7 @@ namespace Baekgyurok.Playground
         private bool market;
         private float ArenaLimit => market ? FestivalMotion.Limit : TrainingPlayground.Limit;
         internal float MarketX => x;
+        internal int MarketFacing => facing;
         // 비두귀처럼 공중을 배회하는 요괴의 표시 높이
         internal float MarketHeight => transform.position.y - origin.y;
 

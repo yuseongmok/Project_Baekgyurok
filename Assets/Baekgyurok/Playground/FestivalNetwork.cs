@@ -14,14 +14,16 @@ namespace Baekgyurok.Playground
         // 강림과 이현의 독립된 위치 및 동작
         [Networked] private FestivalMotion Gangrim { get; set; }
         [Networked] private FestivalMotion Ihyeon { get; set; }
-        // 호스트가 확정한 개체별 표시 상태와 폭죽 점화 후 경과 시간
-        [Networked] private int Number { get; set; }
+        // 호스트가 확정한 방, 귀문과 개체별 표시 상태
+        [Networked] private FestivalRoute Route { get; set; }
         [Networked] private FestivalPassage Passage { get; set; }
         [Networked, Capacity(FestivalBattle.MaxEnemies)] private NetworkArray<FestivalEnemy> Enemies => default;
         [Networked, Capacity(FestivalBattle.MaxCrates)] private NetworkArray<float> Fuses => default;
         private FestivalBattle battle;
         // 호스트에서 재접속과 다른 동료의 신규 참가를 구분
         private string partnerId;
+        // 본부 로드 중 호스트의 중복 정산과 게스트 예측 차단
+        [Networked] private NetworkBool Returning { get; set; }
         // 화면 표시 전용 참조
         private FestivalView stage;
 
@@ -42,24 +44,28 @@ namespace Baekgyurok.Playground
             Ihyeon = battle.Spawn(1);
             // GDD-004 씬 로드 성공 후 첫 조작 전에 본부에서 확정한 빌드 보존
             var room = RoomSession.Current;
-            if (room && room.Host && room.Campaign.region == 0)
+            if (room && room.Host)
             {
-                room.Campaign.EnterRegion(1);
-                room.MarkChanged();
-                room.Flush();
+                // 이전 세 방짜리 슬롯도 원래 진입한 번호에서 이어서 진행
+                var campaign = room.Campaign;
+                if (campaign.region == 0) campaign.EnterRegion(1);
+                Route = campaign.festival.current == 0 ? FestivalRoute.Start(campaign.stage) : campaign.festival;
             }
-            Number = room && room.Host ? room.Campaign.stage : 1;
-            battle.Enter(Number);
+            else Route = FestivalRoute.Start();
+            battle.Enter(Route);
+            Passage = battle.Publish(Enemies, Fuses);
+            SaveProgress();
         }
 
 
-        // 새 방의 첫 조작 전에 호스트 슬롯에 두 사람의 입장 상태를 함께 기록
-        private void SaveEntrance()
+        // 입장과 클리어 모두 저장해 재접속으로 선택지가 달라지거나 적이 되살아나는 상황 방지
+        private void SaveProgress()
         {
             var room = RoomSession.Current;
             if (!room || !room.Host) return;
             var campaign = room.Campaign;
-            campaign.stage = Number;
+            campaign.stage = Route.number;
+            campaign.festival = Route;
             Record(campaign.current.Player(room.Files.Profile.Id), Gangrim);
             if (!string.IsNullOrEmpty(partnerId)) Record(campaign.current.Player(partnerId), Ihyeon);
             room.MarkChanged();
@@ -70,9 +76,11 @@ namespace Baekgyurok.Playground
         // 출격 원본은 그대로 두고 개인 ID에 연결된 현재 진행만 변경
         private void Record(PlayerBuild build, FestivalMotion state)
         {
-            build.marketRoom = Number;
+            build.marketRoom = Route.number;
             build.marketHealth = state.combat.fighter.Health;
             build.marketDrawCooldown = state.combat.drawCooldown;
+            build.marketSpellCooldown = state.spell.cooldown;
+            build.marketDown = state.combat.fighter.Down;
             build.ultimateGauge = state.combat.fighter.Gauge;
         }
 
@@ -94,8 +102,17 @@ namespace Baekgyurok.Playground
         // 호스트는 양쪽 이동을 확정하고 게스트는 자기 이동만 예측
         public override void FixedUpdateNetwork()
         {
+            if (Returning) return;
             // 복제 대상이 아닌 요괴 AI와 폭죽 명중 기록은 호스트의 진행 틱에서만 변경
             if (HasStateAuthority && !Runner.IsForward) return;
+            if (HasStateAuthority && battle.Finished)
+            {
+                // 두 플레이어가 같은 최종 상태를 받은 뒤에만 씬 전환
+                battle.Finish(Runner.DeltaTime);
+                Passage = battle.Publish(Enemies, Fuses);
+                if (battle.ReturnReady) Returning = TrainingRoute.ReturnFromFestival(Runner);
+                return;
+            }
             if (Partner == PlayerRef.None) return;
             if (HasStateAuthority && !Runner.IsPlayerValid(Partner))
             {
@@ -113,20 +130,44 @@ namespace Baekgyurok.Playground
                 // 양쪽의 명중과 피격이 반영된 최종 결과만 한 틱에 게시
                 var first = Gangrim;
                 var second = Ihyeon;
+                // 클리어한 방에서 구조한 동료가 이어하기 때 다시 쓰러지지 않도록 기록
+                bool wasDown = first.combat.fighter.Down || second.combat.fighter.Down;
                 battle.Step(ref first, ref second, host, guest, dt);
                 Gangrim = first;
                 Ihyeon = second;
                 Passage = battle.Publish(Enemies, Fuses);
-                if (Number != battle.Number)
+                if (battle.Finished)
                 {
-                    Number = battle.Number;
-                    SaveEntrance();
+                    Route = battle.Route;
+                    // 스토리 진입 직전 복원과 일반 모드 초기화는 기존 슬롯에서 처리
+                    var room = RoomSession.Current;
+                    if (room && room.Host && room.Campaign.region == 1)
+                    {
+                        if (battle.Route.Won)
+                        {
+                            room.Campaign.current.Player(room.Files.Profile.Id).ultimateGauge = first.combat.fighter.Gauge;
+                            room.Campaign.current.Player(partnerId).ultimateGauge = second.combat.fighter.Gauge;
+                        }
+                        room.Campaign.ReturnToHall(!battle.Failed);
+                        room.MarkChanged();
+                        room.Flush();
+                    }
+                    return;
+                }
+                // 상점 경유와 클리어는 진행 번호가 그대로인 상태 변화
+                bool nowDown = first.combat.fighter.Down || second.combat.fighter.Down;
+                if (Route.current != battle.Route.current || Route.cleared != battle.Route.cleared ||
+                    Route.Complete && wasDown != nowDown)
+                {
+                    Route = battle.Route;
+                    SaveProgress();
                 }
             }
-            else if (Partner == Runner.LocalPlayer && Passage.travel == 0)
+            else if (Partner == Runner.LocalPlayer && Route.current > 0 && Passage.travel == 0 &&
+                !Route.Won && !Passage.failed)
             {
                 Runner.TryGetInputForPlayer(Partner, out PlayerCommand guest);
-                Ihyeon = battle.Predict(Number, Ihyeon, guest, dt);
+                Ihyeon = battle.Predict(Route, Ihyeon, guest, dt, Passage.lion.Captive(1));
             }
         }
 
@@ -135,9 +176,9 @@ namespace Baekgyurok.Playground
         public override void Render()
         {
             bool paired = Partner != PlayerRef.None;
-            if (!HasStateAuthority && Number > 0)
+            if (!HasStateAuthority && Route.current > 0)
             {
-                battle.Enter(Number);
+                battle.Enter(Route);
                 if (paired) battle.Receive(Enemies, Fuses, Passage);
             }
             if (paired) battle.Display(!HasStateAuthority);

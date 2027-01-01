@@ -51,6 +51,8 @@ namespace Baekgyurok.Playground
         bool online,paired;
         int destroyedCrates;
         bool fromTraining, travelling;
+        // 호스트 슬롯의 전야제 완료 상태
+        bool festivalCleared;
         // 온라인은 호스트가 확정한 진행률만 표시
         float? gateProgress;
         internal bool FromTraining => fromTraining;
@@ -270,6 +272,7 @@ namespace Baekgyurok.Playground
                 caption.fontSize=Mathf.Max(9,Mathf.RoundToInt(9*scale));
                 float left=second>=0?(i==first?114:338):Mathf.Clamp((x-view.transform.position.x)*32+320-94,3,449);
                 string text=!gate?Facilities[i]:
+                    festivalCleared?"전야제   ·   집행 완료":
                     travelling?"전야제 진입 중":
                     portal && portal.IsOpen && (!online || paired) && walkers[0].stairs>=1 && walkers[1].stairs>=1?
                         (selected==0?"[F] 제1장 전야제 출격":online?"강림의 출격 대기 중":"[Tab] 강림으로 전환"):

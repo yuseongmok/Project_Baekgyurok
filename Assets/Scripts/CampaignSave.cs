@@ -33,6 +33,9 @@ namespace Baekgyurok
         // 본부는 0, 출격 후 지역과 방 번호는 1부터 시작
         public int region, stage;
 
+        // 전야제 진행 중인 방과 개방된 귀문, 소모한 방을 한 슬롯에 보관
+        public Playground.FestivalRoute festival;
+
 
         // 호스트가 선택한 새 슬롯에 스토리 시작 상태 구성
         internal static CampaignSave New(string playerId)
@@ -49,6 +52,7 @@ namespace Baekgyurok
             return version == 1 && owner == playerId && utcTicks > 0 && utcTicks <= DateTime.MaxValue.Ticks
                 && region >= 0 && stage >= 0 && current != null && current.Valid()
                 && (region == 0 ? stage == 0 : stage > 0 && entry != null && entry.Valid())
+                && (region != 1 || festival.Valid(stage))
                 && (string.IsNullOrEmpty(challengeId) || storyComplete && Guid.TryParseExact(challengeId, "N", out _));
         }
 
@@ -64,6 +68,7 @@ namespace Baekgyurok
             entry = JsonUtility.FromJson<RunState>(JsonUtility.ToJson(current));
             region = number;
             stage = 1;
+            festival = default;
         }
 
 
@@ -80,6 +85,7 @@ namespace Baekgyurok
 
             // 시도 단위 상태 해제
             region = stage = 0;
+            festival = default;
             entry = null;
         }
 
@@ -94,6 +100,7 @@ namespace Baekgyurok
             challengeId = Guid.NewGuid().ToString("N");
             current = new RunState();
             region = stage = 0;
+            festival = default;
             entry = null;
         }
     }
@@ -138,7 +145,8 @@ namespace Baekgyurok
                 if (player == null || !Guid.TryParseExact(player.id, "N", out _) || !ids.Add(player.id)
                     || player.coins < 0 || !float.IsFinite(player.hallX) || !(player.stairs >= 0 && player.stairs <= 1)
                     || player.marketRoom < 0 || !float.IsFinite(player.marketHealth) || player.marketHealth < 0
-                    || (player.marketRoom > 0 && player.marketHealth == 0)
+                    || (player.marketRoom > 0 && player.marketDown != (player.marketHealth == 0))
+                    || !float.IsFinite(player.marketSpellCooldown) || player.marketSpellCooldown < 0
                     || !float.IsFinite(player.marketDrawCooldown) || player.marketDrawCooldown < 0
                     || player.equipment == null) return false;
             return true;
@@ -164,6 +172,8 @@ namespace Baekgyurok
         // 전야제 방 입장 시의 개인 상태, 이전 저장 파일은 방 번호 0
         public int marketRoom;
         public float marketHealth, marketDrawCooldown;
+        public bool marketDown;
+        public float marketSpellCooldown;
         public bool initialBenefitsGranted;
         public List<SavedEquipment> equipment = new();
     }

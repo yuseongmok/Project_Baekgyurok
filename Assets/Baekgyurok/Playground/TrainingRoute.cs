@@ -78,6 +78,12 @@ namespace Baekgyurok.Playground
             return true;
         }
 
+        // 출격 종료 후 연무장 복귀 표시 없이 본부 씬으로 이동
+        internal static bool ReturnFromFestival(NetworkRunner runner) =>
+            EnterStoryScene(runner, SceneUtility.GetBuildIndexByScenePath(Hall), Hall,
+                "저승 본부 씬이 빌드 목록에 없습니다.", "저승 본부");
+
+
         internal static bool EnterFestival(NetworkRunner runner)
         {
             if (RoomSession.Current && (!runner || !runner.IsRunning)) return false;

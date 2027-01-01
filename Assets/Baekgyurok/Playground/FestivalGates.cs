@@ -9,6 +9,11 @@ namespace Baekgyurok.Playground
     internal struct FestivalPassage : INetworkStruct
     {
         internal float age, left, right;
+        // 현재 방의 사자탈 공격 예고 및 페이즈
+        internal SajatalState lion;
+        // 최종 결과가 양쪽에 복제되는 동안의 귀환 연출
+        internal NetworkBool failed;
+        internal float resultAge;
         // 이동 승인 후 경과 시간(초), 0이면 평상시
         internal float travel;
         // 완전히 검은 구간의 한가운데서 방 교체
@@ -37,17 +42,33 @@ namespace Baekgyurok.Playground
         private AudioClip rumble;
 
 
-        // GDD-004 두 사자가 같은 문 앞에 서 있을 때만 개방, 이전 틱부터 열린 문에서만 입력 허용
-        internal bool Step(ref FestivalPassage state, FestivalMotion first, FestivalMotion second, bool talk, float dt)
+        // 상점에서는 입장 즉시 열린 상태, 이어하기로 복원한 전투방에서는 출현 연출만 생략
+        internal static FestivalPassage Ready(bool shop, bool two) => new FestivalPassage
+        {
+            age = RiseSeconds,
+            left = shop ? 1 : 0,
+            right = shop && two ? 1 : 0
+        };
+
+
+        // GDD-004 두 사자가 같은 문에 집결한 뒤 강림이 확정한 방향 반환 (0 대기, 1 왼쪽, 2 오른쪽)
+        internal int Step(ref FestivalPassage state, FestivalMotion first, FestivalMotion second, bool talk,
+            bool two, bool shop, float dt)
         {
             state.age += dt;
+            // 상시 개방 중에도 두 사람 모두 바닥에서 같은 문 앞에 있어야 이동 가능
             bool ready = state.age >= RiseSeconds && !first.combat.fighter.Down && !second.combat.fighter.Down;
             bool atLeft = ready && Near(left, first) && Near(left, second);
-            bool atRight = ready && Near(right, first) && Near(right, second);
-            bool enter = talk && ((atLeft && state.left >= 1) || (atRight && state.right >= 1));
-            state.left = GuimunPortal.Progress(state.left, atLeft, dt);
-            state.right = GuimunPortal.Progress(state.right, atRight, dt);
-            return enter;
+            bool atRight = two && ready && Near(right, first) && Near(right, second);
+
+            // 전투방 귀문은 이전 틱까지 완전히 열린 경우에만 승인
+            int choice = atLeft && state.left >= 1 ? 1 : atRight && state.right >= 1 ? 2 : 0;
+            if (!shop)
+            {
+                state.left = GuimunPortal.Progress(state.left, atLeft, dt);
+                state.right = two ? GuimunPortal.Progress(state.right, atRight, dt) : 0;
+            }
+            return talk ? choice : 0;
         }
 
 
@@ -56,26 +77,30 @@ namespace Baekgyurok.Playground
             player.y == 0 && Mathf.Abs(player.x - gate.transform.position.x) <= Reach;
 
 
-        // 방마다 같은 문틀과 효과음 재사용
-        private void OnEnable()
-        {
-            frame = -1;
-            if (!rumble) rumble = CreateRumble();
-            GetComponent<AudioSource>().PlayOneShot(rumble);
-        }
-
-
         // 두 화면에서 동일한 출현 시각과 개방률로 본부 귀문 재생
-        internal void Display(FestivalPassage state)
+        internal void Display(FestivalPassage state, bool two)
         {
-            if (!gameObject.activeSelf) gameObject.SetActive(true);
+            // 입장 시 이미 열려 있는 문에는 지면 효과음 생략
+            if (!gameObject.activeSelf)
+            {
+                frame = -1;
+                right.gameObject.SetActive(two);
+                gameObject.SetActive(true);
+                if (state.age < RiseSeconds)
+                {
+                    if (!rumble) rumble = CreateRumble();
+                    GetComponent<AudioSource>().PlayOneShot(rumble);
+                }
+            }
+
+            // 화면 갱신은 초당 30회와 개방 완료 시점으로 제한
             int current = Mathf.FloorToInt(state.age * 30);
-            if (current == frame && left.IsOpen == (state.left >= 1) && right.IsOpen == (state.right >= 1)) return;
+            if (current == frame && left.IsOpen == (state.left >= 1) && (!two || right.IsOpen == (state.right >= 1))) return;
             frame = current;
             float progress = Mathf.SmoothStep(0, 1, state.age / RiseSeconds);
             int height = Mathf.RoundToInt(Mathf.Lerp(-64, Height, progress));
             Show(left, height, state.age, state.left);
-            Show(right, height, state.age, state.right);
+            if (two) Show(right, height, state.age, state.right);
         }
 
 

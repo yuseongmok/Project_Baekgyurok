@@ -68,6 +68,10 @@ namespace Baekgyurok.Playground
         public bool Defeated => combat.Defeated;
         public int MonsterId => combat.MonsterId;
         public event System.Action<YokaiActor> Died;
+#if UNITY_EDITOR
+        // FestivalRoomTest.cs에서 지정한 다음 한 번의 사자탈 등장에만 적용
+        internal bool TestSecondPhaseOnSpawn { private get; set; }
+#endif
 
 
         // GDD-013 실타래의 활성 범위에서만 이동 제한
@@ -92,7 +96,7 @@ namespace Baekgyurok.Playground
         }
 
 
-        // 보스와 잘못된 원본은 명중 자리 등록 전에 차단
+        // 잘못된 원본은 명중 자리 등록 전에 차단
         private void OnEnable()
         {
             data = CombatAssets.Load().Database;
@@ -127,6 +131,21 @@ namespace Baekgyurok.Playground
         private void Respawn()
         {
             combat = MonsterState.Create(data, profile.monsterId);
+            if (market) now = 0;
+            lion = default;
+            if (profile.monsterId == SajatalState.Id)
+            {
+                phaseHealth = combat.MaxHealth * data.MonsterTable[profile.monsterId].PhaseThresholdPercent.Value.Value / 100f;
+#if UNITY_EDITOR
+                // 첫 체력바와 외형 표시 전에 실제 전환 체력과 두 번째 장단 적용
+                if (TestSecondPhaseOnSpawn)
+                {
+                    TestSecondPhaseOnSpawn = false;
+                    combat.Health = phaseHealth;
+                    lion.second = true;
+                }
+#endif
+            }
             restarts = players.Length > 0 ? players[0].Restarts : 0;
             x = origin.x;
             facing = startFacing;
@@ -163,6 +182,11 @@ namespace Baekgyurok.Playground
         // 히트스톱과 제어 상태 동안 중단된 행동 시각 유지
         private void Step(float dt)
         {
+            if (MonsterId == SajatalState.Id && !Defeated)
+            {
+                StepLion(dt);
+                return;
+            }
             if (pause > 0)
             {
                 pause -= dt;
@@ -477,10 +501,12 @@ namespace Baekgyurok.Playground
         // 실제로 받은 피해만 위협도에 반영하고 사망 즉시 나머지 판정 종료
         private void ReceiveStrikes()
         {
+            if (lion.act == LionAct.Change) return;
             for (int i = 0; i < players.Length; i++)
             {
                 float health = combat.Health;
                 if (!players[i] || !players[i].Strike(slots[i], x, ref combat, out var weight, out float stop)) continue;
+                if (MonsterId == SajatalState.Id) LionDamage(health, false, i);
 
                 threat[i] += (health - combat.Health) / combat.MaxHealth;
                 int push = players[i].Facing;
@@ -492,7 +518,7 @@ namespace Baekgyurok.Playground
                 // GDD-006 등급별 경직과 넉백 감소율은 테스트값
                 bool heavy = weight >= HitWeight.Heavy;
                 float scale = rank == Rank.상급 ? (heavy ? .35f : 0) : rank == Rank.정예 && !heavy ? .5f : 1;
-                knock = push * (heavy ? .5f : .25f) * (rank == Rank.일반 ? 1 : rank == Rank.정예 ? .5f : .2f);
+                knock = rank == Rank.지역보스 ? 0 : push * (heavy ? .5f : .25f) * (rank == Rank.일반 ? 1 : rank == Rank.정예 ? .5f : .2f);
                 if (Defeated)
                 {
                     facing = -push;
@@ -501,6 +527,11 @@ namespace Baekgyurok.Playground
                 }
 
                 // 경직에 면역인 경우 진행 중인 기술과 방향을 그대로 유지
+                if (rank == Rank.지역보스)
+                {
+                    if (lion.act == LionAct.Change) return;
+                    continue;
+                }
                 stagger = YokaiView.HitSeconds * scale * profile.staggerScale;
                 if (stagger <= 0) continue;
 
@@ -518,6 +549,7 @@ namespace Baekgyurok.Playground
             if (act == YokaiAct.Death) return;
 
             combat.Health = 0;
+            if (MonsterId == SajatalState.Id) lion.act = LionAct.Rest;
             sword?.Interrupt();
             Enter(YokaiAct.Death);
             Died?.Invoke(this);
@@ -529,6 +561,7 @@ namespace Baekgyurok.Playground
         {
             view.Show(new Vector3(x, origin.y, origin.z), facing, act, attack, sword, clock, now,
                 combat, hurt, dealt, dt, powerTime > 0 || hasteTime > 0);
+            if (MonsterId == SajatalState.Id) view.ShowLion(lion);
         }
     }
 }

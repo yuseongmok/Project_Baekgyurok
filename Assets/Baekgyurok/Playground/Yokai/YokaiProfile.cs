@@ -18,6 +18,9 @@ namespace Baekgyurok.Playground
         // 단일 그림 또는 시트가 비어 있을 때 사용할 기본 자세
         [SerializeField] internal Sprite body;
 
+        // 사자탈 전용 두 번째 장단의 부서진 탈
+        [SerializeField] internal Sprite secondPhase;
+
         // 기본 모습과 별도로 제공하는 망자병의 환도 애니메이터
         [SerializeField] internal RuntimeAnimatorController swordController;
 
@@ -64,6 +67,18 @@ namespace Baekgyurok.Playground
         // 잘못된 등급이나 다른 종의 패턴을 활성화 전에 차단
         public Monster Resolve(GameDatabase data)
         {
+            // 사자탈의 연계와 구조 판정은 Sajatal.cs에서 직접 진행
+            if (monsterId == SajatalState.Id && body && secondPhase)
+            {
+                var boss = data.MonsterTable[monsterId];
+                if (boss.Rank != Rank.지역보스 || !boss.PhaseThresholdPercent.Value.HasValue)
+                    throw new System.InvalidOperationException("사자탈 페이즈 설정 확인 필요");
+                for (int id = 7027; id <= 7033; id++)
+                    if (data.MonsterAttackTable[id].MonsterId != monsterId)
+                        throw new System.InvalidOperationException($"사자탈 기술 확인 필요 {id}");
+                return boss;
+            }
+
             if (!data.MonsterTable.TryGet(monsterId, out var monster) ||
                 monster.Rank is not (Rank.일반 or Rank.정예 or Rank.상급) ||
                 !body || moves == null || moves.Length == 0)

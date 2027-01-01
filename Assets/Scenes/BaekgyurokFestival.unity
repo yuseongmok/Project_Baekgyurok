@@ -2398,6 +2398,8 @@ Transform:
   - {fileID: 2059898665}
   - {fileID: 1073204941}
   - {fileID: 1508196439}
+  - {fileID: 1888200112}
+  - {fileID: 1888200122}
   m_Father: {fileID: 1705583243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &842541424
@@ -4053,6 +4055,7 @@ MonoBehaviour:
   destination: {fileID: 118383298}
   inscription: {fileID: 1097718896}
   market: {fileID: 2800000, guid: 7a5e6fff5eec0cd4fbeb7b352c074186, type: 3}
+  testStartRoom: 1
 --- !u!114 &1705583242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4157,6 +4160,343 @@ MonoBehaviour:
     platforms:
     - {x: -6, y: 1.25}
     - {x: 5, y: 3.25}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 3
+    limit: 6
+    enemies:
+    - {fileID: 16510829}
+    - {fileID: 842541426}
+    - {fileID: 123483405}
+    - {fileID: 541505559}
+    - {fileID: 1073204940}
+    crates:
+    - {fileID: 1508196436}
+    platforms:
+    - {x: 5, y: 2}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 3
+    limit: 6
+    enemies:
+    - {fileID: 2042916502}
+    - {fileID: 1336966261}
+    - {fileID: 1214221748}
+    - {fileID: 2059898666}
+    - {fileID: 165574779}
+    crates:
+    - {fileID: 549234256}
+    platforms: []
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 4
+    limit: 6
+    enemies:
+    - {fileID: 2031067151}
+    - {fileID: 1112885145}
+    - {fileID: 438184866}
+    - {fileID: 252554310}
+    - {fileID: 1937215074}
+    - {fileID: 541505559}
+    - {fileID: 1651907774}
+    crates:
+    - {fileID: 1240942414}
+    - {fileID: 156638400}
+    platforms:
+    - {x: -6, y: 2}
+    - {x: 5, y: 1.25}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 4
+    limit: 6
+    enemies:
+    - {fileID: 16510829}
+    - {fileID: 842541426}
+    - {fileID: 1214221748}
+    - {fileID: 438235571}
+    - {fileID: 1937215074}
+    - {fileID: 1673975745}
+    - {fileID: 165574779}
+    - {fileID: 1372961394}
+    crates:
+    - {fileID: 549234256}
+    - {fileID: 339385189}
+    platforms:
+    - {x: -6, y: 1.25}
+    - {x: 5, y: 3.25}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 4
+    limit: 6
+    enemies:
+    - {fileID: 2042916502}
+    - {fileID: 1336966261}
+    - {fileID: 123483405}
+    - {fileID: 252554310}
+    - {fileID: 1170333399}
+    - {fileID: 541505559}
+    - {fileID: 1073204940}
+    crates:
+    - {fileID: 1508196436}
+    - {fileID: 156638400}
+    platforms:
+    - {x: 5, y: 2}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 3
+    limit: 6
+    enemies:
+    - {fileID: 16510829}
+    - {fileID: 1112885145}
+    - {fileID: 438184866}
+    - {fileID: 438235571}
+    - {fileID: 165574779}
+    crates:
+    - {fileID: 1508196436}
+    platforms: []
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 4
+    limit: 6
+    enemies:
+    - {fileID: 2031067151}
+    - {fileID: 842541426}
+    - {fileID: 1214221748}
+    - {fileID: 2059898666}
+    - {fileID: 1937215074}
+    - {fileID: 541505559}
+    - {fileID: 1651907774}
+    crates:
+    - {fileID: 1240942414}
+    - {fileID: 156638400}
+    platforms:
+    - {x: -6, y: 2}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 4
+    limit: 6
+    enemies:
+    - {fileID: 2042916502}
+    - {fileID: 1336966261}
+    - {fileID: 438184866}
+    - {fileID: 252554310}
+    - {fileID: 1112885145}
+    - {fileID: 1673975745}
+    - {fileID: 165574779}
+    - {fileID: 1372961394}
+    crates:
+    - {fileID: 549234256}
+    - {fileID: 339385189}
+    platforms:
+    - {x: -6, y: 1.25}
+    - {x: 5, y: 3.25}
+  - location: "\uC57C\uC2DC\uC7A5"
+    initial: 3
+    limit: 6
+    enemies:
+    - {fileID: 16510829}
+    - {fileID: 1170333399}
+    - {fileID: 123483405}
+    - {fileID: 252554310}
+    - {fileID: 1651907774}
+    crates:
+    - {fileID: 549234256}
+    platforms:
+    - {x: 5, y: 2}
+  - location: Kkokdugaksi
+    initial: 1
+    limit: 1
+    enemies:
+    - {fileID: 1888200113}
+    crates:
+    - {fileID: 549234256}
+    - {fileID: 339385189}
+    platforms: []
+  - location: Sajatal
+    initial: 1
+    limit: 1
+    enemies:
+    - {fileID: 1888200123}
+    crates: []
+    platforms: []
+--- !u!1001 &1888200111
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 837082376}
+    m_Modifications:
+    - target: {fileID: 531200657, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_Name
+      value: Kkokdugaksi
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200658, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.40625
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: profile
+      value:
+      objectReference: {fileID: 11400000, guid: 8d6553abaf99293b6d8b3c2447a27789, type: 2}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: players.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: 'players.Array.data[0]'
+      value:
+      objectReference: {fileID: 1367797919}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: 'players.Array.data[1]'
+      value:
+      objectReference: {fileID: 480384003}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+--- !u!4 &1888200112 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  m_PrefabInstance: {fileID: 1888200111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1888200113 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  m_PrefabInstance: {fileID: 1888200111}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c1e5a0b93d84f26a5d17e42c6b90f31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.YokaiActor
+--- !u!1001 &1888200121
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 837082376}
+    m_Modifications:
+    - target: {fileID: 531200657, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_Name
+      value: Sajatal
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200658, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.40625
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: profile
+      value:
+      objectReference: {fileID: 11400000, guid: f170417c6b7948a3b6932e89080be527, type: 2}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: players.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: 'players.Array.data[0]'
+      value:
+      objectReference: {fileID: 1367797919}
+    - target: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+      propertyPath: 'players.Array.data[1]'
+      value:
+      objectReference: {fileID: 480384003}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+--- !u!4 &1888200122 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 531200659, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  m_PrefabInstance: {fileID: 1888200121}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1888200123 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 531200661, guid: 9b5e8ce17254472db2a376d79d9938b3, type: 3}
+  m_PrefabInstance: {fileID: 1888200121}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c1e5a0b93d84f26a5d17e42c6b90f31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.YokaiActor
 --- !u!1 &1743020720
 GameObject:
   m_ObjectHideFlags: 0

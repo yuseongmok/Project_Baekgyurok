@@ -150,7 +150,8 @@ namespace Baekgyurok.Playground
             var b = second.combat.fighter;
             SetHealth(false, a.Health, a.MaxHealth);
             SetHealth(true, b.Health, b.MaxHealth);
-            Cooldowns(local == 0 ? first.combat.drawCooldown : second.combat.drawCooldown, 0);
+            Cooldowns(local == 0 ? first.combat.drawCooldown : second.combat.drawCooldown,
+                local == 0 ? first.spell.cooldown : second.spell.cooldown);
             bool mapChanged = MarketMap(battle, first, second);
             if (!dirty && viewer == local && !mapChanged) return;
             if (dirty || viewer != local) MarketTeam(local);
@@ -171,9 +172,8 @@ namespace Baekgyurok.Playground
                 if (viewer == 1 && y >= 12 && y < 37)
                     System.Array.Copy(atlas, (16 + Height + y) * Width + 77, pixels, y * Width + 77, 25);
             }
+            if (viewer == 1) ThunderIcon();
             Team();
-            // 전야제에서 아직 장착하지 않은 요술 슬롯
-            Dim(115);
         }
 
 
@@ -188,8 +188,8 @@ namespace Baekgyurok.Playground
         {
             var g = MarketPoint(first.x, first.y);
             var h = MarketPoint(second.x, second.y);
-            int gate = battle.Remaining > 0 ? -1 : battle.OpenGate;
-            bool changed = mapRoom != battle.Number || gate != mapGate || g != gangrim || h != ihyeon;
+            int gate = battle.Route.left == 0 ? -1 : battle.OpenGate;
+            bool changed = mapRoom != battle.Route.current || gate != mapGate || g != gangrim || h != ihyeon;
             int count = 0;
             foreach (var enemy in battle.Enemies)
             {
@@ -199,7 +199,7 @@ namespace Baekgyurok.Playground
                 monsters[count++] = point;
             }
             if (!changed && count == monsterCount) return false;
-            mapRoom = battle.Number;
+            mapRoom = battle.Route.current;
             mapGate = gate;
             monsterCount = count;
             gangrim = g;
@@ -213,8 +213,8 @@ namespace Baekgyurok.Playground
             if (gate >= 0)
             {
                 var positions = battle.GatePositions;
-                Portal(positions.x, gate == 1);
-                Portal(positions.y, gate == 2);
+                Portal(positions.x, (gate & 1) != 0);
+                if (battle.Route.Two) Portal(positions.y, (gate & 2) != 0);
             }
             for (int i = 0; i < count; i++)
             {

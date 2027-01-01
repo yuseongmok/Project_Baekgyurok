@@ -330,7 +330,8 @@ namespace Baekgyurok
         static string Describe(CampaignSave save)
         {
             // 본부와 진행 중인 지역 구분
-            string location = save.region > 0 ? $"{save.region}지역 {save.stage}방" :
+            string location = save.region == 1 && save.festival.current == Playground.FestivalRoute.Shop2
+                ? $"1지역 {save.stage}방 후 상점 2" : save.region > 0 ? $"{save.region}지역 {save.stage}방" :
                 save.current.cleared == 0 ? "저승 본부" : $"{save.current.cleared}지역 완료";
             return $"{location}    {new DateTime(save.utcTicks, DateTimeKind.Utc).ToLocalTime():yy.MM.dd HH:mm}";
         }

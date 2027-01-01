@@ -47,6 +47,16 @@ namespace Baekgyurok.Playground
         }
 
 
+        // 다른 방에서 같은 상자를 재사용할 때 이전 폭발의 표시 상태 제거
+        private void OnEnable()
+        {
+            lastBeat = -1;
+            body.enabled = true;
+            body.color = Color.white;
+            foreach (var dot in sparks) dot.enabled = false;
+        }
+
+
         // 짧은 잡음 감쇠로 타는 심지와 폭죽 파열음 합성
         private static AudioClip Noise(float seconds, bool burst)
         {

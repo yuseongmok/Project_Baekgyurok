@@ -7,7 +7,7 @@ namespace Baekgyurok.Playground
     /// FestivalNetwork.cs와 FestivalView.cs가 공유하는 GDD-013 전투방 진행
     /// 사자와 귀문은 재사용하고 적 편성, 발판과 폭죽만 방 단위로 교체
     /// </summary>
-    public sealed class FestivalBattle : MonoBehaviour
+    public sealed partial class FestivalBattle : MonoBehaviour
     {
         // GDD-013 일반 전투방 한 곳의 최대 복제 자리
         internal const int MaxEnemies = 12, MaxCrates = 4;
@@ -15,7 +15,7 @@ namespace Baekgyurok.Playground
         [System.Serializable]
         private sealed class Room
         {
-            // 두루마리에 방 번호와 함께 표시할 장소명
+            // 씬 편성을 식별하는 장소명
             public string location;
             // 배열 앞쪽부터 입장 시 배치하고 이후에는 동시 상한 내에서 증원
             [Min(1)] public int initial = 3, limit = 6;
@@ -35,32 +35,66 @@ namespace Baekgyurok.Playground
 
         [SerializeField] private VillageGangrim[] fighters;
         [SerializeField] private FestivalGates gates;
+        // FestivalRoute의 고유 전투방 ID 순서로 배치한 야시장 편성
         [SerializeField] private Room[] rooms;
+        // 두 상점은 같은 배경에서 전투용 오브젝트와 추가 발판만 제외
+        private readonly Room shop = new Room
+        {
+            initial = 0, enemies = System.Array.Empty<YokaiActor>(),
+            crates = System.Array.Empty<FestivalFireworks>(), platforms = System.Array.Empty<Vector2>()
+        };
         private readonly Fuse[] fuses = new Fuse[MaxCrates];
-        private Room Current => rooms[Number - 1];
-        internal int Number { get; private set; }
-        internal string Location => Current.location;
-        internal float Blackout => passage.Blackout;
+        private Room Current => Layout(Route);
+        internal FestivalRoute Route { get; private set; }
+        internal int Number => Route.number;
+        internal float Blackout => Finished ? Mathf.SmoothStep(0, 1, (passage.resultAge - .8f) / .4f) : passage.Blackout;
         internal bool Travelling => passage.travel > 0;
-        internal bool HasNext => Number < rooms.Length;
         internal int Remaining { get; private set; }
+        // GDD-004 두 사자가 함께 쓰러지면 귀문 선택보다 먼저 임무 실패
+        internal bool Failed => passage.failed;
+        internal bool Finished => Failed || Route.Won;
+        internal bool ReturnReady => passage.resultAge >= 1.2f;
         private FestivalPassage passage;
+        // 이동 승인부터 암전 중 방 교체까지 고정하는 귀문 목적지
+        private int destination;
+        // 방 단위로 복제하는 사자탈 상태
+        internal SajatalState Lion => passage.lion;
+        internal YokaiActor Boss => Route.current is FestivalRoute.Lion or FestivalRoute.Puppet ? Current.enemies[0] : null;
+
+
+        // 예측과 실제 전투에 같은 고유 방의 지형 적용
+        private Room Layout(FestivalRoute route) => route.Shop ? shop : rooms[route.current - 1];
 
 
         // 저장된 방 입장과 귀문 통과, 게스트의 스냅샷 수신에 동일한 배치 적용
-        internal void Enter(int number)
+        internal void Enter(FestivalRoute route)
         {
-            if (Number == number) return;
+            // 같은 방의 전멸과 귀문 개방은 이미 진행 중인 사망 연출 유지
+            if (Route.current == route.current)
+            {
+                Route = route;
+                return;
+            }
+            LoadRoom(route);
+        }
+
+
+        // 새 방 입장과 같은 방 재시험에 공통으로 사용하는 전투 상태 초기화
+        internal void LoadRoom(FestivalRoute route)
+        {
+            // 퇴장한 방의 공격 판정과 폭죽 해제
             if (Number != 0)
             {
                 foreach (var actor in Current.enemies) actor.gameObject.SetActive(false);
                 foreach (var crate in Current.crates) crate.gameObject.SetActive(false);
             }
             gates.gameObject.SetActive(false);
-            passage = default;
+            destination = 0;
+            passage = route.Complete ? FestivalGates.Ready(route.Shop, route.Two) : default;
             System.Array.Clear(fuses, 0, fuses.Length);
-            Number = number;
-            Remaining = Current.enemies.Length;
+            Route = route;
+            Remaining = route.Complete ? 0 : Current.enemies.Length;
+            if (route.Complete) return;
             foreach (var crate in Current.crates) crate.gameObject.SetActive(true);
         }
 
@@ -68,7 +102,9 @@ namespace Baekgyurok.Playground
         // 동료 연결이 끊기면 출현 시각은 유지하고 재집결 필요
         internal FestivalPassage CancelGathering()
         {
-            passage.left = passage.right = passage.travel = 0;
+            destination = 0;
+            if (!Route.Shop) passage.left = passage.right = 0;
+            passage.travel = 0;
             return passage;
         }
 
@@ -79,13 +115,18 @@ namespace Baekgyurok.Playground
 
 
         // 게스트는 예측하는 틱의 방 번호로 발판 판정
-        internal FestivalMotion Predict(int number, FestivalMotion state, PlayerCommand input, float dt) =>
-            fighters[1].MarketStep(state, input, dt, rooms[number - 1].platforms);
+        internal FestivalMotion Predict(FestivalRoute route, FestivalMotion state, PlayerCommand input, float dt, bool captive) =>
+            fighters[1].MarketStep(state, input, dt, Layout(route).platforms, captive);
 
 
         // 호스트와 로컬 미리보기 모두 강림의 이번 틱 F 입력만 사용
         internal void Step(ref FestivalMotion first, ref FestivalMotion second, PlayerCommand host, PlayerCommand guest, float dt)
         {
+            if (Finished)
+            {
+                Finish(dt);
+                return;
+            }
             // 귀문 이동 중에는 양쪽 입력과 전투 시계를 함께 정지
             if (Travelling)
             {
@@ -93,17 +134,74 @@ namespace Baekgyurok.Playground
                 return;
             }
 
-            first = fighters[0].MarketStep(first, host, dt, Current.platforms);
-            second = fighters[1].MarketStep(second, guest, dt, Current.platforms);
+            // 마을과 같은 구조 범위, A 유지 중 평타 및 요술과 중복 방지
+            bool rescueFirst = CanRescue(second, first, guest) && !Lion.Captive(1);
+            bool rescueSecond = CanRescue(first, second, host) && !Lion.Captive(0);
+            first = fighters[0].MarketStep(first, rescueSecond ? default : host, dt, Current.platforms, Lion.Captive(0));
+            second = fighters[1].MarketStep(second, rescueFirst ? default : guest, dt, Current.platforms, Lion.Captive(1));
+            // 마지막 처치 후에도 사망 애니메이션 시계만 계속 진행
             TickEnemies(first.x >= 0 || second.x >= 0 || Remaining < Current.enemies.Length, dt);
-            for (int i = 0; i < Current.crates.Length; i++) TickCrate(i, dt);
+            // 정리된 방을 다시 불러왔을 때 비활성 폭죽은 점화 금지
+            for (int i = 0; i < Current.crates.Length; i++)
+                if (Current.crates[i].gameObject.activeSelf) TickCrate(i, dt);
             first = fighters[0].Result(first);
             second = fighters[1].Result(second);
-            CountLiving();
+            TickSpell(ref first, ref second, dt);
+            TickSpell(ref second, ref first, dt);
+            if (Route.current == FestivalRoute.Lion) passage.lion = Boss.lion;
+            if (Route.current == FestivalRoute.Puppet)
+            {
+                first.snared = Boss.Snares(first.x, first.y);
+                second.snared = Boss.Snares(second.x, second.y);
+            }
+            Rescue(ref first, ref second, rescueSecond, dt);
+            Rescue(ref second, ref first, rescueFirst, dt);
+            if (first.combat.fighter.Down && second.combat.fighter.Down)
+            {
+                passage.failed = true;
+                return;
+            }
 
-            // 집결한 문에서 강림의 이동이 승인된 경우에만 암전 시작
-            if (Remaining == 0 && gates.Step(ref passage, first, second, host.Talk, dt) && HasNext)
-                AdvancePassage(ref first, ref second, dt);
+            // 증원까지 모두 처치한 첫 틱에만 방을 소비하고 두 목적지 확정
+            if (!Route.Complete)
+            {
+                CountLiving();
+                if (Remaining > 0) return;
+                Route = Route.Clear();
+            }
+
+            // 실제로 집결한 쪽의 목적지만 이동에 사용
+            if (Route.left == 0) return;
+            int choice = gates.Step(ref passage, first, second, host.Talk, Route.Two, Route.Shop, dt);
+            if (choice == 0) return;
+            destination = choice == 1 ? Route.left : Route.right;
+            AdvancePassage(ref first, ref second, dt);
+        }
+
+
+        // 최종 판정 뒤에는 사망과 귀환 연출만 재생
+        internal void Finish(float dt)
+        {
+            passage.resultAge += dt;
+            if (Route.Won && Boss.gameObject.activeSelf) Boss.MarketTick(dt);
+        }
+
+
+        // GDD-005 구조 도중 이동, 점프, 대시 또는 피격 시 중단
+        private static bool CanRescue(FestivalMotion helper, FestivalMotion fallen, PlayerCommand input) =>
+            fallen.combat.fighter.Down && !helper.combat.fighter.Down && input.HoldingAttack &&
+            !input.Dash && !input.Jump && input.Direction == 0 && !helper.Dashing &&
+            helper.combat.move < 0 && helper.stunned <= 0 && helper.y == 0 && Mathf.Abs(helper.x - fallen.x) < 1.45f;
+
+
+        // GDD-004 제한 시간 없이 3초 유지 후 최대 체력 30%와 2초 무적
+        private static void Rescue(ref FestivalMotion helper, ref FestivalMotion fallen, bool holding, float dt)
+        {
+            helper.rescue = holding && !helper.combat.fighter.Down && helper.stunned <= 0 ? helper.rescue + dt : 0;
+            if (helper.rescue + .00001f < FestivalMotion.RescueSeconds) return;
+            helper.rescue = 0;
+            fallen.combat.fighter.Health = fallen.combat.fighter.MaxHealth * .3f;
+            fallen.invincible = 2;
         }
 
 
@@ -114,7 +212,7 @@ namespace Baekgyurok.Playground
             float next = passage.travel + dt;
             if (passage.travel < FestivalPassage.SwapAt && next >= FestivalPassage.SwapAt)
             {
-                Enter(Number + 1);
+                Enter(Route.Move(destination));
                 first = first.AtEntrance(0);
                 second = second.AtEntrance(1);
                 for (int i = 0; i < Current.initial; i++) Current.enemies[i].gameObject.SetActive(true);
@@ -133,7 +231,7 @@ namespace Baekgyurok.Playground
                 var actor = enemies[i];
                 if (!actor.gameObject.activeSelf)
                 {
-                    if (alive >= Current.limit || (i >= Current.initial && !reinforce)) break;
+                    if (Route.Complete || alive >= Current.limit || (i >= Current.initial && !reinforce)) break;
                     actor.gameObject.SetActive(true);
                 }
                 actor.MarketTick(dt);
@@ -217,10 +315,12 @@ namespace Baekgyurok.Playground
                 if (frame.facing == 0) continue;
                 var actor = Current.enemies[i];
                 if (!actor.gameObject.activeSelf) actor.gameObject.SetActive(true);
+                if (Route.current == FestivalRoute.Lion) actor.lion = state.lion;
                 actor.Display(frame, true);
             }
             for (int i = 0; i < Current.crates.Length; i++) fuses[i].time = times[i];
-            CountLiving();
+            if (Route.Complete) Remaining = 0;
+            else CountLiving();
         }
 
 
@@ -230,15 +330,16 @@ namespace Baekgyurok.Playground
             if (!remote)
                 foreach (var actor in Current.enemies)
                     if (actor.gameObject.activeSelf) actor.Display(default, false);
-            for (int i = 0; i < Current.crates.Length; i++) Current.crates[i].Display(fuses[i].time);
-            if (Remaining == 0) gates.Display(passage);
+            for (int i = 0; i < Current.crates.Length; i++)
+                if (Current.crates[i].gameObject.activeSelf) Current.crates[i].Display(fuses[i].time);
+            if (Route.left != 0) gates.Display(passage, Route.Two);
         }
 
 
         // 미니맵은 현재 방의 실제 배치와 게스트가 받은 개방률을 사용
         internal System.ReadOnlySpan<YokaiActor> Enemies => Current.enemies;
         internal Vector2 GatePositions => gates.Positions;
-        internal int OpenGate => passage.left >= 1 ? 1 : passage.right >= 1 ? 2 : 0;
+        internal int OpenGate => (passage.left >= 1 ? 1 : 0) | (passage.right >= 1 ? 2 : 0);
         internal Vector2[] Platforms => Current.platforms;
 
 

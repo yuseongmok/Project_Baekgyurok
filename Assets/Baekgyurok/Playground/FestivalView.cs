@@ -6,7 +6,7 @@ namespace Baekgyurok.Playground
     /// <summary>
     /// FestivalNetwork.cs의 이동과 타이틀 표시, 직접 실행 시 FestivalMotion.cs의 두 키보드 배치 미리보기
     /// </summary>
-    public sealed class FestivalView : MonoBehaviour
+    public sealed partial class FestivalView : MonoBehaviour
     {
         // 야시장 레이어와 개인 카메라
         [SerializeField] private Camera lens;
@@ -29,9 +29,9 @@ namespace Baekgyurok.Playground
         [SerializeField] private UnityEngine.UI.Image scroll, blackout;
         [SerializeField] private UnityEngine.UI.Text chapter, destination;
         [SerializeField] private CanvasGroup inscription;
-        // 방 번호가 바뀐 뒤 전환이 끝나면 로컬에서 한 번만 표시
+        // 상점2는 직전 방과 진행 번호가 같으므로 실제 방 ID로 입장 구분
         private int announcedRoom;
-        private float announcedAt, scrollWidth;
+        private float announcedAt, scrollWidth, scrollY;
         private const float UnrollSeconds = .28f, CloseAt = 2.15f, CloseSeconds = .35f;
 
         // 타이틀과 대기 안내에 공유할 글꼴
@@ -41,6 +41,9 @@ namespace Baekgyurok.Playground
         private FestivalBattle battle;
         private VillagePlayerHud hud;
         private int shownRoom;
+        // 방마다 한 번 작성하는 좌우 목적지 안내
+        private int shownLeft, shownRight;
+        private string leftTitle, rightTitle;
         // 야시장 원본 좌판을 재사용하는 추가 발판
         [SerializeField] private Texture2D market;
         private Sprite platform, post;
@@ -53,6 +56,7 @@ namespace Baekgyurok.Playground
             font = Font.CreateDynamicFontFromOSFont(new[] { "Batang", "바탕", "Malgun Gothic", "AppleMyungjo", "Noto Serif CJK KR" }, 32);
             chapter.font = destination.font = font;
             scrollWidth = scroll.rectTransform.sizeDelta.x;
+            scrollY = scroll.rectTransform.anchoredPosition.y;
             hud = new VillagePlayerHud();
             room = RoomSession.Current;
             battle = GetComponent<FestivalBattle>();
@@ -73,8 +77,28 @@ namespace Baekgyurok.Playground
         private void Start()
         {
             if (online) return;
-            battle.Enter(1);
-            for (int i = 0; i < 2; i++) preview[i] = battle.Spawn(i);
+#if UNITY_EDITOR
+            if (gameObject.scene == launchScene)
+            {
+                StartPreview(TestRoute(testStartRoom));
+                return;
+            }
+#endif
+            StartPreview(FestivalRoute.Start());
+        }
+
+
+        // 같은 방을 다시 선택해도 이전 전투와 카메라, 두루마리 상태 초기화
+        private void StartPreview(FestivalRoute route)
+        {
+            battle.LoadRoom(route);
+            shownRoom = announcedRoom = 0;
+            for (int i = 0; i < preview.Length; i++)
+            {
+                trails[i].Clear();
+                poses[i] = null;
+                preview[i] = battle.Spawn(i);
+            }
         }
 
 
@@ -89,10 +113,19 @@ namespace Baekgyurok.Playground
                 return;
             }
 
+#if UNITY_EDITOR
+            // 전야제 씬에서 플레이를 시작한 경우에만 방 선택 중 전투와 귀환 대기
+            if (gameObject.scene == launchScene && SelectTestRoom(keys)) return;
+#endif
             // 직접 실행 시 본부와 동일한 두 조작 배치
             float dt = Mathf.Min(.05f, Time.deltaTime);
             if (keys != null && keys.tabKey.wasPressedThisFrame) selected = 1 - selected;
             battle.Step(ref preview[0], ref preview[1], ReadKeys(keys, selected == 0), ReadKeys(keys, selected == 1), dt);
+            if (battle.ReturnReady)
+            {
+                if (TrainingRoute.ReturnFromFestival(null)) enabled = false;
+                return;
+            }
             battle.Display(false);
             Show(preview[0], preview[1], true);
         }
@@ -111,6 +144,8 @@ namespace Baekgyurok.Playground
                 Climb = (main ? keys.downArrowKey : keys.kKey).isPressed ? -1 : 0,
                 Jump = jump.wasPressedThisFrame, Hold = jump.isPressed,
                 Attack = (main ? keys.aKey : keys.pKey).wasPressedThisFrame,
+                HoldingAttack = (main ? keys.aKey : keys.pKey).isPressed,
+                Spell = (main ? keys.dKey : keys.yKey).wasPressedThisFrame,
                 Talk = main && keys.fKey.wasPressedThisFrame,
                 Skill = (main ? keys.sKey : keys.oKey).wasPressedThisFrame,
                 Dash = (main ? keys.shiftKey : keys.uKey).wasPressedThisFrame
@@ -130,11 +165,19 @@ namespace Baekgyurok.Playground
 
             // 640 × 360 기준 시야와 양쪽 끝 제한
             float target = Mathf.Clamp(selected == 0 ? first.x : second.x, -10, 10);
-            if (shownRoom != battle.Number)
+            if (shownRoom != battle.Route.current)
             {
-                shownRoom = battle.Number;
+                shownRoom = battle.Route.current;
                 cameraX = target;
                 Layout();
+            }
+            // 클리어 후 처음 목적지가 정해질 때와 상점 입장 시에만 새 문구 준비
+            if (shownLeft != battle.Route.left || shownRight != battle.Route.right)
+            {
+                shownLeft = battle.Route.left;
+                shownRight = battle.Route.right;
+                leftTitle = FestivalRoute.Name(shownLeft);
+                rightTitle = FestivalRoute.Name(shownRight);
             }
             cameraX = Mathf.Lerp(cameraX, target, 1 - Mathf.Exp(-10 * Time.deltaTime));
             // 32 PPU 격자에 맞춘 카메라 위치
@@ -144,6 +187,7 @@ namespace Baekgyurok.Playground
             street.localPosition = Vector3.right * ((px - Mathf.Round(px * .72f)) / 32f);
             hud.FollowShake(Vector3.right * (px / 32f));
             hud.SampleFestival(selected, paired, first, second, battle);
+            ShowEffects(first, second);
             ShowEntrance();
             // 넓거나 좁은 화면의 여백 보정
             float aspect = Screen.width * 9f / (16 * Mathf.Max(1, Screen.height));
@@ -159,7 +203,7 @@ namespace Baekgyurok.Playground
             float alpha = paired ? battle.Blackout : 0;
             blackout.enabled = alpha > 0;
             if (blackout.enabled) blackout.color = new Color(0, 0, 0, alpha);
-            if (!paired || battle.Travelling || shownRoom == 0)
+            if (!paired || battle.Travelling || battle.Finished || shownRoom == 0)
             {
                 scroll.gameObject.SetActive(false);
                 return;
@@ -170,7 +214,10 @@ namespace Baekgyurok.Playground
             {
                 announcedRoom = shownRoom;
                 announcedAt = Time.time;
-                destination.text = $"1-{shownRoom}   {battle.Location}";
+                // 보스 체력과 공격 예고 아래에 방 이름 표시
+                scroll.rectTransform.anchoredPosition = new Vector2(0, battle.Boss ? scrollY - 142 : scrollY);
+                destination.text = shownRoom == FestivalRoute.Shop2 ? "경유   상점 2" :
+                    $"1-{battle.Number}   {FestivalRoute.Name(shownRoom)}";
                 scroll.gameObject.SetActive(true);
             }
             if (!scroll.gameObject.activeSelf) return;
@@ -257,10 +304,19 @@ namespace Baekgyurok.Playground
         }
 
 
-        // 네트워크 대기와 저장 오류만 별도 안내
+        // 귀문 목적지와 동료 대기, 저장 오류 안내
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || !room || (paired && !room.SaveFailed)) return;
+#if UNITY_EDITOR
+            // 방 선택 버튼은 화면 갱신 외의 마우스 이벤트도 수신
+            if (choosingRoom)
+            {
+                DrawRoomSelector();
+                return;
+            }
+#endif
+            if (Event.current.type != EventType.Repaint || (!paired && !room)) return;
+            if (paired && battle.Travelling) return;
             label ??= new GUIStyle { font = font, alignment = TextAnchor.MiddleCenter };
             // 다른 UI에 색상과 배율이 남지 않도록 원본 보관
             var previous = GUI.color;
@@ -272,9 +328,41 @@ namespace Baekgyurok.Playground
                 Fill(0, 0, 640, 360, new Color(.035f, .018f, .06f, .92f));
                 if (room) Text(180, 15, $"방 코드   {room.Code}     ·     동료 대기 중", Color.white);
             }
-            if (room.SaveFailed && !battle.Travelling) Text(82, 13, "저장 실패 · 재시도 중", Color.white);
+            else if (battle.Finished)
+            {
+                Text(180, 20, battle.Failed ? "임무 실패   ·   저승 본부 귀환" : "전야제   ·   집행 완료", Gold);
+            }
+            else if (shownLeft != 0)
+            {
+                // 두 문의 목적지를 화면 밖에서도 같은 좌우 순서로 안내
+                var positions = battle.GatePositions;
+                float x = 320 + (positions.x - lens.transform.position.x) * 32;
+                float y = 144;
+                GateTitle(Mathf.Clamp(x, 65, shownRight != 0 ? 445 : 575), y, leftTitle, (battle.OpenGate & 1) != 0);
+                if (shownRight != 0)
+                {
+                    float other = 320 + (positions.y - lens.transform.position.x) * 32;
+                    GateTitle(Mathf.Clamp(other, 195, 575), y, rightTitle, (battle.OpenGate & 2) != 0);
+                }
+            }
+            if (paired && !battle.Finished) BattleHints();
+            if (room && room.SaveFailed && !battle.Travelling) Text(82, 13, "저장 실패 · 재시도 중", Color.white);
             GUI.matrix = matrix;
             GUI.color = previous;
+        }
+
+
+        // 청동 테두리 위의 목적지 표식
+        private void GateTitle(float x, float y, string title, bool open)
+        {
+            // 열린 문은 미니맵과 같은 청록색으로 구분
+            Color ink = open ? new Color(.54f, 1, .91f) : new Color(1, .84f, .51f);
+            Fill(x - 60, y - 11, 120, 22, new Color(.075f, .034f, .09f, .94f));
+            Fill(x - 60, y + 10, 120, 1, ink);
+            GUI.color = Color.white;
+            label.fontSize = 13;
+            label.normal.textColor = ink;
+            GUI.Label(new Rect(x - 60, y - 11, 120, 22), title, label);
         }
 
 
@@ -300,6 +388,8 @@ namespace Baekgyurok.Playground
         private void OnDestroy()
         {
             hud?.Release();
+            foreach (var sprite in spellFrames)
+                if (sprite) Destroy(sprite);
             if (platform) Destroy(platform);
             if (post) Destroy(post);
             if (font) Destroy(font);

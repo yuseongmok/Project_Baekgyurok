@@ -19,7 +19,8 @@ namespace Baekgyurok.Playground
 
 
         // 야시장 폭죽과 요괴에 같은 환도 타격 구간과 발도 이동 경로 적용
-        internal bool BladeTouches(int i, TrainingPlayground.Motion before, TrainingPlayground.Motion now, float targetX)
+        internal bool BladeTouches(int i, TrainingPlayground.Motion before, TrainingPlayground.Motion now, float targetX,
+            float radius = 0)
         {
             // 바닥의 대상과 높이 비교
             ref var c = ref combat[i];
@@ -33,13 +34,13 @@ namespace Baekgyurok.Playground
                 // 발도는 이번 프레임에 지나간 경로 전체를 판정
                 float from = before.combat.move == DrawMove ? before.combat.clock : 0;
                 if (c.clock < drawEnds[2] || from >= drawEnds[5] ||
-                    (targetX - before.x) * now.facing < -.25f || ahead > 1.85f) return false;
+                    (targetX - before.x) * now.facing < -.25f - radius || ahead > 1.85f + radius) return false;
             }
             else
             {
                 // 2타만 한 프레임 먼저 닿는 기존 타격 구간
                 int key = c.frame - c.move * 8;
-                if (key < (c.move == 1 ? 3 : 4) || key > 4 || ahead < -.3f || ahead > 2.25f) return false;
+                if (key < (c.move == 1 ? 3 : 4) || key > 4 || ahead < -.3f - radius || ahead > 2.25f + radius) return false;
             }
 
             return true;

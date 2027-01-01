@@ -19,6 +19,8 @@ namespace Baekgyurok.Playground
         internal int facing, jumps;
         // 달리기 및 발판 접지 여부
         internal NetworkBool running, onPlatform;
+        // 꼭두각시의 실타래는 보행에만 적용
+        internal NetworkBool snared;
         // 대시 잔량과 행동 예약 시간
         private int charges;
         private float dash, refill, buffered, grace;
@@ -27,6 +29,10 @@ namespace Baekgyurok.Playground
         // 환도 공격과 개인별 피격 시간도 이동과 같은 틱에 복원
         internal HwandoTraining.Combat combat;
         internal float invincible, stunned, fear;
+        // GDD-004 동료 구조와 GDD-008 개인 요술
+        internal const float RescueSeconds = 3;
+        internal float rescue, spellBuffer;
+        internal SpellCast spell;
         internal bool CanDash => charges > 0 && dash <= 0;
         internal bool Dashing => dash > 0;
 
@@ -50,6 +56,7 @@ namespace Baekgyurok.Playground
             next.combat.drawCooldown = combat.drawCooldown;
             next.combat.windCooldown = combat.windCooldown;
             next.combat.flameCooldown = combat.flameCooldown;
+            next.spell.cooldown = spell.cooldown;
             return next;
         }
 
@@ -122,7 +129,7 @@ namespace Baekgyurok.Playground
             // 발판 경계를 넘기 전 가로 위치
             float oldX = x;
             // 기본 보행 속도에 사자 수련 배율만 적용
-            float speed = 5 * (combat.armed ? combat.fighter.MoveSpeedPercent / 100f : 1);
+            float speed = (snared ? 2.5f : 5) * (combat.armed ? combat.fighter.MoveSpeedPercent / 100f : 1);
             x = Mathf.Clamp(x + facing * 14 * burst * (1.55f - 1.1f * dashPhase) + direction * speed * time, -Limit, Limit);
             float surface = Surface(platforms, y);
             if (onPlatform && surface < y)

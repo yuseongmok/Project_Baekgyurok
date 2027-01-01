@@ -6,7 +6,7 @@ using Baekgyurok.Combat;
 namespace Baekgyurok.Playground
 {
     public enum SpellId { None, Vortex, Thunderstone }
-    public enum ResonanceId { None, FireVortex, StormBlades }
+    public enum ResonanceId { None, FireVortex, StormBlades, BladeVortex }
 
     // GDD-008/009. Distances in world units are playtest parameters.
     public readonly struct SpellRule
@@ -62,7 +62,8 @@ namespace Baekgyurok.Playground
         };
         static readonly ReactionRule[] reactions={
             new ReactionRule(SpellId.Vortex,Element.화염,ResonanceId.FireVortex,Element.화염,5,1.3f,10,80,400),
-            new ReactionRule(SpellId.Thunderstone,Element.검기,ResonanceId.StormBlades,Element.전기,0,1,0,180,0,6)
+            new ReactionRule(SpellId.Thunderstone,Element.검기,ResonanceId.StormBlades,Element.전기,0,1,0,180,0,6),
+            new ReactionRule(SpellId.Vortex,Element.검기,ResonanceId.BladeVortex,Element.검기,4,1,8,90,150,4)
         };
         public static SpellRule Rule(SpellId id)
         {
