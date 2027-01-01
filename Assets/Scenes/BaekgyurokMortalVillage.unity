@@ -4142,11 +4142,18 @@ MonoBehaviour:
   heukgwiAttack: 16
   partnerVolume: 0.55
   battleSounds:
+    thunder: {fileID: 8300000, guid: b2c3acb41a6333145ba27b3bdfca2ba2, type: 3}
+    wind: {fileID: 8300000, guid: 1638929c5d313944c88a63e077a978fe, type: 3}
     rake: {fileID: 8300000, guid: 48b94b50ca313db4a86330048ade45c6, type: 3}
     slamRise: {fileID: 8300000, guid: 90dc9ee12008eb54fb53335e8044c600, type: 3}
     slam: {fileID: 8300000, guid: eefc2124365838e43a0e47b6625af572, type: 3}
     clawWave: {fileID: 8300000, guid: 100a2de6e86c03d468779ed74420c107, type: 3}
     barrage: {fileID: 8300000, guid: 294f37ebe515a774a8d231d630c3e27a, type: 3}
+    passageTravel: {fileID: 8300000, guid: dab702790ff279946a3efe7917ecc006, type: 3}
+    summonsTyping: {fileID: 8300000, guid: d9c07b8f297ded4459642a2e59998bac, type: 3}
+    summonsBell: {fileID: 8300000, guid: 0337460a45c243f4a145451d13f620cf, type: 3}
+    passageOpen: {fileID: 8300000, guid: 217aec0598b23ef4ebe52f16fa29fdc3, type: 3}
+    march: {fileID: 8300000, guid: 04b16368fafebd34ab1f3cb7f2b3c7fa, type: 3}
     jump: {fileID: 8300000, guid: b350f557c392e51488a46ff64ead426c, type: 3}
     dash: {fileID: 8300000, guid: 0c390d86b121aaa4180a6027b062b3c4, type: 3}
     slash: {fileID: 8300000, guid: ddd07734a42bf79438312033b446544f, type: 3}

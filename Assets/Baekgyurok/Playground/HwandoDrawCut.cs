@@ -37,6 +37,7 @@ namespace Baekgyurok.Playground
             x=Mathf.Clamp(x+facing*(DrawOffset(c.clock)-DrawOffset(from))/32f,-limit,limit);
             // Sweep the full displacement and blade, even across a long tick.
             if(!sparring && y>.99f)return true;
+            if(villageBattle)Contact(i,start,x,facing,.25f,1.85f,false);
             for(int j=0;j<targets.Length;j++){
                 if(!sparring && Models[j].Defeated)continue;
                 if(Miss(i,j,y) || (c.hits & (1<<j))!=0 || (BladeTarget(j)-start)*facing<-.25f ||

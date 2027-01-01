@@ -71,7 +71,7 @@ namespace Baekgyurok.Playground
 
 
         // 현재 장비나 현재 몬스터 위치를 다시 읽지 않는다.
-        internal void ShowContact(int slot,HitCue hit,int move,float now)
+        internal void ShowContact(int slot,HitCue hit,int move,float now,float opacity)
         {
             var spark=targets[slot].spark;
             int frame=FloorToInt((now-hit.time)*30);
@@ -79,7 +79,7 @@ namespace Baekgyurok.Playground
             if(!spark.enabled)return;
             spark.sprite=contacts[slot*ContactMoves+move,frame];
             spark.flipX=hit.direction<0;
-            spark.color=new Color(1,1,1,frame<2?.86f:.72f);
+            spark.color=new Color(1,1,1,(frame<2?.86f:.72f)*opacity);
             spark.sortingOrder=slot==0?7:6;
             spark.transform.position=new Vector3(Round(hit.point.x*32)/32,Round(hit.point.y*32)/32,0);
         }

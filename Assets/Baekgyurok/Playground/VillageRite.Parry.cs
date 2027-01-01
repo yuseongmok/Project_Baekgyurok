@@ -227,7 +227,11 @@ namespace Baekgyurok.Playground
             cutLayer.transform.position=roaring?At(CutLeft+50,CutBottom-40):At(CutLeft,CutBottom);
             cutLayer.sortingOrder=age<0||roaring?-1:Max(6,sparks.sortingOrder+1);
             System.Array.Clear(cutPixels,0,cutPixels.Length);
-            if(roaring)RoarPressure(now-Cry);
+            if(roaring){
+                RoarPressure(now-Cry);
+                InkViolet(cutPixels);
+                Mist((now-Cry)/1.14f,356,292,245,103,.84f);
+            }
             else if(age<0)RushInk(now);
             else{
                 Vector3 point=impactInk.transform.position;

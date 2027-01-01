@@ -19,18 +19,29 @@ namespace Baekgyurok.Playground
         public int direction;
         public float time;
 
-        // 정지 시간, 최대 진동(px), 파편 수, 붉은 잔광 시간
+        // 정지 시간, 최대 진동(px), 파편 수, 피격 섬광 시간
         static readonly (float stop, int shake, int shards, float flash)[] Levels =
         {
-            (0,0,0,0), (0,0,3,.04f), (.035f,1,5,.07f), (.045f,1,7,.085f),
-            (.075f,2,10,.10f), (.08f,2,12,.11f), (.09f,3,14,.12f),
-            (.12f,3,17,.14f), (.20f,3,20,.16f)
+            (0,0,0,0), (0,0,3,.06f), (.035f,1,5,.05f), (.045f,1,7,.065f),
+            (.075f,2,10,.08f), (.08f,2,12,.09f), (.09f,3,14,.10f),
+            (.12f,3,17,.14f), (.20f,3,20,.14f)
         };
 
         public float Stop => Levels[(int)weight].stop;
         public int Shake => Levels[(int)weight].shake;
         public int Shards => Levels[(int)weight].shards;
         public float Flash => Levels[(int)weight].flash;
+
+        // Sample from the replicated hit time, without restarting on repeated snapshots.
+        public static float WhitePulse(HitWeight strength,float elapsed)
+        {
+            float duration=Levels[(int)strength].flash;
+            if(elapsed<0 || elapsed>=duration)return 0;
+            float peak=strength>=HitWeight.Resonance?1:strength==HitWeight.Pulse?.91f:.84f;
+            return peak*(1-SmoothStep(0,1,InverseLerp(.032f,duration,elapsed)));
+        }
+
+        public float WhiteAt(float now)=>WhitePulse(weight,now-time);
 
 
         public void Record(float now, Vector2 contact, int facing, Element ink, HitWeight strength)
@@ -94,7 +105,7 @@ namespace Baekgyurok.Playground
         }
 
 
-        internal Vector2 Render(int slot,HitCue hit,float now,bool weaponContact=false,float spread=1f)
+        internal Vector2 Render(int slot,HitCue hit,float now,bool weaponContact=false,float spread=1f,Color32[] overrideInk=null,float opacity=1f)
         {
             // 같은 스냅샷을 다시 그려도 입자가 재발사되지 않는다.
             int index=slot*Capacity, end=index+Capacity;
@@ -104,7 +115,7 @@ namespace Baekgyurok.Playground
             {
                 var center=hit.point*32;
                 int power=hit.Shake;
-                var ink=hit.element switch
+                var ink=overrideInk ?? (hit.element switch
                 {
                     Element.화염 => PixelFireTrail.fire,
                     Element.바람 => PixelWindTrail.windInks,
@@ -112,7 +123,7 @@ namespace Baekgyurok.Playground
                     Element.냉기 => PixelFrostSeal.ice,
                     Element.전기 => PixelVoltTrail.gold,
                     _ => PixelSwordTrail.steel
-                };
+                });
                 // 60Hz 기준 첫 두 표본에만 흰 중심을 둔다.
                 if(!weaponContact && age<2f/30 && power>0)
                 {
@@ -130,13 +141,21 @@ namespace Baekgyurok.Playground
                     var delta=new Vector2((.58f+Cos(angle))*hit.direction,Sin(angle))*reach;
                     delta.y+=(hit.element==Element.화염?12:-11)*u*u;
                     int tone=Clamp(4-(int)(u*4),1,ink.Length-1);
-                    if(hit.element==Element.검기 && j%6==5)tone=6;
+                    if(hit.element==Element.검기 && j%6==5)tone=Min(6,ink.Length-1);
                     Dot(index++,center+delta,u<.45f?2+power/2:1,1,ink[tone]);
                 }
                 // 짧은 충격 이후 감쇠하며 원점에 복귀한다.
                 if(power>0 && age<1f/30)kick=new Vector2(hit.direction*power,power>1?1:0);
                 else if(power>0 && age<2f/30)kick=Vector2.left*hit.direction;
             }
+            // Dot resets each visible sprite before the local camera tint is applied.
+            if (opacity < 1f)
+                for (int i=slot*Capacity; i<index; i++)
+                {
+                    var color=pool[i].color;
+                    color.a*=opacity;
+                    pool[i].color=color;
+                }
             while(index<end)
             {
                 if(pool[index].enabled)pool[index].enabled=false;

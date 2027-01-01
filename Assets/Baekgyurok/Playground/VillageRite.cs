@@ -113,7 +113,74 @@ namespace Baekgyurok.Playground
         float lightRadius, lightPower;
 
         SpriteRenderer blight;
-        Material villageShade;
+        Material villageShade, villageDepth;
+        SpriteRenderer restingBody, restingMat;
+
+        static Vector4 VillageGrade(string layer)
+        {
+            switch(layer)
+            {
+                case "Lane": return new Vector4(0,0,0,-1);
+                case "Cottage": return new Vector4(3,6,11,.89f);
+                case "ThatchedRoof": return new Vector4(9,11,23,.60f);
+                case "StoneWall": return new Vector4(6,9,16,.71f);
+                case "Persimmon": return new Vector4(8,12,28,.65f);
+                case "Moon": return new Vector4(8,14,27,.66f);
+                case "Hamlet": return new Vector4(10,12,24,.73f);
+                case "Ridges": return new Vector4(14,16,33,.56f);
+                case "Sky": return new Vector4(5,6,14,.85f);
+                default: return default;
+            }
+        }
+
+        static readonly int BreezeId=Shader.PropertyToID("_Breeze");
+        static readonly int LeafId=Shader.PropertyToID("_DriftLeaf");
+
+        // Sample the same village clock on both peers, including seeks and slow motion.
+        static float Wind(float t)=>.28f+.77f*Sin(t*1.64f)+.32f*Sin(t*2.77f+.8f)+.21f*Sin(t*4.1f);
+
+        static readonly int HouseLightId=Shader.PropertyToID("_HouseLight");
+
+        // The suspended lantern lags the gust. Paper screens diffuse the faster wick flicker.
+        Vector4 HouseLight(float now)
+        {
+            float t=Floor(now*24)/24;
+            float shift=Round(1.55f*(Wind(t-1.25f)-.28f)+.48f*Sin(t*2.2f));
+            float wick=.94f+.067f*Sin(t*6.3f)+.036f*Sin(t*9.7f+.6f)-.024f*Wind(t-1);
+            float paper=.049f*Sin(t*2.18f)+.025f*Sin(t*3.73f+.5f)+.012f*Sin(t*5.31f);
+            float lit=1-SmoothStep(0,1,InverseLerp(.16f,.32f,t-Rupture));
+            var light=new Vector4(shift,wick,paper,lit);
+            if(villageDepth)villageDepth.SetVector(HouseLightId,light);
+            if(villageShade)villageShade.SetVector(HouseLightId,light);
+            return light;
+        }
+
+        void SampleWind(float now)
+        {
+            if(!villageDepth || !villageShade)return;
+            float t=Floor(now*24)/24;
+            villageDepth.SetVector(BreezeId,new Vector4(Wind(t),Wind(t-.39f),Wind(t-.94f),Wind(t-1.52f)));
+
+            // Three irregularly spaced releases. A landed leaf skims along the road.
+            float cycle=Repeat(t+1,23);
+            int key=cycle<7?0:cycle<16?1:2;
+            float age=cycle-(key==0?0:key==1?7:16);
+            float duration=key==1?4.9f:3.85f;
+            if(age>duration+1.45f){
+                villageShade.SetVector(LeafId,Vector4.zero);
+                return;
+            }
+            float u=Clamp01(age/duration);
+            float roll=Max(0,age-duration);
+            float sway=Sin(age*4.4f+key);
+            float startX=key==0?186:key==1?224:130;
+            float startY=key==0?86:key==1?13:111;
+            float x=startX+u*(key==1?99:68)+Sin(u*PI)*sway*14+roll*16;
+            float y=Lerp(startY,287,u*(.68f+.32f*u))+Sin(u*PI)*Sin(age*8.8f)*3;
+            if(roll>0)y-=Max(0,1-roll*2)*Abs(Sin(roll*10))*4;
+            float alpha=SmoothStep(0,1,age*6)*(1-SmoothStep(0,1,(roll-.8f)/.65f));
+            villageShade.SetVector(LeafId,new Vector4(Round(x),Round(y),sway*(1-u*u),alpha));
+        }
 
         void PrepareReceivers(MortalVillage scene){
             reflected=new PixelStageLight();
@@ -126,17 +193,45 @@ namespace Baekgyurok.Playground
             reflected.Add(fiend,PixelStageLight.Surface.Shadow,At(320,294).y);
             var village=GameObject.Find("Joseon Village");
             if(!village)return;
+            var resting=GameObject.Find("Kim Shin - resting");
+            if(resting){
+                restingBody=resting.transform.Find("KimShinRest")?.GetComponent<SpriteRenderer>();
+                restingMat=resting.transform.Find("KimShinMat")?.GetComponent<SpriteRenderer>();
+                // Keep both on the porch, behind the same mist and blackout as the house.
+                if(restingMat)restingMat.sortingOrder=-8;
+                if(restingBody)restingBody.sortingOrder=-7;
+            }
             villageShade=new Material(Resources.Load<Shader>("VillageBlight"));
             blight=new GameObject("Village aftermath").AddComponent<SpriteRenderer>();
             blight.sprite=exposure;
             blight.sharedMaterial=villageShade;
             blight.sortingOrder=-6;
             blight.transform.position=Vector3.back*.08f;
+            villageDepth=new Material(Resources.Load<Shader>("VillageDepth"));
+            var props=new MaterialPropertyBlock();
+            if(restingMat){
+                restingMat.sharedMaterial=villageDepth;
+                props.SetFloat("_Porch",2);
+                restingMat.SetPropertyBlock(props);
+                props.Clear();
+            }
             foreach(var layer in village.GetComponentsInChildren<SpriteRenderer>()){
+                var grade=VillageGrade(layer.name);
+                if(grade.w!=0){
+                    layer.sharedMaterial=villageDepth;
+                    layer.GetPropertyBlock(props);
+                    props.SetVector("_Grade",grade);
+                    props.SetFloat("_EdictSky",layer.name=="Moon"?2:layer.name=="Sky"?1:0);
+                    props.SetFloat("_Porch",layer.name=="Cottage"?1:0);
+                    props.SetFloat("_Persimmon",layer.name=="Persimmon"?1:0);
+                    props.SetFloat("_RiverEdge",layer.name=="StoneWall"?1:layer.name=="Hamlet"?2:0);
+                    layer.SetPropertyBlock(props);
+                }
                 if(layer.name=="Cottage" || layer.name=="Hamlet" || layer.name=="Lane")
                     villageShade.SetTexture("_"+layer.name,layer.sprite.texture);
                 switch(layer.name){
-                    case "Lane": case "StoneWall": reflected.Add(layer,PixelStageLight.Surface.Stone);break;
+                    case "Lane": PrepareFooting(layer.sprite.texture); goto case "StoneWall";
+                    case "StoneWall": reflected.Add(layer,PixelStageLight.Surface.Stone);break;
                     case "Cottage": reflected.Add(layer,PixelStageLight.Surface.Timber);break;
                     case "ThatchedRoof": reflected.Add(layer,PixelStageLight.Surface.Roof);break;
                 }
@@ -174,6 +269,126 @@ namespace Baekgyurok.Playground
         static Sprite Frame(Texture2D atlas,int i)=>Sprite.Create(atlas,
             new Rect(i%12*128,atlas.height-(1+i/12)*84,128,84),new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
 
+        Material moonlitFiend;
+        readonly System.Collections.Generic.Dictionary<Sprite,Vector2> gaze=new System.Collections.Generic.Dictionary<Sprite,Vector2>();
+        static readonly int GazeId=Shader.PropertyToID("_Gaze");
+        static readonly int MoonId=Shader.PropertyToID("_Moon");
+        static readonly int ToneId=Shader.PropertyToID("_PoseTone");
+        readonly System.Collections.Generic.Dictionary<Sprite,Vector4> poseTones=new();
+        static readonly int DetailId=Shader.PropertyToID("_DetailGain");
+        readonly System.Collections.Generic.Dictionary<Sprite,Vector3> poseDetail=new();
+
+        // Measure within painted surfaces only. Transparent gaps and eyes are not texture.
+        struct SurfaceDetail
+        {
+            int samples, variation;
+            public float Mean => variation/(float)Max(1,samples);
+            public void Sample(Color32 c,Color32 adjacent)
+            {
+                if(adjacent.a<128 || adjacent.r>=210)return;
+                variation+=Min(36,Abs(c.g-adjacent.g));
+                samples++;
+            }
+        }
+
+        static float DetailGain(float reference,float current) =>
+            Clamp((reference-current)/(current+1f),-.36f,.32f);
+
+        void CacheGaze(Sprite[] poses)
+        {
+            Texture2D sheet=null;
+            Color32[] pixels=null;
+            foreach(var pose in poses)
+            {
+                if(sheet!=pose.texture){
+                    sheet=pose.texture;
+                    pixels=sheet.GetPixels32();
+                }
+                var r=pose.rect;
+                int count=0,x=0,y=0;
+                int area=0,cool=0,lit=0,green=0;
+                SurfaceDetail dark=default,skin=default,tips=default;
+                for(int v=0;v<(int)r.height;v++)
+                for(int u=0;u<(int)r.width;u++)
+                {
+                    int index=((int)r.y+v)*sheet.width+(int)r.x+u;
+                    var c=pixels[index];
+                    if(c.a<128)continue;
+                    if(c.r<210){
+                        // E palette: separate painted moonlight and pale skin from the red cues.
+                        area++;
+                        green+=c.g;
+                        if(c.b-c.r>=28)cool++;
+                        else if(c.r>=136)lit++;
+                        Color32 left=u>0?pixels[index-1]:default;
+                        Color32 right=u+1<r.width?pixels[index+1]:default;
+                        Color32 below=v>0?pixels[index-sheet.width]:default;
+                        Color32 above=v+1<r.height?pixels[index+sheet.width]:default;
+                        bool thin=(left.a+right.a+below.a+above.a)<=510;
+                        ref SurfaceDetail surface=ref (c.g<48 ? ref dark : ref skin);
+                        ref SurfaceDetail detail=ref (thin ? ref tips : ref surface);
+                        detail.Sample(c,left);
+                        detail.Sample(c,right);
+                        detail.Sample(c,below);
+                        detail.Sample(c,above);
+                        continue;
+                    }
+                    if(c.b>100 || c.g>150)continue;
+                    count++;x+=u;y+=v;
+                }
+                if(count>0)gaze[pose]=new Vector2(x/(float)count,y/(float)count)-pose.pivot;
+                if(area>0){
+                    // Limit the compensation so a turn into shadow still reads as a turn.
+                    float exposure=Clamp((49f-green/(float)area)*.024f,-.09f,.07f);
+                    float sheen=InverseLerp(.006f,.032f,cool/(float)area);
+                    float highlight=InverseLerp(.003f,.022f,lit/(float)area);
+                    poseTones[pose]=new Vector4(exposure,sheen,highlight,0);
+                    poseDetail[pose]=new Vector3(dark.Mean,skin.Mean,tips.Mean);
+                }
+            }
+        }
+
+        void PrepareMoonlight()
+        {
+            var shader=Resources.Load<Shader>("HeukgwiMoonlight");
+            if(!shader || !shader.isSupported)return;
+            CacheGaze(heukgwi);
+            CacheGaze(roar);
+            CacheGaze(breathFrames);
+            CacheGaze(recoilFrames);
+            CacheGaze(attackFrames);
+            CacheGaze(collapse);
+            for(int i=0;i<attackFrames.Length;i++)
+                if(attackEyes[i]!=Vector2Int.zero)gaze[attackFrames[i]]=attackEyes[i];
+            moonlitFiend=new Material(shader);
+            moonlitFiend.SetTexture("_ArcSheet",Resources.Load<Texture2D>("SpellDischarge"));
+            fiend.sharedMaterial=moonlitFiend;
+        }
+
+        void LightFiend(float now,float strength)
+        {
+            if(!moonlitFiend || !fiend.enabled)return;
+            moonlitFiend.SetFloat("_HitWhite",0);
+            var pose=fiend.sprite;
+            poseTones.TryGetValue(pose,out var tone);
+            moonlitFiend.SetVector(ToneId,tone);
+            if(poseDetail.TryGetValue(heukgwi[46],out var idle) && poseDetail.TryGetValue(pose,out var detail))
+                moonlitFiend.SetVector(DetailId,new Vector4(DetailGain(idle.x,detail.x),
+                    DetailGain(idle.y,detail.y),DetailGain(idle.z,detail.z),0));
+            else moonlitFiend.SetVector(DetailId,Vector4.zero);
+            bool visible=gaze.TryGetValue(pose,out var eye);
+            var r=pose.rect;
+            var origin=r.position+pose.pivot;
+            moonlitFiend.SetVector("_Cell",new Vector4(r.xMin,r.yMin,r.xMax,r.yMax));
+            float facing=fiend.flipX?-1:1;
+            // Moon centre in the 640 x 360 village plate. Convert to sprite-local light.
+            Vector2 pos=(Vector2)fiend.transform.position*32+new Vector2(eye.x*facing,eye.y);
+            Vector2 light=(new Vector2(-83,121)-pos).normalized;
+            moonlitFiend.SetVector(MoonId,new Vector4(light.x*facing,Max(.25f,light.y),strength,
+                .91f+.09f*Sin(now*3.4f)));
+            moonlitFiend.SetVector(GazeId,new Vector4(origin.x+eye.x,origin.y+eye.y,visible?1:0,origin.y));
+        }
+
         void Awake(){
             lens=GetComponent<Camera>();
             BuildImpactFrames();
@@ -197,16 +412,16 @@ namespace Baekgyurok.Playground
             for(int i=0;i<entry.Length;i++)entry[i]=Frame(entrySheet,i);
             var lockSheet=Resources.Load<Texture2D>("VillageBind");
             for(int i=0;i<lockFrames.Length;i++)lockFrames[i]=Frame(lockSheet,i);
-            var ghost=Resources.Load<Texture2D>("VillageHeukgwi");
+            var ghost=Resources.Load<Texture2D>("HeukgwiE/VillageHeukgwi");
             // 두 줄의 전신 원화를 원본 픽셀 크기 그대로 읽는다.
-            var recoilSheet=Resources.Load<Texture2D>("VillageRecoil");
+            var recoilSheet=Resources.Load<Texture2D>("HeukgwiE/VillageRecoil");
             for(int i=0;i<recoilFrames.Length;i++)
             {
                 var cell=new Rect((i%3)*176,(1-i/3)*112,176,112);
                 recoilFrames[i]=Sprite.Create(recoilSheet,cell,new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
                 recoilFrames[i].name="HeukgwiRecoil"+i;
             }
-            var breathSheet=Resources.Load<Texture2D>("VillageBreath");
+            var breathSheet=Resources.Load<Texture2D>("HeukgwiE/VillageBreath");
             for(int i=0;i<breathFrames.Length;i++)
             {
                 var cell=new Rect(i%3*176,(1-i/3)*112,176,112);
@@ -214,7 +429,7 @@ namespace Baekgyurok.Playground
                 breathFrames[i].name="HeukgwiBreath"+i;
             }
             LoadClaws();
-            var howl=Resources.Load<Texture2D>("VillageRoar");
+            var howl=Resources.Load<Texture2D>("HeukgwiE/VillageRoar");
             for(int i=0;i<roar.Length;i++)
                 roar[i]=Sprite.Create(howl,new Rect(i*176,0,176,144),new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
             for(int i=0;i<heukgwi.Length;i++)
@@ -222,6 +437,7 @@ namespace Baekgyurok.Playground
                     new Vector2(.5f,0),32,0,SpriteMeshType.FullRect);
             shade.transform.localScale=new Vector3(1.45f,1,1);
             fiend.sprite=heukgwi[46];
+            PrepareMoonlight();
             for(int i=3;i<=9;i+=2)CacheMask(entry[i]);
             foreach(int key in new[]{0,GuardKey(CounterHit,lockKeys)}){
                 CacheMask(lockFrames[key]);
@@ -242,12 +458,15 @@ namespace Baekgyurok.Playground
         }
 
         void OnDestroy(){
+            if(moonlitFiend)Destroy(moonlitFiend);
+            ReleaseFooting();
             ReleaseParry();
             ReleaseSoul();
             bossGauge?.Release();
             playerHud?.Release();
             if(blight)Destroy(blight.gameObject);
             if(villageShade)Destroy(villageShade);
+            if(villageDepth)Destroy(villageDepth);
             if(impactInk)Destroy(impactInk.gameObject);
             foreach(var key in impactKeys)if(key)Destroy(key);
             if(impactSheet)Destroy(impactSheet);
@@ -450,6 +669,8 @@ namespace Baekgyurok.Playground
             SampleActors(scene,now,t);
             float howl=now-Cry;
             BossIntroComplete=bossGauge.Sample(howl);
+            if(!BossIntroComplete || !scene.battle || !scene.battle.Fighting)
+                ShowFooting(scene.reapers[0].body,scene.reapers[1].body,now);
             var room=RoomSession.Current;
             if(!BossIntroComplete || !scene.battle || !scene.battle.Fighting) playerHud.Sample(scene,howl,room ? room.Host ? 0 : 1 : previewIhyeon ? 1 : 0);
             float pressure=SmoothStep(0,1,InverseLerp(-.24f,0,howl))*
@@ -497,6 +718,14 @@ namespace Baekgyurok.Playground
             SampleParry(scene,now);
             portal.SampleDebris(now-Rupture,At(360,289).y);
             if(reflected==null)PrepareReceivers(scene);
+            float night=SmoothStep(0,1,InverseLerp(Rupture+.16f,Rupture+.56f,now));
+            var shade=Color.Lerp(Color.white,new Color(.31f,.28f,.39f,1),night);
+            var house=HouseLight(now);
+            float bounce=(house.z*.44f+(house.y-.94f)*.14f)*house.w;
+            shade+=new Color(bounce,bounce*.66f,bounce*.32f,0);
+            if(restingBody)restingBody.color=shade;
+            if(restingMat)restingMat.color=shade;
+            SampleWind(now-(scene.battle?scene.battle.EdictWindPause:0));
             if(villageShade)villageShade.SetFloat("_Age",Floor((now-Rupture)*24)/24);
             if(villageShade)villageShade.SetFloat("_Sweep",now-RepelCue);
             reflected.Sample(lightPoint,lightTint,lightRadius,lightPower);
@@ -738,6 +967,7 @@ namespace Baekgyurok.Playground
                 fiend.sprite=roar[roarPose[GuardKey(howlAge,roarKeys)]];
             fiend.transform.position=At(Round(x),Round(y));
             fiend.color=Color.white;
+            LightFiend(now,1-.7f*Clamp01(lightPower));
             shade.transform.position=At(Round(x),292);
             shade.color=new Color(1,1,1,.86f*InverseLerp(265,289,y));
             if(sparks.enabled){

@@ -39,7 +39,8 @@ namespace Baekgyurok.Playground
                     if(!f.motion.TryGetValue(src.name,out index))index=40;
                     f.cache[src]=index;
                 }
-                var armed=f.Sheet(combat[i])[index];
+                var armed=villageBattle && i==1 && combat[i].spear && index>=40 && index<47
+                    ? villageSpearWatch[0] : f.Sheet(combat[i])[index];
                 f.overlay.sprite=armed;
                 f.overlay.enabled=f.actor.forceRenderingOff=true;
             }
@@ -261,6 +262,7 @@ namespace Baekgyurok.Playground
             ReleaseContacts();
             foreach(var sprite in bursts)if(sprite)Object.Destroy(sprite);
             Object.Destroy(burstSheet);
+            foreach(var pose in villageSpearWatch)if(pose)Object.Destroy(pose);
             foreach(var f in fighters){
                 f.volt?.Dispose();f.frost?.Dispose();f.venom?.Dispose();
                 f.steel.Dispose();
@@ -572,6 +574,8 @@ namespace Baekgyurok.Playground
             // collision window and hit stop on the actual crossing frame.
             int firstContact=f.spear || f.club || f.move==0 || f.move==2?4:3;
             if(key<firstContact || key>4)return;
+            if(villageBattle && y<=2.1f && (f.spear || f.hwando))
+                Contact(i,x,x,facing,.3f,f.spear?spearReach[f.move]:2.25f,f.spear);
             for(int j=0;j<targets.Length;j++){
                 if(!sparring && Models[j].Defeated)continue;
                 ref var target=ref impacts[j];

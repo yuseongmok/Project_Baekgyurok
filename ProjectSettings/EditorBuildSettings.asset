@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BaekgyurokFestival.unity
     guid: 2643917a1700b0742bbd53335b6d65e9
+  - enabled: 1
+    path: Assets/Scenes/BaekgyurokYamaCourt.unity
+    guid: ed6c96d5b8c0b254e954c94171660417
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

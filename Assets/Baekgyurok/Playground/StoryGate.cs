@@ -28,6 +28,12 @@ namespace Baekgyurok.Playground
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) room.Leave();
             if (!prepared || !Object || !Object.IsValid || announced) return;
             announced = true;
+            // 호스트와 참가자 모두 현세 씬을 보유해야 대련 뒤 같은 씬으로 이동할 수 있다.
+            if (TrainingRoute.VillageIndex < 0)
+            {
+                room.EndPrologue(TrainingRoute.MissingVillage);
+                return;
+            }
             if (!HasStateAuthority) RPC_Ready(false);
         }
 

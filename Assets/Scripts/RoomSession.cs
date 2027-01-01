@@ -12,7 +12,7 @@ namespace Baekgyurok
     public struct PlayerCommand : INetworkInput
     {
         public int Direction, Climb;
-        public NetworkBool Talk, Cancel;
+        public NetworkBool Talk, Cancel, PrimaryClick;
         public NetworkBool Jump, Hold, Dash, Attack, Drop, Reset, Skill, Spell, HoldingAttack;
         // 연무장 모형 전환 요청
         public NetworkBool ChangeModel, SkipLesson;
@@ -212,6 +212,7 @@ namespace Baekgyurok
             pending.Hold = keys.spaceKey.isPressed;
             pending.HoldingAttack = keys.aKey.isPressed;
             if (keys.dKey.wasPressedThisFrame) pending.Spell = true;
+            if (Mouse.current!=null && Mouse.current.leftButton.wasPressedThisFrame) pending.PrimaryClick=true;
             pending.SkipLesson = Host && keys.backspaceKey.isPressed;
             if (keys.spaceKey.wasPressedThisFrame) pending.Jump = true;
             if (keys.shiftKey.wasPressedThisFrame) pending.Dash = true;
@@ -228,6 +229,7 @@ namespace Baekgyurok
         void SendInput(NetworkRunner source, NetworkInput input)
         {
             input.Set(pending);
+            pending.PrimaryClick=false;
             pending.ChangeModel = false;
             pending.Talk = pending.Cancel = false;
             pending.Jump = pending.Dash = pending.Attack = pending.Skill = pending.Spell = pending.Drop = pending.Reset = false;

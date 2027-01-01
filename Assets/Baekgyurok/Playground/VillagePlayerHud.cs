@@ -12,7 +12,21 @@ namespace Baekgyurok.Playground
         readonly SpriteRenderer surface;
         readonly Texture2D texture;
         readonly int[] hp={100,100},capacity={100,100};
+        readonly Color32[] thunderIcon=Resources.Load<Texture2D>("SpellIcon").GetPixels32();
         int skill, spell;
+
+        void ThunderIcon()
+        {
+            for(int y=0;y<20;y++)
+            for(int x=0;x<20;x++)
+            {
+                int ix=(14+y)*Width+117+x;
+                if(x<7 && y<6)continue; // D key
+                Color32 c=thunderIcon[y*20+x];
+                pixels[ix]=Color.Lerp(new Color32(15,12,23,255),c,c.a/255f);
+                pixels[ix].a=255;
+            }
+        }
         internal void Cooldowns(float s,float d){
             int a=CeilToInt(s),b=CeilToInt(d);
             if(a==skill && b==spell)return;
@@ -91,6 +105,7 @@ namespace Baekgyurok.Playground
             ihyeon=h;
             fiend=boss;
             System.Array.Copy(atlas,(16+(1-viewer)*Height)*Width,pixels,0,pixels.Length);
+            if(viewer==1)ThunderIcon();
             Team();
             int cursor=482;
             Number(coins,ref cursor,38);

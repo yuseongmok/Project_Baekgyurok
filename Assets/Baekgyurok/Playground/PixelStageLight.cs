@@ -22,6 +22,24 @@ namespace Baekgyurok.Playground
         static readonly int Tint = Shader.PropertyToID("_StageTint");
         static readonly int Shape = Shader.PropertyToID("_StageShape");
         static readonly int Bounds = Shader.PropertyToID("_StageBounds");
+        static readonly int Passage = Shader.PropertyToID("_PassageDepth");
+        static readonly int Portal = Shader.PropertyToID("_PassageImage");
+
+        // Apply only to the travellers selected after this frame's light pass.
+        public void CrossPassage(SpriteRenderer actor, Texture portal, float depth)
+        {
+            if (depth <= 0) return;
+            foreach (var receiver in receivers)
+            {
+                if (receiver.source != actor || receiver.surface != Surface.Actor || !receiver.overlay.enabled) continue;
+                receiver.overlay.GetPropertyBlock(props);
+                props.SetTexture(Portal, portal);
+                props.SetFloat(Passage, depth);
+                receiver.overlay.SetPropertyBlock(props);
+                props.Clear();
+                break;
+            }
+        }
 
         public PixelStageLight()
         {
@@ -45,6 +63,7 @@ namespace Baekgyurok.Playground
 
         public void Sample(Vector2 point, Color tint, float radius, float power)
         {
+            props.Clear();
             foreach (var receiver in receivers)
             {
                 var src = receiver.source;
@@ -55,6 +74,7 @@ namespace Baekgyurok.Playground
 
                 Sprite sprite = src.sprite;
                 dst.sprite = sprite;
+                if (receiver.surface == Surface.Actor) dst.sortingOrder = src.sortingOrder;
                 // The shader mirrors local vertices and edge samples together.
                 Vector3 origin = src.transform.position;
                 float slope = 0;

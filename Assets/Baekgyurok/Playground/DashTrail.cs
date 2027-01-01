@@ -66,7 +66,7 @@ namespace Baekgyurok.Playground
             if(grounded)Emit(position,dust,null,.31f);
         }
 
-        public void Tick(float dt,bool bursting,Vector3 position)
+        public void Tick(float dt,bool bursting,Vector3 position,float opacity=1f)
         {
             while(bursting && (position.x-lastX)*facing>=Spacing){
                 lastX+=Spacing*facing;
@@ -80,8 +80,8 @@ namespace Baekgyurok.Playground
                 if(t>=1){r.enabled=false;continue;}
                 bool echo=p.sequence==null;
                 if(!echo)r.sprite=p.sequence[(int)(t*p.sequence.Length)];
-                r.color=echo ? new Color(.15f,.09f,.21f,.78f*(1-t))
-                             : new Color(1,1,1,1-t*t);
+                r.color=echo ? new Color(.15f,.09f,.21f,.78f*(1-t)*opacity)
+                             : new Color(1,1,1,(1-t*t)*opacity);
                 int drift=p.sequence==smoke ? 9 : 0;
                 r.transform.position=p.origin+new Vector3(-p.facing*Mathf.Round(drift*t),Mathf.Round(drift*t*t),0)/32;
                 p.age+=dt;

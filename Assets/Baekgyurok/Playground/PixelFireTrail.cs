@@ -25,11 +25,112 @@ namespace Baekgyurok.Playground
             new(81,25),new(81,26),new(68,26),new(65,22),new(47,29),new(43,30)
         };
 
+        internal static Vector2Int RushTip(int frame)=>rushTips[frame];
+
         public PixelFireTrail(Transform root,string name):base(root,name+" fire",name+" embers",192){
             paint=Dot;
         }
 
+        // Only widen the outer coil toward the tail.
+        const float RushFanWidth=1.5f;
+        readonly MeshRenderer[] drill=new MeshRenderer[4];
+        readonly MaterialPropertyBlock inkBlock=new MaterialPropertyBlock();
+        Material jet;
+        readonly SpriteRenderer[] wakes=new SpriteRenderer[6];
+        readonly Sprite[] flames=new Sprite[72];
+        Material smoke;
+        void Wake(SpriteRenderer actor,HwandoTraining.Combat c,bool active){
+            if(!active){foreach(var w in wakes)if(w)w.enabled=false;return;}
+            if(!smoke){
+                smoke=new Material(Resources.Load<Shader>("RushSmokeInk"));
+                var sheet=Resources.Load<Texture2D>("RushSmoke");
+                for(int n=0;n<72;n++)
+                    flames[n]=Sprite.Create(sheet,new Rect(n%9*104,(7-n/9)*112,104,112),new Vector2(.5f,15f/112),32,0,SpriteMeshType.FullRect);
+                for(int n=0;n<wakes.Length;n++){
+                    var w=wakes[n]=new GameObject("Wake").AddComponent<SpriteRenderer>();
+                    w.transform.SetParent(layer.transform.parent,false);w.sharedMaterial=smoke;
+                }
+            }
+            float time=c.clock;
+            int sign=actor.flipX?-1:1;
+            var tip=RushTip(c.frame);
+            for(int n=0;n<wakes.Length;n++){
+                var w=wakes[n];
+                bool core=n==0;
+                float born=core?.105f:.158f+.036f*(n-1);
+                float u=InverseLerp(born,born+(core?.30f:.25f),time);
+                w.enabled=u>0 && u<1;
+                if(!w.enabled)continue;
+                float fade=SmoothStep(0,1,u*6)*(1-SmoothStep(0,1,InverseLerp(.45f,1,u)));
+                float gap=Clamp01((time-.16f)/.2f);
+                float start=Clamp01((born-.16f)/.2f);
+                float dx=core?tip.x-3:9-HwandoTraining.FlameDistance*(gap*(2-gap)-start*(2-start))-u*14;
+                float y=core?tip.y:16+n%2*9+u*u*26;
+                w.gameObject.layer=actor.gameObject.layer;
+                w.sortingLayerID=actor.sortingLayerID;
+                w.sortingOrder=actor.sortingOrder-2;
+                w.transform.SetPositionAndRotation(actor.transform.position+new Vector3(sign*Round(dx),Round(y),0)/32,Quaternion.Euler(0,0,sign*(core?90:102+28*u)));
+                w.transform.localScale=new Vector3((core?.55f:.66f)*(.62f+.38f*fade),core?1.25f:1.4f-.95f*u,1);
+                w.color=new Color(1,1,1,fade*layer.color.a*.56f);
+                w.sprite=flames[(FloorToInt(time*49)+n*13)%72];
+            }
+        }
+        void ShowDrill(SpriteRenderer actor,HwandoTraining.Combat c,bool active){
+            if(!active){foreach(var part in drill)if(part)part.enabled=false;return;}
+            if(!jet){
+                jet=new Material(Resources.Load<Shader>("SealBrush")){mainTexture=Resources.Load<Texture2D>("SealJet")};
+                var mesh=Resources.Load<Mesh>("SealHelix");
+                for(int j=0;j<4;j++){
+                    var node=new GameObject("Rush fire");
+                    node.transform.SetParent(layer.transform.parent,false);
+                    node.AddComponent<MeshFilter>().sharedMesh=mesh;
+                    var m=drill[j]=node.AddComponent<MeshRenderer>();
+                    m.sharedMaterial=jet;
+                    m.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                    m.receiveShadows=false;
+                }
+            }
+            var tip=RushTip(c.frame);
+            int sign=actor.flipX?-1:1;
+            float time=c.clock;
+            float drive=SmoothStep(0,1,InverseLerp(.105f,.195f,time));
+            float power=SmoothStep(0,1,InverseLerp(.115f,.20f,time))*(1-SmoothStep(0,1,InverseLerp(.32f,.44f,time)));
+            for(int j=0;j<4;j++){
+                var m=drill[j];
+                bool rear=j%2==0,inner=j>=2;
+                float radius=(inner?.097f:.28f)*power;
+                float length=(inner?.65f:1.45f)*(.33f+.67f*drive);
+                m.enabled=power>0;
+                m.gameObject.layer=actor.gameObject.layer;
+                m.sortingLayerID=actor.sortingLayerID;
+                // Only the short spearhead coil crosses the actor layer.
+                m.sortingOrder=actor.sortingOrder+(inner && !rear?1:rear?-3:-2);
+                var pos=actor.transform.position+new Vector3(sign*(tip.x-12*drive),tip.y,0)/32;
+                var spin=Quaternion.Euler(0,0,90*sign)*Quaternion.Euler(0,time*(inner?480:1048)+(inner?120:0),0);
+                m.transform.SetPositionAndRotation(pos,spin);
+                m.transform.localScale=new Vector3(radius,length,radius)/32;
+                inkBlock.SetFloat("_Rush",inner?1f:RushFanWidth);
+                inkBlock.SetFloat("_Grip",tip.x-12*drive);
+                inkBlock.SetFloat("_TailFade",InverseLerp(.29f,.44f,time));
+                inkBlock.SetFloat("_Side",rear?1:-1);
+                inkBlock.SetFloat("_Frame",Floor(Repeat(time*42+j/2*14,36)));
+                inkBlock.SetFloat("_Alpha",layer.color.a*power*(inner?.53f:(rear?.74f:1f)));
+                m.SetPropertyBlock(inkBlock);
+            }
+        }
+
+        public new void Dispose(){
+            foreach(var w in wakes)if(w)Object.Destroy(w.gameObject);
+            foreach(var part in drill)if(part)Object.Destroy(part.gameObject);
+            foreach(var frame in flames)if(frame)Object.Destroy(frame);
+            if(smoke)Object.Destroy(smoke);
+            if(jet)Object.Destroy(jet);
+            base.Dispose();
+        }
+
         public void Clear(){
+            foreach(var w in wakes)if(w)w.enabled=false;
+            foreach(var part in drill)if(part)part.enabled=false;
             if(!emitting && !hasTrail && !layer.enabled && sparks.particleCount==0)return;
             sparks.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             layer.enabled=emitting=hasTrail=false;
@@ -57,6 +158,9 @@ namespace Baekgyurok.Playground
             if(!enabled){Clear();return;}
             int key=rush?c.frame%12:c.frame%8;
             bool active=c.spear && c.move>=0 && (rush?key>=1 && key<=8:key>=3 && key<=5);
+            bool casting=rush && c.spear && c.move>=0;
+            ShowDrill(actor,c,casting && c.clock<.44f);
+            Wake(actor,c,casting);
             if(!active && !hasTrail && !emitting)return;
             int facing=actor.flipX?-1:1;
             int x=RoundToInt(actor.transform.position.x*32),y=RoundToInt(actor.transform.position.y*32);
@@ -96,21 +200,12 @@ namespace Baekgyurok.Playground
                 hasTrail=true;
             }
             if(active){
-                var tip=rush?rushTips[c.frame]:tips[c.move*3+key-3];
+                var tip=rush?RushTip(c.frame):tips[c.move*3+key-3];
                 int tx=tip.x,ty=tip.y;
                 bool drive=rush && key>=3 && key<=7;
                 if(drive){
-                    float power=Clamp01(Min((c.clock-.13f)*14,(.405f-c.clock)*12));
-                    FlameDrill(paint,tick,power,tx+20,ty);
                     Glow(tx-8,ty,33,fire[2],key==3?164:98);
                     Glow(tx+12,ty,16,fire[3],132);
-                    // Break the launch flare into short, swept-back streaks.
-                    for(int j=0;j<9;j++){
-                        int h=(j*13+tick*7)%39-19;
-                        int head=tx-12-(tick*17+j*29)%89;
-                        for(int d=0;d<14-j;d++)
-                            Dot(head-d,ty+h+d/7,d<3?4:2);
-                    }
                     int samples=Clamp(Abs(x-lastX)/5+1,1,12);
                     for(int j=0;j<samples;j++){
                         float t=j/(float)samples;
@@ -119,10 +214,8 @@ namespace Baekgyurok.Playground
                         Shed((RoundToInt(Lerp(lastX,x,t))-x)*dir-9+seed%7-3,
                             RoundToInt(Lerp(lastY,y,t))-y+height,3+seed%7,5+seed%8);
                     }
-                    for(int j=0;j<4;j++)
-                        Tongue(paint,9,6+j*8,37+(tick*13+j*21)%47,5,7+(tick+j)%9,tick+j);
-                }else{
-                    int size=rush?key==2?7:4:key==4?c.move==2?10:7:key==3?4:2;
+                }else if(!rush){
+                    int size=key==4?c.move==2?10:7:key==3?4:2;
                     size=RoundToInt(size*effectSize);
                     Tongue(paint,tx+2,ty,size*5,size,4,tick);
                     for(int d=0;d<size;d++){
@@ -132,8 +225,8 @@ namespace Baekgyurok.Playground
                     for(int sign=-1;sign<=1;sign+=2)
                         Tongue(paint,tx-3,ty+sign*3,size*4,size*.46f,sign*(size+tick%4)+3,tick+sign);
                 }
-                if(!drive){
-                    bool peak=key==4 || rush && key==2;
+                if(!rush){
+                    bool peak=key==4;
                     Glow(tx,ty,peak?19:11,fire[2],peak?135:72);
                     if(peak)for(int sign=-1;sign<=1;sign+=2){
                         int length=RoundToInt((c.move==2?39:28)*effectSize);
@@ -177,48 +270,6 @@ namespace Baekgyurok.Playground
                 }
             }
         }
-
-        // The outer flame opens behind a single point. Two incandescent
-        // bands travel around the cone, disappearing on its far side.
-        void FlameDrill(System.Action<int,int,int> dot,int key,float power,int x,int y){
-            float spin=key*1.13f;
-            int length=RoundToInt(104*power*effectSize);
-            for(int d=0;d<=length;d++){
-                float t=d/(float)length;
-                float r=.32f*d;
-                float phase=.115f*d+spin;
-                float split=SmoothStep(0,1,InverseLerp(.4f,1,t));
-                float edge=r*(1+.08f*Sin(phase*1.7f)*split);
-                for(int v=-CeilToInt(edge);v<=CeilToInt(edge);v++){
-                    float q=v/Max(1,edge);
-                    float depth=t+.12f*Sin(8*q+spin)+.07f*Sin(19*q-spin);
-                    if(Abs(v)>edge || depth>.91f || (t>.55f && Abs(q)<.42f*split))continue;
-                    float heat=1-Abs(q)*.77f-t*.47f+.13f*Sin(phase+q*5);
-                    int ink=Clamp(RoundToInt(heat*5),0,5);
-                    if(Abs(v)<1+d*.065f && t<.52f)ink=5;
-                    dot(x-d,y+v,ink);
-                }
-                for(int sign=-1;sign<=1;sign+=2){
-                    int rim=RoundToInt(sign*r);
-                    if(t<.69f)dot(x-d,y+rim,t<.36f?4:2);
-                    if(t>.22f && t<.74f)
-                        dot(x-d,y+RoundToInt(sign*(r+Sin((t-.22f)*6)*4)),3);
-                    if(sign*Cos(phase)<-.12f)continue;
-                    float band=sign*Sin(phase)*r;
-                    int w=RoundToInt((1+3*power)*Sin(t*PI));
-                    for(int a=-w;a<=w;a++)
-                        dot(x-d,y+RoundToInt(band)+a,Abs(a)==w?3:Abs(a)<=1?5:4);
-                }
-            }
-            for(int n=0;n<8;n++){
-                int d=RoundToInt(length*(.42f+.065f*n));
-                int sign=n%2==0?1:-1;
-                Tongue(dot,x-d,y+sign*RoundToInt(d*.27f),26+(n*13+key*9)%38,
-                    3+power*2,sign*(5+(n*7+key*3)%11)+5,key+n);
-            }
-            for(int d=0;d<24;d++)dot(x-d,y,5);
-        }
-
 
     }
 }

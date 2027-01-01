@@ -97,36 +97,43 @@ namespace Baekgyurok.Playground
             widths=new int[entries.Length];
             revealed=new int[entries.Length,64];
             keyTimes.Clear();
-            foreach(var cue in entries){
-                int id=cue.id,adv=Row(id,18),pause=Row(id,19);
-                int length=0,units=0;
-                widths[id]=0;
-                while(length<64 && lettering[adv+length].a!=0){
-                    units+=lettering[pause+length].a;
-                    widths[id]+=lettering[adv+length].a;
-                    length++;
+            foreach(var cue in entries)
+                ScheduleSpeech(lettering,cue,Shout(cue.id),TypingRate(cue.x),ReadingHold,widths,revealed,keyTimes);
+        }
+
+        internal static void ScheduleSpeech(Color32[] atlas,(float start,float end,int id,int x) cue,
+            bool shout,float rate,Func<int,int,int> holdFrames,int[] widths,int[,] revealed,
+            System.Collections.Generic.List<float> keyTimes)
+        {
+            int id=cue.id,adv=atlas.Length-(id*56+19)*AtlasWidth,pause=adv-AtlasWidth;
+            int length=0,units=0;
+            widths[id]=0;
+            while(length<64 && atlas[adv+length].a!=0){
+                units+=atlas[pause+length].a;
+                widths[id]+=atlas[adv+length].a;
+                length++;
+            }
+            if(length==0)throw new InvalidOperationException("Rebuild the story lettering atlas.");
+            int frames=FloorToInt((cue.end-cue.start)*24);
+            // Reserve a readable hold after the last glyph, even for quick replies.
+            int hold=holdFrames(id,length);
+            float speed=Min(shout ? .93f:rate,Max(1,frames-1-hold)/(float)units);
+            int weight=0,visible=0,lastKey=-3;
+            for(int i=0;i<length;i++){
+                int kind=atlas[pause+i].a;
+                int at=id==0?0:1+R(weight*speed);
+                visible+=atlas[adv+i].a;
+                for(int f=at;f<64;f++)revealed[id,f]=visible;
+                if(id!=0 && kind==2 && at-lastKey>=3){
+                    keyTimes.Add((CeilToInt(cue.start*24)+at)/24f);
+                    lastKey=at;
                 }
-                if(length==0)throw new InvalidOperationException("Rebuild the story lettering atlas.");
-                int frames=FloorToInt((cue.end-cue.start)*24);
-                // Reserve a readable hold after the last glyph, even for quick replies.
-                int hold=ReadingHold(id,length);
-                float speed=Min(Shout(id) ? .93f:TypingRate(cue.x),Max(1,frames-1-hold)/(float)units);
-                int weight=0,visible=0,lastKey=-3;
-                for(int i=0;i<length;i++){
-                    int kind=lettering[pause+i].a;
-                    int at=id==0?0:1+R(weight*speed);
-                    visible+=lettering[adv+i].a;
-                    for(int f=at;f<64;f++)revealed[id,f]=visible;
-                    if(id!=0 && kind==2 && at-lastKey>=3){
-                        keyTimes.Add((CeilToInt(cue.start*24)+at)/24f);
-                        lastKey=at;
-                    }
-                    weight+=kind;
-                }
+                weight+=kind;
             }
         }
 
-        protected virtual int ReadingHold(int id,int length)=>Clamp(18+length/2,20,34);
+        protected virtual int ReadingHold(int id,int length)=>DefaultHold(id,length);
+        internal static int DefaultHold(int id,int length)=>Clamp(18+length/2,20,34);
         protected virtual float TypingRate(int speaker)=>1.02f;
     }
 }

@@ -28,6 +28,7 @@ namespace Baekgyurok.Playground
             float start=x;
             x=Mathf.Clamp(x+facing*(RushOffset(c.clock)-RushOffset(before))/32f,-limit,limit);
             if(c.clock>=flameEnds[2] && before<flameEnds[7] && y<=.99f){
+                if(villageBattle)Contact(i,start,x,facing,.25f,2.5f,true);
                 for(int j=0;j<targets.Length;j++){
                     if(Models[j].Defeated)continue;
                     if((c.hits & (1<<j))!=0 || (TargetX(j)-start)*facing<-.25f ||

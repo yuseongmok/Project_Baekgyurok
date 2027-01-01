@@ -21,10 +21,11 @@ namespace Baekgyurok.Playground
         [System.Serializable]
         sealed class BattleSounds
         {
-            public AudioClip slash, third, draw, steel;
+            public AudioClip slash, third, draw, steel, thunder, wind;
             public AudioClip thrust, thrustTwo, thrustThree, rush, flame;
             public AudioClip hit, growl, jump, dash;
             public AudioClip rake, slamRise, slam, clawWave, barrage;
+            public AudioClip summonsBell, passageOpen, march, summonsTyping, passageTravel;
         }
 
         [SerializeField] BattleSounds battleSounds;
@@ -38,11 +39,34 @@ namespace Baekgyurok.Playground
             public float volume, duration;
         }
 
-        readonly Voice[] voices=new Voice[14];
+        readonly Voice[] voices=new Voice[23];
         readonly float[] lastLeap=new float[2], lastEvade=new float[2];
         readonly float[] lastSwing=new float[2], lastContact=new float[2];
         float lastGrowl, lastMagic;
+        readonly int[] heardCast=new int[2],heardJoint=new int[2];
+
+        void MixCast(SpellCast cast)
+        {
+            int i=cast.owner;
+            if(cast.serial==0){heardCast[i]=heardJoint[i]=0;return;}
+            bool joint=cast.reaction!=ResonanceId.None;
+            if(heardCast[i]!=cast.serial)
+            {
+                heardCast[i]=cast.serial;
+                bool wind=cast.id==SpellId.Vortex;
+                if(!joint && !cast.ended && cast.age<.25f)
+                    PlaySegment(14+i,wind?battleSounds.dash:battleSounds.steel,cast.x,
+                        0,.34f,.29f,wind?.84f:1.32f,i);
+            }
+            if(!joint || heardJoint[i]==cast.serial)return;
+            heardJoint[i]=cast.serial;
+            if(cast.age>.25f)return;
+            bool fire=cast.reaction==ResonanceId.FireVortex;
+            PlaySegment(14+i,fire?battleSounds.rush:battleSounds.draw,cast.x,
+                .08f,.61f,.48f,fire?.86f:1.14f);
+        }
         bool bossPreparing, clawSound;
+        int guardCue;
 
 
         // 컷신 중 디코딩을 준비해 첫 타격이 늦어지지 않게 한다.
@@ -50,9 +74,9 @@ namespace Baekgyurok.Playground
         {
             var s=battleSounds;
             if(s==null)return;
-            foreach(var clip in new[]{s.slash,s.third,s.draw,s.steel,s.thrust,s.thrustTwo,
+            foreach(var clip in new[]{s.wind,s.thunder,s.slash,s.third,s.draw,s.steel,s.thrust,s.thrustTwo,
                 s.thrustThree,s.rush,s.flame,s.hit,s.growl,s.jump,s.dash,
-                s.rake,s.slamRise,s.slam,s.clawWave,s.barrage})
+                s.rake,s.slamRise,s.slam,s.clawWave,s.barrage,s.summonsTyping,s.passageTravel})
                 if(clip && clip.loadState==AudioDataLoadState.Unloaded)clip.LoadAudioData();
             for(int i=0;i<voices.Length;i++)
             {
@@ -99,6 +123,7 @@ namespace Baekgyurok.Playground
         {
             if(cue.time<=lastSwing[i])return;
             lastSwing[i]=cue.time;
+            if(i==1 && (fight.joint.step==JointStep.Rush || fight.joint.step==JointStep.Impact))return;
             if(fight.time-cue.time>.26f)return;
             var s=battleSounds;
             float x=cue.x;
@@ -166,14 +191,27 @@ namespace Baekgyurok.Playground
         void MixHeukgwi()
         {
             var s=battleSounds;
+            if(fight.joint.step!=JointStep.Assault)guardCue=0;
+            else
+            {
+                float t=fight.joint.age;
+                int cue=t>=GuardBreak?3:t>=GuardContact?2:t>=.16f?1:0;
+                if(cue>guardCue)
+                {
+                    guardCue=cue;
+                    if(cue==1)PlayBossCue(12,s.rake,t-.16f,.08f,.67f,.46f,1);
+                    if(cue==2)PlayBossCue(13,s.steel,t-GuardContact,.02f,.52f,.66f,.94f);
+                    if(cue==3)PlaySegment(12,s.slam,state[0].x,.47f,.82f,.42f,.87f);
+                }
+            }
             bool slam=fight.pattern==HeukgwiMove.Slam;
             bool volley=fight.pattern==HeukgwiMove.Barrage;
-            bool live=fight.result==0 && fight.phase>=0;
+            bool live=fight.joint.step==JointStep.None && fight.result==0 && fight.phase>=0;
             bool prepare=live && (slam || volley) && fight.phase<.55f;
             if(prepare && !bossPreparing)
             {
                 if(slam)PlayBossCue(11,s.slamRise,fight.phase,.20f,1.23f,.45f,1.04f);
-                else PlayBossCue(11,s.barrage,fight.phase,.28f,2.65f,.43f,1);
+                else PlayBossCue(11,s.barrage,fight.phase,.28f,HeukgwiTiming.RoarRest,.43f,1);
             }
             bossPreparing=prepare;
 
@@ -207,6 +245,132 @@ namespace Baekgyurok.Playground
         }
 
         // 전투 시각은 중복 방지에, 오디오 시각은 짧은 잔향의 감쇠에 사용한다.
+        JointStep audibleStep;
+        int heardBeats;
+
+        // Sample confirmed phases, not local button presses. Skip stale events on late snapshots.
+        void MixResonance()
+        {
+            var step=fight.joint.step;
+            if(step!=audibleStep)
+            {
+                audibleStep=step;
+                heardBeats=0;
+            }
+            float t=step==JointStep.Finish?fight.endTime:fight.joint.age;
+            var s=battleSounds;
+            float x=fight.x;
+            int dir=fight.joint.facing;
+            void Cue(int bit,int channel,float at,AudioClip clip,float origin,float start,float length,float level,float pitch,int owner=-1)
+            {
+                float late=t-at;
+                if(late<0 || (heardBeats & (1<<bit))!=0)return;
+                heardBeats|=1<<bit;
+                if(late>.19f)return;
+                float skip=late*pitch;
+                PlaySegment(16+channel,clip,origin,start+skip,length-skip,level,pitch,owner);
+            }
+            switch(step)
+            {
+                case JointStep.Rally:
+                    Cue(0,0,.07f,s.growl,x,2.46f,1.76f,.39f,.9f);
+                    break;
+                case JointStep.Brief:
+                    Cue(0,0,4.56f,s.slamRise,x,.16f,1.9f,.32f,.79f);
+                    Cue(1,0,15.25f,s.wind,x,.04f,.78f,.58f,.65f);
+                    break;
+                case JointStep.Advance:
+                    Cue(0,0,.01f,s.dash,state[0].x,.5f,.44f,.27f,1,0);
+                    Cue(1,1,.06f,s.dash,state[1].x,.51f,.44f,.23f,1.12f,1);
+                    Cue(2,2,.04f,s.rake,x,.08f,.71f,.35f,.83f);
+                    break;
+                case JointStep.Blade:
+                    Cue(0,0,0,s.thunder,fight.secondSpell.x,.23f,.7f,.54f,1.13f,1);
+                    break;
+                case JointStep.Cut:
+                    Cue(0,1,.06f,s.draw,state[0].x,.06f,.6f,.37f,1.13f,0);
+                    break;
+                case JointStep.Lightning:
+                    float stone=fight.secondSpell.x;
+                    Cue(0,0,0,s.thunder,stone,.46f,.52f,.91f,.89f);
+                    Cue(1,1,.04f,s.steel,stone-3.4f*dir,.12f,.62f,.58f,1.16f);
+                    Cue(2,2,.11f,s.steel,stone+3.4f*dir,.16f,.59f,.52f,.94f);
+                    Cue(3,3,.25f,s.thunder,x,.35f,.63f,.31f,1.22f);
+                    Cue(4,4,.48f,s.thunder,x,.44f,.5f,.23f,.83f);
+                    break;
+                case JointStep.Stunned:
+                    Cue(0,0,KneeContact,s.slam,x,.5f,.49f,.16f,.9f);
+                    break;
+                case JointStep.Travel:
+                    Cue(0,0,.27f,s.wind,state[0].x,.17f,.97f,.87f,1.07f,0);
+                    Cue(1,1,.76f,s.wind,state[0].x+1.2f*dir,.08f,1.1f,.71f,.78f);
+                    Cue(2,2,1.67f,s.wind,x,.04f,1.12f,.62f,.71f);
+                    break;
+                case JointStep.Rush:
+                    Cue(0,0,0,s.rush,state[1].x,.13f,.63f,.55f,1.12f,1);
+                    break;
+                case JointStep.Impact:
+                    Cue(0,1,0,s.flame,x,.26f,.61f,.74f,.78f);
+                    break;
+                case JointStep.Burn:
+                    Cue(0,2,0,s.rush,x,.45f,1.18f,.46f,.75f);
+                    for(int i=0;i<4;i++)
+                        Cue(1+i,3+i%2,.18f+i*1.08f,s.wind,x+(i%2==0?-1.6f:1.6f),.03f,1.05f,.65f,.69f+.04f*i);
+                    int pulse=fight.firstSpell.pulses;
+                    if(pulse>0 && pulse<=9)
+                    {
+                        float strike=t-VortexHitAge(fight.firstSpell);
+                        // Shared pulse index selects a fixed accent even after a delayed snapshot.
+                        var accent=pulse switch
+                        {
+                            1 => (s.flame,.19f,.36f,.39f,1.12f,-.7f),
+                            2 => (s.rush, .61f,.22f,.25f,1.18f,1.4f),
+                            3 => (s.flame,.28f,.49f,.52f,.86f,.25f),
+                            4 => (s.wind, .12f,.36f,.57f,1.23f,-1.6f),
+                            5 => (s.flame,.23f,.31f,.46f,1.04f,.8f),
+                            6 => (s.slam, .48f,.42f,.31f,1.12f,-.2f),
+                            7 => (s.rush, .14f,.28f,.32f,.97f,-1.1f),
+                            8 => (s.flame,.31f,.27f,.4f,1.19f,1.2f),
+                            _ => (s.flame,.21f,.46f,.56f,.78f,0f)
+                        };
+                        var (clip,offset,length,level,pitch,side)=accent;
+                        Cue(5+pulse,pulse%2,strike,clip,x+side*dir,offset,length,level,pitch);
+                    }
+                    Cue(15,2,3.42f,s.growl,x,2.61f,.92f,.28f,.83f);
+                    break;
+                case JointStep.Finish:
+                    Cue(0,0,SealBreakDelay,s.slam,x,.47f,1.44f,.52f,.81f);
+                    Cue(1,1,SealBreakDelay,s.flame,x,.23f,.72f,.72f,.65f);
+                    Cue(2,2,SealBreakDelay+.07f,s.wind,x-4*dir,.13f,1.12f,.83f,.77f);
+                    Cue(3,3,SealBreakDelay+.14f,s.wind,x+4*dir,.15f,1.09f,.76f,.67f);
+                    float passage=GateX*dir;
+                    // The decree is heard by both reapers. Keep its tolls centred on the listener.
+                    float sky=view.transform.position.x;
+                    // Wall-clock times include the extended reading holds in EdictBeat.
+                    Cue(18,0,EdictStart+1.36f,s.slam,sky,.47f,1.49f,.49f,.53f);
+                    Cue(19,1,EdictStart+.68f,s.wind,sky,.16f,1.84f,.19f,.58f);
+                    Cue(20,2,EdictStart+3.12f,s.summonsBell,sky,0,4.28f,.37f,.75f);
+                    Cue(21,0,EdictStart+3.12f,s.slam,sky,.46f,.92f,.19f,.65f);
+                    Cue(22,1,EdictStart+9.12f,s.wind,sky,.18f,1.74f,.21f,.68f);
+                    Cue(23,3,EdictStart+EdictOrderHit,s.summonsBell,sky,0,3.86f,.46f,.68f);
+                    Cue(24,0,EdictStart+EdictOrderHit,s.slam,sky,.44f,1.4f,.37f,.59f);
+                    Cue(25,1,EdictStart+19.83f,s.wind,sky,.09f,1.65f,.28f,.62f);
+                    Cue(26,2,EdictStart+EdictReturnHit,s.summonsBell,sky,0,3.62f,.51f,.60f);
+                    Cue(27,0,EdictStart+EdictReturnHit,s.slam,sky,.44f,1.44f,.49f,.55f);
+                    Cue(28,4,EdictStart+EdictRelease,s.passageTravel,sky,.12f,1.87f,.26f,.65f);
+                    Cue(29,3,EdictStart+EdictRelease,s.slam,sky,.47f,1.36f,.34f,.48f);
+                    Cue(4,0,SummonsStart,s.passageOpen,passage,0,2.18f,.46f,1.16f);
+                    Cue(5,1,SummonsStart+.4f,s.summonsBell,passage,0,4.9f,.23f,.91f);
+                    Cue(6,2,SummonsStart+.72f,s.march,passage,.12f,1.14f,.49f,1.23f);
+                    Cue(7,3,SummonsStart+1.16f,s.dash,passage,0,.33f,.16f,.83f);
+                    Cue(8,1,SummonsStart+8.46f,s.summonsBell,passage,0,4.9f,.36f,.96f);
+                    Cue(9,2,SummonsStart+12.16f,s.dash,passage,0,.33f,.15f,.91f);
+                    Cue(13,4,SummonsStart+12.34f,s.passageTravel,passage,.1f,.62f,.17f,1.16f);
+                    break;
+            }
+        }
+
+
         void MixCombatAudio()
         {
             if(battleSounds==null)return;
@@ -220,6 +384,12 @@ namespace Baekgyurok.Playground
             PlayMovement(1,fight.second);
             PlaySwing(0,fight.bladeSwing);
             PlaySwing(1,fight.spearSwing);
+            MixResonance();
+            if(fight.joint.step==JointStep.None)
+            {
+                MixCast(fight.firstSpell);
+                MixCast(fight.secondSpell);
+            }
 
             var s=battleSounds;
             bool blade=NewContact(0,fight.blade);
@@ -229,13 +399,16 @@ namespace Baekgyurok.Playground
             if(blade)PlaySegment(2,s.steel,fight.blade.point.x,.23f,.32f,.55f*mix,1.07f);
             if(spear)PlaySegment(3,s.flame,fight.spear.point.x,.29f,.4f,.25f*mix,1.08f);
 
-            // 회오리의 반복 피해는 제외하고 공명 폭발과 화염돌진만 강조한다.
-            bool magic=fight.magic.weight>=HitWeight.Skill && fight.magic.time>lastMagic &&
+            // 공명 시네마틱에서는 전용 음원과 공통 피격음만 겹친다.
+            bool finale=fight.joint.step==JointStep.Finish;
+            bool held=finale && fight.endTime<SealBreakDelay;
+            bool magic=!held && fight.magic.weight>=HitWeight.Skill && fight.magic.time>lastMagic &&
                 fight.time-fight.magic.time<.16f;
             if(magic)
             {
                 lastMagic=fight.magic.time;
-                PlaySegment(6,s.flame,fight.magic.point.x,.235f,.51f,.27f,.88f,fight.magic.weight==HitWeight.Resonance?-1:1);
+                if(fight.joint.step==JointStep.None)
+                    PlaySegment(6,fight.magic.element==Baekgyurok.Data.Element.전기?s.steel:s.flame,fight.magic.point.x,.235f,.51f,.27f,.88f,fight.magic.weight==HitWeight.Resonance?-1:1);
             }
             if(blade || spear || magic)
             {
@@ -244,7 +417,7 @@ namespace Baekgyurok.Playground
                 bool strong=cue.weight>=HitWeight.Heavy;
                 if(voices[4].duration==0 || AudioSettings.dspTime-voices[4].start>.08)
                     PlaySegment(4,s.hit,cue.point.x,.067f,.22f,strong?.86f:.68f,strong?.81f:.94f);
-                if(strong && (cue.time-lastGrowl>1.25f || cue.weight==HitWeight.Finish))
+                if(strong && fight.joint.step!=JointStep.Rally && (cue.time-lastGrowl>1.25f || cue.weight==HitWeight.Finish))
                 {
                     lastGrowl=cue.time;
                     PlaySegment(5,s.growl,fight.x,2.76f,.39f,.22f,1.15f);
@@ -257,6 +430,8 @@ namespace Baekgyurok.Playground
             for(int i=0;i<voices.Length;i++)
                 if(now-voices[i].start<voices[i].duration)active++;
             float headroom=active>2?Sqrt(2f/active):1;
+            if(fight.joint.step==JointStep.Burn)headroom*=FinaleBedGain;
+            if(held)headroom=0;
             for(int i=0;i<voices.Length;i++)
             {
                 ref var voice=ref voices[i];
@@ -276,6 +451,8 @@ namespace Baekgyurok.Playground
                 if(voices[i].source)voices[i].source.Stop();
                 voices[i].duration=0;
             }
+            audibleStep=JointStep.None;
+            heardBeats=0;
             bossPreparing=clawSound=false;
             lastLeap[0]=lastLeap[1]=lastEvade[0]=lastEvade[1]=0;
             lastSwing[0]=lastSwing[1]=lastContact[0]=lastContact[1]=lastGrowl=lastMagic=0;

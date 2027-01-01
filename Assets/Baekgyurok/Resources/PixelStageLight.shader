@@ -1,6 +1,10 @@
 Shader "Baekgyurok/PixelStageLight"
 {
-    Properties { [PerRendererData] _MainTex ("Sprite", 2D) = "white" {} }
+    Properties {
+        [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
+        [PerRendererData] _PassageImage ("Passage", 2D) = "black" {}
+        [PerRendererData] _PassageDepth ("Depth", Float) = 0
+    }
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" "DisableBatching"="True" }
@@ -13,6 +17,8 @@ Shader "Baekgyurok/PixelStageLight"
             #pragma target 3.0
             #include "UnityCG.cginc"
             sampler2D _MainTex;
+            sampler2D _PassageImage;
+            float _PassageDepth;
             float4 _MainTex_TexelSize, _StageLight, _StageShape, _StageBounds, _StageTint;
             struct Varyings { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
             Varyings vert(float4 p:POSITION, float2 uv:TEXCOORD0)
@@ -63,6 +69,18 @@ Shader "Baekgyurok/PixelStageLight"
                 {
                     float inset = 1-min(sampleCell(i.uv+2*dx).a,sampleCell(i.uv+2*dy).a);
                     gain = .48*rim+.085*inset+.035*saturate(5*c.r);
+                    if (_PassageDepth > 0)
+                    {
+                        // Sample the actual 192px portal at 32 PPU, including its rippling lip.
+                        float2 uv = .5 - delta/6;
+                        float contact = tex2Dlod(_PassageImage,float4(saturate(uv),0,0)).a;
+                        float shadow = smoothstep(.14,.84,contact)*smoothstep(0,.55,_PassageDepth);
+                        float edge = 4*contact*(1-contact);
+                        float3 ink = lerp(float3(.045,.006,.019),float3(1,.19,.035),.65*rim);
+                        float3 tint = lerp(_StageTint.rgb,ink,shadow);
+                        float alpha = max(gain*energy,max(edge*_PassageDepth,shadow*.97));
+                        return float4(tint,saturate(alpha*c.a)*saturate(_StageLight.w*3));
+                    }
                 }
                 else
                 {

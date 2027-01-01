@@ -17,6 +17,16 @@ namespace Baekgyurok.Playground
         protected readonly SpriteRenderer layer;
         protected readonly ParticleSystem sparks;
 
+        internal void SetViewOpacity(float opacity)
+        {
+            if (Mathf.Abs(layer.color.a - opacity) < .002f) return;
+            var tint = new Color(1, 1, 1, opacity);
+            layer.color = tint;
+            var fade = sparks.colorOverLifetime;
+            fade.color = new ParticleSystem.MinMaxGradient(tint);
+            fade.enabled = opacity < 1;
+        }
+
         protected PixelTrailLayer(Transform root,string name,string emitter,int origin){
             Origin=origin;
             layer=new GameObject(name).AddComponent<SpriteRenderer>();

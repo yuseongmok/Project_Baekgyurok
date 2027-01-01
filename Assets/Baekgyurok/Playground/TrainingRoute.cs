@@ -43,25 +43,45 @@ namespace Baekgyurok.Playground
             return arrival;
         }
 
+        const string Village = "Assets/Scenes/BaekgyurokMortalVillage.unity";
+        internal static int VillageIndex => SceneUtility.GetBuildIndexByScenePath(Village);
+        internal const string MissingVillage = "현세 마을 씬이 빌드 목록에 없습니다. 최신 빌드로 업데이트해 주세요.";
+
         internal static bool EnterVillage(NetworkRunner runner)
+            => EnterStoryScene(runner,VillageIndex,Village,MissingVillage,"현세 마을");
+
+        internal static bool EnterCourt(NetworkRunner runner)
         {
-            return Load("Assets/Scenes/BaekgyurokMortalVillage.unity", runner);
+            const string path="Assets/Scenes/BaekgyurokYamaCourt.unity";
+            return EnterStoryScene(runner,SceneUtility.GetBuildIndexByScenePath(path),path,
+                "염라대왕 대좌 씬이 빌드 목록에 없습니다.","염라대왕 대좌");
         }
 
+        static bool EnterStoryScene(NetworkRunner runner,int index,string path,string missing,string name)
+        {
+            if (index < 0)
+            {
+                Debug.LogError(missing + " " + path);
+                if (RoomSession.Current) RoomSession.Current.EndPrologue(missing);
+                return true;
+            }
+            if (!runner) return SceneManager.LoadSceneAsync(index) != null;
+            if (!runner.IsSceneAuthority || runner.SceneManager.IsBusy) return false;
+            var load = runner.LoadScene(SceneRef.FromIndex(index), LoadSceneMode.Single);
+            load.AddOnCompleted(op =>
+            {
+                if (op.Error == null) return;
+                Debug.LogException(op.Error);
+                if (runner && RoomSession.Current)
+                    RoomSession.Current.EndPrologue(name+" 로딩에 실패했습니다. 두 플레이어의 빌드를 확인해 주세요.");
+            });
+            return true;
+        }
 
-        // 본부 집결 확인 후 호스트 또는 직접 실행한 로컬 씬에서만 출격
         internal static bool EnterFestival(NetworkRunner runner)
         {
             if (RoomSession.Current && (!runner || !runner.IsRunning)) return false;
-            return Load(Festival, runner);
-        }
-
-
-        // 현재 세션을 유지하는 단일 씬 전환
-        static bool Load(string path, NetworkRunner runner)
-        {
-            // 빌드에 등록된 목적지 확인
-            int index = SceneUtility.GetBuildIndexByScenePath(path);
+            int index = SceneUtility.GetBuildIndexByScenePath(Festival);
             if (index < 0) return false;
             if (!runner) return SceneManager.LoadSceneAsync(index) != null;
             if (!runner.IsSceneAuthority || runner.SceneManager.IsBusy) return false;

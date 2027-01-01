@@ -137,6 +137,14 @@ namespace Baekgyurok.Editor
                 return a;
             }
             public static void BakeSpear(Texture2D atlas,string name,Color32[] pixels){
+                if(name=="Ihyeon")
+                {
+                    // Preserve the authored full-body sheet through equipment rebuilds.
+                    var original=Read(SpearFolder+"Ihyeon.png");
+                    atlas.SetPixels32(original.GetPixels32());
+                    Object.DestroyImmediate(original);
+                    return;
+                }
                 var body=SwordBase(name,pixels,false);
                 for(int m=0;m<4;m++){
                     var keys=ThrustKeys(m);

@@ -29,17 +29,18 @@ namespace Baekgyurok.Playground
             public float start, end, gain, pan, offset, attack, fade;
             public bool loop;
             AudioSource source;
+            AudioLowPassFilter distanceFilter;
             bool active;
 
             public void Stop()
             {
-                if (active && source) source.Stop();
+                if (active && source) { source.volume=0; source.Stop(); }
                 active = false;
             }
 
-            public void Tick(GameObject host, double seconds)
+            public void Tick(GameObject host, double seconds,float bedGain,bool reprise=false,float distance=0)
             {
-                if (!clip || seconds < start || (end > 0 && seconds >= end))
+                if (!clip || seconds < start || (!reprise && end > 0 && seconds >= end))
                 {
                     Stop();
                     return;
@@ -47,15 +48,28 @@ namespace Baekgyurok.Playground
                 float age = (float)(seconds - start);
                 if (!source)
                 {
-                    source = host.AddComponent<AudioSource>();
+                    if(loop && start==0 && end>0)
+                    {
+                        var room=new GameObject("Village ambience");
+                        room.transform.SetParent(host.transform,false);
+                        source=room.AddComponent<AudioSource>();
+                        distanceFilter=room.AddComponent<AudioLowPassFilter>();
+                        distanceFilter.lowpassResonanceQ=1;
+                    }
+                    else source = host.AddComponent<AudioSource>();
                     source.playOnAwake = false;
                     source.clip = clip;
                     source.loop = loop;
                     source.panStereo = pan;
                 }
-                float level = gain;
+                if(distanceFilter)
+                {
+                    distanceFilter.cutoffFrequency=22000*Mathf.Pow(.026f,distance);
+                    distanceFilter.enabled=distance>.001f;
+                }
+                float level = gain*bedGain;
                 if (attack > 0) level *= Mathf.SmoothStep(0, 1, age / attack);
-                if (fade > 0 && end > 0) level *= Mathf.SmoothStep(0, 1, (end - start - age) / fade);
+                if (!reprise && fade > 0 && end > 0) level *= Mathf.SmoothStep(0, 1, (end - start - age) / fade);
                 source.volume = level;
                 if (active) return;
                 active = true;
@@ -106,7 +120,28 @@ namespace Baekgyurok.Playground
 
         void PlaySoundtrack(double elapsed)
         {
-            foreach (var cue in soundtrack) cue.Tick(gameObject, elapsed);
+            float bedGain=battle?battle.FinaleBedGain:1;
+            float returnAge=battle?battle.VillageReturnAge:0;
+            foreach (var cue in soundtrack)
+            {
+                // Reuse the opening village loop without replaying the timed story cues.
+                if(returnAge>0 && cue.loop && cue.start==0 && cue.end>0)
+                {
+                    float passage=battle.PassageFade;
+                    if(passage>=1)
+                    {
+                        cue.Stop();
+                        continue;
+                    }
+                    float distance=battle.EdictDistance;
+                    cue.Tick(gameObject,returnAge,Mathf.SmoothStep(0,1,returnAge/1.76f)
+                        *Mathf.Lerp(1,.12f,distance)*(1-passage),true,Mathf.Max(distance,passage));
+                }
+                else if(bedGain<=0 && cue.loop)
+                    cue.Stop();
+                else
+                    cue.Tick(gameObject,elapsed,bedGain);
+            }
         }
 
         // Two adjoining copies of each strip keep the loop continuous at the viewport edge.
@@ -119,9 +154,10 @@ namespace Baekgyurok.Playground
                 float pulse = Mathf.Sin((float)(seconds % 5.0) * Mathf.PI * .4f);
                 soulGlow.color = new Color(1, 1, 1, .82f + .18f * pulse);
             }
+            double driftTime=seconds-(battle?battle.EdictWindPause:0);
             foreach (var layer in layers)
             {
-                int pixel = (int)System.Math.Round(seconds * layer.cycles) % Width;
+                int pixel = (int)System.Math.Round(driftTime * layer.cycles) % Width;
                 layer.strip.localPosition = new Vector3(pixel / 32f, 0, 0);
             }
             foreach (var actor in reapers)

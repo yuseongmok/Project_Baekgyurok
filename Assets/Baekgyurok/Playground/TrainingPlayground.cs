@@ -171,7 +171,7 @@ namespace Baekgyurok.Playground
             online=online || RoomSession.Current;
             if(village)return;
             var arrival=TrainingRoute.Arrive(false,out int slot,out _);
-            visit=gameObject.scene.path==TrainingRoute.Yard;
+            visit=pavilion || gameObject.scene.path==TrainingRoute.Yard;
             if (!online){
                 selected=slot;
                 ResetActors();
@@ -193,7 +193,7 @@ namespace Baekgyurok.Playground
                 BowPositions=HwandoTraining.InitialBows;
                 CharmPositions=HwandoTraining.InitialCharms;
                 KnifePositions=HwandoTraining.InitialKnives;
-                if (gameObject.scene.path == TrainingRoute.Yard && RoomSession.Current && RoomSession.Current.StartYardLesson)
+                if ((pavilion || gameObject.scene.path == TrainingRoute.Yard) && RoomSession.Current && RoomSession.Current.StartYardLesson)
                 {
                     RoomSession.Current.StartYardLesson = false;
                     Stage = (int)Lesson.Pass;
@@ -202,7 +202,7 @@ namespace Baekgyurok.Playground
             else
             {
                 Runner.SetIsSimulated(Object,true);
-                if (gameObject.scene.path == TrainingRoute.Yard || village) RPC_YardReady();
+                if (pavilion || gameObject.scene.path == TrainingRoute.Yard || village) RPC_YardReady();
             }
         }
 
@@ -363,6 +363,14 @@ namespace Baekgyurok.Playground
                 RoomSession.Current.Leave();
             if(village)
             {
+                if(returning)return;
+                if(fight.joint.step==JointStep.Finish && fight.endTime>=SummonsStart+SummonsEnd)
+                {
+                    if(online && (!Object || !Object.IsValid || !HasStateAuthority || !Runner || !Runner.IsRunning))return;
+                    if(!online && RoomSession.Current)return;
+                    returning=TrainingRoute.EnterCourt(online?Runner:null);
+                    return;
+                }
                 if(k!=null && k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed)
                     training.showWake=!training.showWake;
                 if(k!=null && k.f8Key.wasPressedThisFrame)
@@ -543,7 +551,7 @@ namespace Baekgyurok.Playground
                     if(m.dashCount==0 && shownDash[i]!=0)trails[i].Clear();
                     shownDash[i]=m.dashCount;
                     Present(i,m.moving,m.dashSample);
-                    trails[i].Tick(Time.deltaTime,m.dashSample>=0,actors[i].transform.position);
+                    trails[i].Tick(Time.deltaTime,m.dashSample>=0,actors[i].transform.position,Fighting?ViewOpacity(i):1f);
                 }
                 training?.Present(i);
             }
@@ -595,6 +603,9 @@ namespace Baekgyurok.Playground
 
         Vector3 appliedKick;
         void OnDisable(){
+            HideSealShell();
+            HideStormDepth();
+            sealImpact?.Stop();
             if(village)StopCombatAudio();
             if(view)view.transform.position-=appliedKick;
             appliedKick=Vector3.zero;
@@ -703,6 +714,29 @@ namespace Baekgyurok.Playground
         }
         void OnDestroy()
         {
+            foreach(var frame in prayerGust)if(frame)Destroy(frame);
+            if(prayerWindSheet)Destroy(prayerWindSheet);
+            if(sealMaterial)Destroy(sealMaterial);
+            sealImpact?.Dispose();
+            jointLight?.Dispose();
+            if(edictInk)Destroy(edictInk);
+            if(titleInkMaterial)Destroy(titleInkMaterial);
+            if(stormArc)Destroy(stormArc);
+            if(stormBlade)Destroy(stormBlade);
+            if(jointShade)Destroy(jointShade.sprite);
+            if(jointHud)Destroy(jointHud.sprite);
+            if(jointCanvas)Destroy(jointCanvas);
+            foreach(var frame in escortFrames)if(frame)Destroy(frame);
+            if(courtTitle)Destroy(courtTitle.sprite);
+            foreach(var pose in prayer)if(pose)Destroy(pose);
+            foreach(var pose in brace)if(pose)Destroy(pose);
+            foreach(var pose in briefing)if(pose)Destroy(pose);
+            foreach(var pose in stoneCast)if(pose)Destroy(pose);
+            foreach(var pose in strideCast)if(pose)Destroy(pose);
+            foreach(var frame in chargeWater)if(frame)Destroy(frame);
+            foreach(var frame in chargeDust)if(frame)Destroy(frame);
+            foreach(var pose in stormReady)if(pose)Destroy(pose);
+            foreach(var sprite in spellFrames)if(sprite)Destroy(sprite);
 #if UNITY_EDITOR
             UnityEditor.AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;
 #endif
