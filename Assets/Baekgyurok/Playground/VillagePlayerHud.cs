@@ -178,16 +178,16 @@ namespace Baekgyurok.Playground
 
 
         // 마을 HUD의 지도 안쪽 가로 110픽셀, 바닥선 바로 위가 높이 0
-        static Vector2Int MarketPoint(float x, float y) => new Vector2Int(
-            569 + Clamp(RoundToInt(x * 55 / FestivalMotion.Limit), -55, 55),
+        static Vector2Int MarketPoint(float x, float y, float limit = FestivalMotion.Limit) => new Vector2Int(
+            569 + Clamp(RoundToInt(x * 55 / limit), -55, 55),
             22 + Clamp(RoundToInt(y * 6), 0, 33));
 
 
         // 미등장 증원과 사망한 적은 제외하고 전멸한 방에서만 귀문 표시
         bool MarketMap(FestivalBattle battle, FestivalMotion first, FestivalMotion second)
         {
-            var g = MarketPoint(first.x, first.y);
-            var h = MarketPoint(second.x, second.y);
+            var g = MarketPoint(first.x, first.y, battle.MoveLimit);
+            var h = MarketPoint(second.x, second.y, battle.MoveLimit);
             int gate = battle.Route.left == 0 ? -1 : battle.OpenGate;
             bool changed = mapRoom != battle.Route.current || gate != mapGate || g != gangrim || h != ihyeon;
             int count = 0;
@@ -208,7 +208,7 @@ namespace Baekgyurok.Playground
             // 기존 지도 테두리와 바닥선 복원 후 실제 발판 폭과 높이 반영
             for (int y = 8; y < 68; y++)
                 System.Array.Copy(atlas, (16 + y) * Width + 504, pixels, y * Width + 504, 130);
-            Ledge(0, FestivalMotion.PlatformHeight);
+            if (!battle.Exploring) Ledge(0, FestivalMotion.PlatformHeight);
             foreach (var top in battle.Platforms) Ledge(top.x, top.y);
             if (gate >= 0)
             {

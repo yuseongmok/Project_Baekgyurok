@@ -62,9 +62,10 @@ namespace Baekgyurok.Playground
 
 
         // 현재 가로 위치에서 하강 중 처음 통과하는 발판의 높이
-        private float Surface(Vector2[] platforms, float previousY)
+        private float Surface(Vector2[] platforms, float previousY, bool centerStand)
         {
-            float height = Mathf.Abs(x) <= PlatformHalf && previousY >= PlatformHeight ? PlatformHeight : 0;
+            // 평지에서는 전투방 배경의 중앙 좌판 판정 제외
+            float height = centerStand && Mathf.Abs(x) <= PlatformHalf && previousY >= PlatformHeight ? PlatformHeight : 0;
             foreach (var top in platforms)
                 if (Mathf.Abs(x - top.x) <= PlatformHalf && previousY >= top.y && top.y > height) height = top.y;
             return height;
@@ -72,7 +73,8 @@ namespace Baekgyurok.Playground
 
 
         // 이전 상태의 복사본에서 한 틱 이동 후 예측 가능한 결과 반환
-        internal FestivalMotion Step(PlayerCommand input, float dt, Vector2[] platforms, bool locked, bool glide)
+        internal FestivalMotion Step(PlayerCommand input, float dt, Vector2[] platforms, bool locked, bool glide,
+            float limit = Limit, bool centerStand = true)
         {
             // 이동과 단발 입력 예약
             int direction = locked ? 0 : Mathf.Clamp(input.Direction, -1, 1);
@@ -130,8 +132,8 @@ namespace Baekgyurok.Playground
             float oldX = x;
             // 기본 보행 속도에 사자 수련 배율만 적용
             float speed = (snared ? 2.5f : 5) * (combat.armed ? combat.fighter.MoveSpeedPercent / 100f : 1);
-            x = Mathf.Clamp(x + facing * 14 * burst * (1.55f - 1.1f * dashPhase) + direction * speed * time, -Limit, Limit);
-            float surface = Surface(platforms, y);
+            x = Mathf.Clamp(x + facing * 14 * burst * (1.55f - 1.1f * dashPhase) + direction * speed * time, -limit, limit);
+            float surface = Surface(platforms, y, centerStand);
             if (onPlatform && surface < y)
             {
                 onPlatform = false;

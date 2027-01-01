@@ -46,8 +46,11 @@ namespace Baekgyurok.Playground
 
         // 이번 틱의 이동과 환도 공격을 먼저 진행하고 요괴의 명중 판정 준비
         internal FestivalMotion MarketStep(FestivalMotion state, PlayerCommand input, float dt, Vector2[] platforms,
-            bool captive = false)
+            bool captive = false, float streetLimit = 0)
         {
+            // 이동, 발도, 평타 전진과 요술 설치에 동일한 거리 경계 적용
+            float limit = streetLimit > 0 ? streetLimit : FestivalMotion.Limit;
+
             // 네트워크 재시뮬레이션 때도 직전 스냅샷에서 복원
             training.combat[0] = state.combat;
             grace = Mathf.Max(0, state.invincible - dt);
@@ -66,7 +69,7 @@ namespace Baekgyurok.Playground
             {
                 // 현세 마을과 같은 설치 위치 및 개인 요술
                 int direction = input.Direction == 0 ? state.facing : input.Direction;
-                float x = Mathf.Clamp(state.x + direction * .8f, -FestivalMotion.Limit, FestivalMotion.Limit);
+                float x = Mathf.Clamp(state.x + direction * .8f, -limit, limit);
                 if (SpellSystem.Cast(ref state.spell, festivalSlot == 1 ? SpellId.Vortex : SpellId.Thunderstone,
                     festivalSlot - 1, x, direction, state.combat.fighter.CooldownReductionPercent))
                     state.spellBuffer = 0;
@@ -78,13 +81,13 @@ namespace Baekgyurok.Playground
             {
                 // GDD-007 발도 전진 구간에는 야시장 경계 사용
                 bool drawing = training.StepDrawCut(0, input.Skill && !state.Dashing && !input.Dash && !input.Jump,
-                    input.Direction, ref state.facing, ref state.x, FestivalMotion.Limit, dt, state.y);
+                    input.Direction, ref state.facing, ref state.x, limit, dt, state.y);
                 if (training.GroundedStrike(0))
-                    state.x = Mathf.Clamp(state.x + state.facing * training.Advance(0, dt), -FestivalMotion.Limit, FestivalMotion.Limit);
+                    state.x = Mathf.Clamp(state.x + state.facing * training.Advance(0, dt), -limit, limit);
 
                 // 발판 위 평타는 지상 연격으로 처리하고 실제 검의 높이는 별도로 유지
                 bool locked = drawing || training.Attacking(0) || stun > 0;
-                state = state.Step(locked ? default : input, dt, platforms, locked, training.DrawGlide(0));
+                state = state.Step(locked ? default : input, dt, platforms, locked, training.DrawGlide(0), limit, streetLimit <= 0);
                 training.Tick(0, state.x, state.onPlatform ? 0 : state.y, ref state.facing,
                     state.dashPhase >= 0, input.Attack && !drawing, dt);
             }

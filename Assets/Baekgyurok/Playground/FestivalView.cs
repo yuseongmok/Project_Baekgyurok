@@ -11,6 +11,10 @@ namespace Baekgyurok.Playground
         // 야시장 레이어와 개인 카메라
         [SerializeField] private Camera lens;
         [SerializeField] private Transform sky, street;
+        // 긴 거리 씬의 추가 시차 레이어와 등불, 직접 실행 시 좌우 이동 한계(유닛)
+        [SerializeField] private Transform rooftops, foreground;
+        [SerializeField] private SpriteRenderer[] glows;
+        [SerializeField, Min(0)] private float streetLimit;
         // 본부와 같은 캐릭터, 식별 표식, 대시 잔상
         [SerializeField] private SpriteRenderer[] players;
         [SerializeField] private Transform[] markers;
@@ -77,6 +81,12 @@ namespace Baekgyurok.Playground
         private void Start()
         {
             if (online) return;
+            // 긴 거리에서 직접 시작할 때만 전투 편성 없이 야시장 입구 표시
+            if (streetLimit > 0)
+            {
+                StartPreview(new FestivalRoute { number = 1, current = 1 }, streetLimit);
+                return;
+            }
 #if UNITY_EDITOR
             if (gameObject.scene == launchScene)
             {
@@ -89,9 +99,9 @@ namespace Baekgyurok.Playground
 
 
         // 같은 방을 다시 선택해도 이전 전투와 카메라, 두루마리 상태 초기화
-        private void StartPreview(FestivalRoute route)
+        private void StartPreview(FestivalRoute route, float previewLimit = 0)
         {
-            battle.LoadRoom(route);
+            battle.LoadRoom(route, previewLimit);
             shownRoom = announcedRoom = 0;
             for (int i = 0; i < preview.Length; i++)
             {
@@ -163,8 +173,9 @@ namespace Baekgyurok.Playground
             Pose(1, second, overlap);
             if (first.combat.armed) battle.Dress(first, second);
 
-            // 640 × 360 기준 시야와 양쪽 끝 제한
-            float target = Mathf.Clamp(selected == 0 ? first.x : second.x, -10, 10);
+            // 긴 거리 양 끝에서는 화면 중앙 256픽셀 안에 사자를 두어 HUD와 무기 겹침 방지
+            float edge = battle.Exploring ? Mathf.Max(0, battle.MoveLimit - 4) : 10;
+            float target = Mathf.Clamp(selected == 0 ? first.x : second.x, -edge, edge);
             if (shownRoom != battle.Route.current)
             {
                 shownRoom = battle.Route.current;
@@ -183,8 +194,12 @@ namespace Baekgyurok.Playground
             // 32 PPU 격자에 맞춘 카메라 위치
             int px = Mathf.RoundToInt(cameraX * 32);
             lens.transform.position = new Vector3(px / 32f, 0, -10);
-            sky.localPosition = Vector3.right * ((px - Mathf.Round(px * .12f) + 360) / 32f);
-            street.localPosition = Vector3.right * ((px - Mathf.Round(px * .72f)) / 32f);
+            if (rooftops) ShowStreet(px);
+            else
+            {
+                sky.localPosition = Vector3.right * ((px - Mathf.Round(px * .12f) + 360) / 32f);
+                street.localPosition = Vector3.right * ((px - Mathf.Round(px * .72f)) / 32f);
+            }
             hud.FollowShake(Vector3.right * (px / 32f));
             hud.SampleFestival(selected, paired, first, second, battle);
             ShowEffects(first, second);
@@ -193,6 +208,32 @@ namespace Baekgyurok.Playground
             float aspect = Screen.width * 9f / (16 * Mathf.Max(1, Screen.height));
             lens.rect = aspect > 1 ? new Rect((1 - 1 / aspect) / 2, 0, 1 / aspect, 1)
                 : new Rect(0, (1 - aspect) / 2, 1, aspect);
+        }
+
+
+        // 보행로와 상점은 월드 좌표에 고정하고 하늘·원경·근경 시차와 등불 밝기만 갱신
+        private void ShowStreet(int px)
+        {
+            Shift(sky, .965f);
+            Shift(rooftops, .54f);
+            Shift(foreground, -.17f);
+            for (int i = 0; i < glows.Length; i++)
+            {
+                // 화면 안에 있는 등불의 투명도만 변경
+                var glow = glows[i];
+                if (!glow || !glow.isVisible) continue;
+                var color = glow.color;
+                color.a = .72f + .12f * Mathf.Sin(Time.time * 2.1f + i * 7.7f) + .055f * Mathf.Sin(Time.time * 5.3f + i);
+                glow.color = color;
+            }
+
+            // 32 PPU 기준 픽셀 단위 정렬
+            void Shift(Transform layer, float ratio)
+            {
+                var position = layer.localPosition;
+                position.x = Mathf.Round(px * ratio) / 32;
+                layer.localPosition = position;
+            }
         }
 
 
@@ -216,7 +257,8 @@ namespace Baekgyurok.Playground
                 announcedAt = Time.time;
                 // 보스 체력과 공격 예고 아래에 방 이름 표시
                 scroll.rectTransform.anchoredPosition = new Vector2(0, battle.Boss ? scrollY - 142 : scrollY);
-                destination.text = shownRoom == FestivalRoute.Shop2 ? "경유   상점 2" :
+                destination.text = battle.Exploring ? "1-1   야시장" :
+                    shownRoom == FestivalRoute.Shop2 ? "경유   상점 2" :
                     $"1-{battle.Number}   {FestivalRoute.Name(shownRoom)}";
                 scroll.gameObject.SetActive(true);
             }
@@ -242,13 +284,16 @@ namespace Baekgyurok.Playground
         private void Layout()
         {
             var tops = battle.Platforms;
-            if (tops.Length > 0 && !platform)
+            // F2 전투방에서 배경에 그려져 있지 않은 중앙 좌판도 실제 발판으로 표시
+            bool addCenter = rooftops && !battle.Exploring;
+            int count = tops.Length + (addCenter ? 1 : 0);
+            if (count > 0 && !platform)
             {
                 // 상판은 원래 도트 높이를 유지하고 기둥만 바닥까지 연장
                 platform = Sprite.Create(market, new Rect(560, 124, 160, 11), new Vector2(.5f, 1), 32, 0, SpriteMeshType.FullRect);
                 post = Sprite.Create(market, new Rect(566, 123, 9, 1), new Vector2(.5f, 1), 32, 0, SpriteMeshType.FullRect);
             }
-            while (ledges.Count < tops.Length)
+            while (ledges.Count < count)
             {
                 var ledge = new GameObject("Market stand").AddComponent<SpriteRenderer>();
                 ledge.transform.SetParent(transform, false);
@@ -267,11 +312,13 @@ namespace Baekgyurok.Playground
             }
             for (int i = 0; i < ledges.Count; i++)
             {
-                ledges[i].gameObject.SetActive(i < tops.Length);
-                if (i >= tops.Length) continue;
+                ledges[i].gameObject.SetActive(i < count);
+                if (i >= count) continue;
+                // 추가 좌판 뒤에 중앙 좌판을 배치
+                var top = i < tops.Length ? tops[i] : Vector2.up * FestivalMotion.PlatformHeight;
                 foreach (Transform leg in ledges[i].transform)
-                    leg.localScale = new Vector3(1, tops[i].y * 32 - 11, 1);
-                ledges[i].transform.position = tops[i] - Vector2.up * (109f / 32);
+                    leg.localScale = new Vector3(1, top.y * 32 - 11, 1);
+                ledges[i].transform.position = top - Vector2.up * (109f / 32);
             }
         }
 

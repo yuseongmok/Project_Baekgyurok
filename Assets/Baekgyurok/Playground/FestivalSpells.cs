@@ -38,7 +38,7 @@ namespace Baekgyurok.Playground
             var rule = SpellSystem.Rule(cast.id);
             var reaction = SpellSystem.Reaction(cast.reaction);
             bool joint = cast.reaction != ResonanceId.None;
-            int count = SpellSystem.Advance(ref cast, dt, FestivalMotion.Limit);
+            int count = SpellSystem.Advance(ref cast, dt, MoveLimit);
             float radius = rule.radius * (joint ? reaction.radiusScale : 1);
             ref var fighter = ref caster.combat.fighter;
             float original = fighter.Attack;

@@ -44,7 +44,11 @@ namespace Baekgyurok.Playground
             crates = System.Array.Empty<FestivalFireworks>(), platforms = System.Array.Empty<Vector2>()
         };
         private readonly Fuse[] fuses = new Fuse[MaxCrates];
-        private Room Current => Layout(Route);
+        // 씬 직접 실행으로 거리를 둘러볼 때만 빈 편성과 확장된 이동 범위 사용
+        private float streetLimit;
+        internal bool Exploring => streetLimit > 0;
+        internal float MoveLimit => Exploring ? streetLimit : FestivalMotion.Limit;
+        private Room Current => Exploring ? shop : Layout(Route);
         internal FestivalRoute Route { get; private set; }
         internal int Number => Route.number;
         internal float Blackout => Finished ? Mathf.SmoothStep(0, 1, (passage.resultAge - .8f) / .4f) : passage.Blackout;
@@ -80,7 +84,7 @@ namespace Baekgyurok.Playground
 
 
         // 새 방 입장과 같은 방 재시험에 공통으로 사용하는 전투 상태 초기화
-        internal void LoadRoom(FestivalRoute route)
+        internal void LoadRoom(FestivalRoute route, float previewLimit = 0)
         {
             // 퇴장한 방의 공격 판정과 폭죽 해제
             if (Number != 0)
@@ -89,6 +93,7 @@ namespace Baekgyurok.Playground
                 foreach (var crate in Current.crates) crate.gameObject.SetActive(false);
             }
             gates.gameObject.SetActive(false);
+            streetLimit = previewLimit;
             destination = 0;
             passage = route.Complete ? FestivalGates.Ready(route.Shop, route.Two) : default;
             System.Array.Clear(fuses, 0, fuses.Length);
@@ -137,8 +142,8 @@ namespace Baekgyurok.Playground
             // 마을과 같은 구조 범위, A 유지 중 평타 및 요술과 중복 방지
             bool rescueFirst = CanRescue(second, first, guest) && !Lion.Captive(1);
             bool rescueSecond = CanRescue(first, second, host) && !Lion.Captive(0);
-            first = fighters[0].MarketStep(first, rescueSecond ? default : host, dt, Current.platforms, Lion.Captive(0));
-            second = fighters[1].MarketStep(second, rescueFirst ? default : guest, dt, Current.platforms, Lion.Captive(1));
+            first = fighters[0].MarketStep(first, rescueSecond ? default : host, dt, Current.platforms, Lion.Captive(0), streetLimit);
+            second = fighters[1].MarketStep(second, rescueFirst ? default : guest, dt, Current.platforms, Lion.Captive(1), streetLimit);
             // 마지막 처치 후에도 사망 애니메이션 시계만 계속 진행
             TickEnemies(first.x >= 0 || second.x >= 0 || Remaining < Current.enemies.Length, dt);
             // 정리된 방을 다시 불러왔을 때 비활성 폭죽은 점화 금지
@@ -148,6 +153,8 @@ namespace Baekgyurok.Playground
             second = fighters[1].Result(second);
             TickSpell(ref first, ref second, dt);
             TickSpell(ref second, ref first, dt);
+            // 빈 거리를 전투방 전멸로 처리하지 않도록 귀문과 진행 갱신 생략
+            if (Exploring) return;
             if (Route.current == FestivalRoute.Lion) passage.lion = Boss.lion;
             if (Route.current == FestivalRoute.Puppet)
             {
