@@ -132,12 +132,11 @@ namespace Baekgyurok.Playground
 
         int selected;
         bool showHelp = true;
-        bool visit, returning;
+        bool returning;
         GUIStyle yardStyle;
         static readonly string[] WeaponTitles={"환도","육모방망이","죽장","목궁","호신부","은장도"};
         bool online;
         PlayerRef displayedGuest;
-        float guestNoticeUntil;
         Font noticeFont;
         GUIStyle noticeStyle;
         readonly int[] shownDash = new int[2];
@@ -171,11 +170,10 @@ namespace Baekgyurok.Playground
             online=online || RoomSession.Current;
             if(village)return;
             var arrival=TrainingRoute.Arrive(false,out int slot,out _);
-            visit=pavilion || gameObject.scene.path==TrainingRoute.Yard;
             if (!online){
                 selected=slot;
                 ResetActors();
-                if(visit && arrival==TrainingRoute.Arrival.Story && training!=null)BeginLesson();
+                if(arrival==TrainingRoute.Arrival.Story && training!=null)BeginLesson();
             }
             else if (!Object || !Object.IsValid) actors[1].gameObject.SetActive(false);
         }
@@ -193,7 +191,7 @@ namespace Baekgyurok.Playground
                 BowPositions=HwandoTraining.InitialBows;
                 CharmPositions=HwandoTraining.InitialCharms;
                 KnifePositions=HwandoTraining.InitialKnives;
-                if ((pavilion || gameObject.scene.path == TrainingRoute.Yard) && RoomSession.Current && RoomSession.Current.StartYardLesson)
+                if (!village && RoomSession.Current && RoomSession.Current.StartYardLesson)
                 {
                     RoomSession.Current.StartYardLesson = false;
                     Stage = (int)Lesson.Pass;
@@ -202,7 +200,7 @@ namespace Baekgyurok.Playground
             else
             {
                 Runner.SetIsSimulated(Object,true);
-                if (pavilion || gameObject.scene.path == TrainingRoute.Yard || village) RPC_YardReady();
+                RPC_YardReady();
             }
         }
 
@@ -311,7 +309,6 @@ namespace Baekgyurok.Playground
             if(village){fight=SharedFight;return;}
             if (displayedGuest!=Guest)
             {
-                guestNoticeUntil=HasStateAuthority && Guest==PlayerRef.None ? Time.unscaledTime+4 : 0;
                 displayedGuest=Guest;
                 trails[1].Clear();
                 shownDash[1]=0;
@@ -386,18 +383,9 @@ namespace Baekgyurok.Playground
             }
             if(!online && lesson!=Lesson.Free && DirectLesson(dt,k))return;
             if(k!=null){
-                if(visit && lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
+                if(lesson==Lesson.Free && k.eKey.wasPressedThisFrame && (!online || (Object && Object.IsValid && HasStateAuthority))){
                     returning=TrainingRoute.Travel(true,selected,online?Runner:null);
-                    if(village)
-            {
-                if(k!=null && k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed)
-                    training.showWake=!training.showWake;
-                if(k!=null && k.f8Key.wasPressedThisFrame)
-                    impactShake=impactShake>.5f?.5f:impactShake>0?0:1;
-                if(!online)LocalBattle(k);
-                return;
-            }
-            if(returning)return;
+                    if(returning)return;
                 }
                 if(k.vKey.wasPressedThisFrame && !k.ctrlKey.isPressed && !k.altKey.isPressed && training!=null) training.showWake=!training.showWake;
                 if(k.hKey.wasPressedThisFrame) showHelp=!showHelp;
@@ -616,9 +604,7 @@ namespace Baekgyurok.Playground
             if(village)return;
             training?.Sync();
             training?.RenderTrails(Time.deltaTime);
-            if(visit){
-                FrameYard();
-            }
+            FrameYard();
             var kick=training?.ImpactKick()??Vector3.zero;
             view.transform.position+=kick-appliedKick;
             appliedKick=kick;
@@ -677,41 +663,10 @@ namespace Baekgyurok.Playground
         void OnGUI()
         {
             if(village){BattleNotice();return;}
-            if(visit){DrawYard(view.pixelRect);return;}
-            if (!showHelp) return;
-            var area=view.pixelRect;
-            var old=GUI.matrix;
-            GUI.matrix=Matrix4x4.TRS(new Vector3(area.x,area.y,0),Quaternion.identity,Vector3.one*(area.width/900));
-            GUI.Box(new Rect(12,10,876,32),"");
-            if(online){
-                var room=RoomSession.Current;
-                if(room){
-                    if(GUI.Button(new Rect(16,13,155,26),$"ROOM  {room.Code}  [Copy]"))
-                        GUIUtility.systemCopyBuffer=room.Code;
-                    string role=room.Host?"Host / Gangrim":"Guest / Ihyeon";
-                    string reset=room.Host?"R Reset    ":"";
-                    GUI.Label(new Rect(180,16,700,24),$"{role}   {(actors[1].gameObject.activeSelf?2:1)}/2    |    Arrows    Space Jump    Shift Dash {state[selected].charges}/2    |    {reset}H Hide    Esc Leave");
-                    if(Time.unscaledTime<guestNoticeUntil){
-                        if(noticeStyle==null){
-                            noticeFont=Font.CreateDynamicFontFromOSFont(
-                                new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Arial" },18);
-                            noticeStyle=new GUIStyle(GUI.skin.box){
-                                font=noticeFont,fontSize=18,alignment=TextAnchor.MiddleCenter
-                            };
-                            noticeStyle.normal.textColor=Color.white;
-                        }
-                        GUI.Box(new Rect(290,78,320,40),"게스트가 방을 나갔습니다.",noticeStyle);
-                    }
-                    training?.Hints(selected,view,state,true);
-                }
-                GUI.matrix=old;
-                return;
-            }
-            string main=selected==0 ? "1P Gangrim" : "2P Ihyeon";
-            GUI.Label(new Rect(24,16,854,24),$"{main}   Arrows / Space / Shift / A     |     Other   J L / I / U / K     |     Tab  Swap     R  Reset     H  Hide      |      Dash   1P {state[0].charges}/2    2P {state[1].charges}/2");
-            training?.Hints(selected,view,state);
-            GUI.matrix=old;
+            DrawYard(view.pixelRect);
         }
+
+
         void OnDestroy()
         {
             foreach(var frame in prayerGust)if(frame)Destroy(frame);

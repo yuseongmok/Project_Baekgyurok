@@ -14,7 +14,7 @@ namespace Baekgyurok.Playground
         public Sprite[] smoke,dust;
         public GuimunPortal portal;
         public const float Floor=-109f/32;
-        public const int Steps=10,Rise=9,CommandOffset=7,LandingY=289-Steps*Rise+CommandOffset,GateY=LandingY-58;
+        public const int Steps=10,Rise=9,CommandOffset=7;
         public const int Width=2304,Pan=(Width-640)/2;
         internal const float Limit=(Width/2-36)/32f;
         const float DashTime=.2f;

@@ -960,13 +960,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baekgyurok.Playground.VillageRite
   ambush: {fileID: 2800000, guid: e17febc7b6e213c4f9d97d0e0033c79c, type: 3}
-  rush:
-  - {fileID: 21300000, guid: bb3620782e5dfaa438b0abd47f5f48bc, type: 3}
-  - {fileID: 21300000, guid: cf06fd67bd53efc4b87aa635ae0ed73f, type: 3}
-  - {fileID: 21300000, guid: caa3d08569bc2c34b95f006ecbe6bfcc, type: 3}
-  - {fileID: 21300000, guid: f80f0f00746dcbe48974dabc8d672bb6, type: 3}
-  - {fileID: 21300000, guid: 460dd9db926de5341bb9050fdf7207b4, type: 3}
-  - {fileID: 21300000, guid: b19f86f6bd8206447b2b43075ef82163, type: 3}
   fiend: {fileID: 1485661725}
   sparks: {fileID: 1675845176}
   shade: {fileID: 1209391335}

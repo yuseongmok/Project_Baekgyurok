@@ -138,10 +138,6 @@ namespace Baekgyurok
         // 하위 화면에서 이전 단계로 복귀
         void Update()
         {
-            // 캠페인 슬롯과 독립된 연무장 방 개설
-            if (page == Page.Home && Keyboard.current?.f8Key.wasPressedThisFrame == true)
-                StartRoom(true, true);
-
             if (page != Page.Home && Keyboard.current?.escapeKey.wasPressedThisFrame == true) Back();
         }
 
@@ -261,7 +257,7 @@ namespace Baekgyurok
                 Page.Delete => $"슬롯 {selected:00} 삭제",
                 _ => "방 참가"
             };
-            status.text = next == Page.Home && string.IsNullOrEmpty(message) ? "F8  온라인 연무장 열기" : message;
+            status.text = message;
             if (next == Page.Join) code.ActivateInputField();
         }
 
@@ -386,7 +382,7 @@ namespace Baekgyurok
 
 
         // 슬롯을 소유하는 호스트와 개인 프로필만 사용하는 참가자 분리
-        async void StartRoom(bool host, bool training = false)
+        async void StartRoom(bool host)
         {
             // 코드 검증 및 중복 연결 방지
             if (starting || RoomSession.Current) return;
@@ -402,13 +398,13 @@ namespace Baekgyurok
             starting = true;
             create.interactable = join.interactable = code.interactable = back.interactable = false;
             status.text = host ? "방을 만드는 중입니다…" : "방을 찾는 중입니다…";
-            CampaignSave campaign = host && !training ? (fresh ? CampaignSave.New(files.Profile.Id) : saves[selected - 1]) : null;
+            CampaignSave campaign = host ? (fresh ? CampaignSave.New(files.Profile.Id) : saves[selected - 1]) : null;
             ShutdownReason reason = ShutdownReason.Error;
             for (int attempt = 0; attempt < 3; attempt++)
             {
                 // 방 코드 충돌만 자동 재시도
                 reason = await RoomSession.Connect(host ? RoomSession.GenerateCode() : code.text, files,
-                    host && !training ? selected : 0, campaign, training, host && !fresh);
+                    host ? selected : 0, campaign, resume: host && !fresh);
                 if (!this || reason == ShutdownReason.Ok) return;
                 if (!host || reason != ShutdownReason.GameIdAlreadyExists) break;
             }

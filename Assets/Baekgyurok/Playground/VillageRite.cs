@@ -7,7 +7,6 @@ namespace Baekgyurok.Playground
     public sealed partial class VillageRite : MonoBehaviour
     {
         public Texture2D ambush;
-        public Sprite[] rush;
         public SpriteRenderer fiend, sparks, shade;
         readonly Sprite[] action=new Sprite[108];
         readonly Sprite[] entry=new Sprite[24];

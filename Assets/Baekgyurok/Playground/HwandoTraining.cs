@@ -97,7 +97,6 @@ namespace Baekgyurok.Playground
             public float charmFollow;
             public float charmCooldown,wardCooldown;
             public float shieldTime => fighter.ShieldSeconds;
-            public float shieldFraction => fighter.ShieldFraction;
             public bool charm=>weapon==9 || weapon==10;
             public KnifeFlight firstKnife,secondKnife,thirdKnife;
             public float knifeCooldown,boltCooldown;
@@ -594,47 +593,5 @@ namespace Baekgyurok.Playground
             }
         }
         public bool showWake=true;
-        static readonly string[] WeaponNames={"Hwando","Yukmo","Jukjang","Mokgung","Hosinbu","Eunjangdo"};
-        public string WeaponHint(int i,TrainingPlayground.Motion motion){
-            if(combat[i].armed)return "Attack "+WeaponNames[(combat[i].weapon-1)/2];
-            int slot=motion.y>0 || motion.dash>0?-1:Nearby(motion.x);
-            return slot<0?"Pick up":"Pick up "+WeaponNames[slot/2];
-        }
-        public void Hints(int selected,Camera view,TrainingPlayground.Motion[] state,bool online=false){
-            GUI.Box(new Rect(634,48,126,23),showWake?"[V] Trails ON":"[V] Trails OFF");
-            void Label(Vector3 pos,string text,float height){
-                var point=view.WorldToViewportPoint(pos+Vector3.up*height);
-                GUI.Box(new Rect(point.x*900-48,(1-point.y)*506-22,96,22),text);
-            }
-            for(int i=0;i<2;i++){
-                var f=combat[i];
-                if(!online || fighters[i].actor.gameObject.activeSelf){
-                    // 확정된 개인별 측정치 표시
-                    var stats=state[i].combat.fighter;
-                    GUI.Box(new Rect(14+664*i,124,208,42),
-                        $"{i+1}P   HP {stats.Health:0.#}/{stats.MaxHealth:0.#}   F {stats.Gauge:0.#}%\nHits {stats.HitSequence}   DMG {stats.TotalDamage:0.##}");
-                }
-                if(f.shieldTime>0 && (!online || selected==i))
-                    GUI.Box(new Rect(285+170*i,99,160,22),$"Shield {f.shieldFraction*100:0.#}%  {f.shieldTime:0.0}s");
-                string key=selected==i?"A":"K";
-                if((f.hwando && fighters[i].draw[0] || f.club && fighters[i].wind[0] || f.spear && fighters[i].flame[0] || f.bow && fighters[i].bows[8] || f.charm && fighters[i].charms[8] || f.knife && fighters[i].knives[8]) && (!online || selected==i)){
-                    float cooldown=f.knife?f.boltCooldown:f.charm?f.wardCooldown:f.bow?f.volleyCooldown:f.spear?f.flameCooldown:f.club?f.windCooldown:f.drawCooldown;
-                    string ready=cooldown>0?cooldown.ToString("0.0")+"s":"Ready";
-                    GUI.Box(new Rect(285+170*i,74,160,22),$"[{(selected==i?"S":"O")}] {(f.knife?"Volt Rush":f.charm?"Frost Ward":f.bow?"Venom Volley":f.spear?"Flame Rush":f.club?"Wind Strike":"Draw Cut")}  {ready}");
-                }
-                if(!online || selected==i)GUI.Box(new Rect(285+170*i,48,160,23),$"{i+1}P  [{key}] {WeaponHint(i,state[i])}");
-                var target=targets[i];
-                // 모형 선택 및 남은 체력은 확정 상태에서 표시
-                var model=Models[i];
-                if(model.MonsterId!=0)
-                    GUI.Box(new Rect(14+664*i,168,208,42),
-                        $"#{model.MonsterId}   HP {model.Health:0.#}/{model.MaxHealth:0.#}\n"+
-                        (model.Defeated?"Defeated  [R]":$"DEF {model.Defense}   Break {model.Suppression:0}%"));
-                if(impacts[i].seals>0)Label(target.body.transform.position,$"Seal {impacts[i].seals}/3",1.75f);
-                if(impacts[i].flash>0)Label(target.body.transform.position,impacts[i].damage>0?$"-{impacts[i].damage:0.##}":"--",2.5f-impacts[i].flash);
-            }
-            GUI.Box(new Rect(140,48,135,23),"[B] Drop weapon");
-            if(!online || selected==0)GUI.Box(new Rect(14,48,122,23),"[M] Model + reset");
-        }
     }
 }

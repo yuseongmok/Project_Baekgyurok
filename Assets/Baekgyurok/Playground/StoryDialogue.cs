@@ -16,7 +16,6 @@ namespace Baekgyurok.Playground
         protected readonly System.Collections.Generic.List<float> keyTimes=new System.Collections.Generic.List<float>();
         // The top 16 rows of each 56-row block contain Galmuri glyphs at 1:1.
         const int AtlasWidth=768;
-        int Row(int id,int y)=>lettering.Length-(id*56+y+1)*AtlasWidth;
         static readonly Color32 Plum=new Color32(39,22,41,255);
         protected void Bubble(int id,int x,int y,float t)
         {

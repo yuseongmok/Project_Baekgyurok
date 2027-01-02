@@ -3,19 +3,20 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using Baekgyurok.Playground;
 
 namespace Baekgyurok.Editor
 {
+    /// <summary>
+    /// BuildRunClips.cs, BuildAirClips.cs, BuildDashClips.cs와 무기별 생성기가 공유하는 C56 캐릭터 에셋 제작
+    /// </summary>
     public static partial class BuildTrainingLab
     {
         const string Base="Assets/Baekgyurok/";
         const string Shared=Base+"Playground/Generated/";
         const string Out=Shared+"C56/";
 
-        // Batch rebuild: keep the original shared backdrop, pointer and dash FX.
+        // 공용 캐릭터와 무기 에셋 일괄 생성
         public static void Build56()
         {
             BuildClub();
@@ -26,14 +27,13 @@ namespace Baekgyurok.Editor
             BuildDrawCut();
             BuildWindStrike();
             BuildFlameRush();
-            Build();
+            BuildIdleClips();
             BuildRuns();
             BuildAir();
             BuildDash();
             BuildHwando();
         }
         const string Ref="Assets/DeadRevolver/PixelPrototypePlayerSprites/Art/";
-        const string ScenePath="Assets/Scenes/BaekgyurokTraining.unity";
         static Texture2D Read(string path)
         {
             var t=new Texture2D(2,2);
@@ -48,9 +48,9 @@ namespace Baekgyurok.Editor
             UnityEngine.Object.DestroyImmediate(t);
             return row;
         }
-        static Sprite Save(Texture2D t,string file,float ppu=32)
+        static Sprite Save(Texture2D t,string file)
         {
-            bool shared=file=="Festival" || file=="Pointer" || file.StartsWith("Shade");
+            bool shared=file=="Pointer" || file.StartsWith("Shade");
             string path=(shared?Shared:Out)+file+".png";
             if(shared && AssetDatabase.LoadAssetAtPath<Sprite>(path) is Sprite existing){
                 UnityEngine.Object.DestroyImmediate(t);
@@ -62,7 +62,7 @@ namespace Baekgyurok.Editor
             var imp=(TextureImporter)AssetImporter.GetAtPath(path);
             imp.textureType=TextureImporterType.Sprite;
             imp.spriteImportMode=SpriteImportMode.Single;
-            imp.spritePixelsPerUnit=ppu;
+            imp.spritePixelsPerUnit=32;
             imp.mipmapEnabled=false;
             imp.filterMode=FilterMode.Point;
             imp.textureCompression=TextureImporterCompression.Uncompressed;
@@ -172,16 +172,9 @@ namespace Baekgyurok.Editor
             return frame;
         }
 
-        static SpriteRenderer Make(string name,Sprite sprite,int order,Transform parent=null)
-        {
-            var go=new GameObject(name);
-            go.transform.SetParent(parent,false);
-            var sr=go.AddComponent<SpriteRenderer>();
-            sr.sprite=sprite;
-            sr.sortingOrder=order;
-            return sr;
-        }
-        static Sprite Marker()
+
+        // 여러 씬에서 공유하는 플레이어 표식 생성
+        static void BuildMarker()
         {
             var t=new Texture2D(11,7,TextureFormat.RGBA32,false);
             for(int y=0;y<7;y++)
@@ -191,9 +184,12 @@ namespace Baekgyurok.Editor
                 t.SetPixel(x,y,d>y+1 ? Color.clear : y>0 && y<6 && d<y ? Color.white : Color.black);
             }
             t.Apply();
-            return Save(t,"Pointer");
+            Save(t,"Pointer");
         }
-        public static void Build()
+
+
+        // 대기 클립과 컨트롤러만 갱신하고 현재 열린 씬 유지
+        static void BuildIdleClips()
         {
             Directory.CreateDirectory(Out);
             AssetDatabase.Refresh();
@@ -201,29 +197,7 @@ namespace Baekgyurok.Editor
             var binding=AnimationUtility.GetObjectReferenceCurveBindings(src).Single(b=>b.propertyName=="m_Sprite");
             var keys=AnimationUtility.GetObjectReferenceCurve(src,binding);
             if(keys.Length!=7 || src.frameRate!=10) throw new Exception("Unexpected source idle");
-            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var rig=new GameObject("Training controls", typeof(Fusion.NetworkObject)).AddComponent<TrainingPlayground>();
-            rig.view=new GameObject("Main Camera").AddComponent<Camera>();
-            rig.view.tag="MainCamera";
-            rig.view.orthographic=true;
-            rig.view.orthographicSize=5.625f;
-            rig.view.transform.position=new Vector3(0,0,-10);
-            rig.view.clearFlags=CameraClearFlags.SolidColor;
-            rig.view.backgroundColor=Color.black;
-            var bg=Read(Base+"Art/FestivalIdle/FestivalConcept.jpg");
-            Make("Festival - concept backdrop",Save(bg,"Festival",bg.width/20f),-10).transform.position=new Vector3(0,-5.625f,0);
-            var pointer=Marker();
-            rig.actors=new SpriteRenderer[2];
-            rig.flameRush=new Texture2D[2];
-            rig.windStrike=new Texture2D[2];
-            rig.drawCut=new Texture2D[2];
-            rig.hwando=new Texture2D[2];
-            rig.yukmo=new Texture2D[2];
-            rig.eunjangdo=new Texture2D[2];
-            rig.hosinbu=new Texture2D[2];
-            rig.mokgung=new Texture2D[2];
-            rig.jukjang=new Texture2D[2];
-            rig.markers=new Transform[2];
+            BuildMarker();
             for(int i=0;i<2;i++)
             {
                 string n=i==0?"Gangrim":"Ihyeon";
@@ -245,36 +219,8 @@ namespace Baekgyurok.Editor
                     ctrl=AnimatorController.CreateAnimatorControllerAtPath(path+".controller");
                     ctrl.AddMotion(clip);
                 }
-                var actor=rig.actors[i]=Make(n,(Sprite)keys[0].value,2);
-                rig.flameRush[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(FlameFolder+n+".png");
-                rig.windStrike[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(WindFolder+n+".png");
-                rig.drawCut[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(DrawCutFolder+n+".png");
-                rig.hwando[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(SwordFolder+n+".png");
-                rig.yukmo[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(ClubFolder+n+".png");
-                rig.eunjangdo[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(KnifeFolder+n+".png");
-                rig.hosinbu[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(CharmFolder+n+".png");
-                rig.mokgung[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(BowFolder+n+".png");
-                rig.jukjang[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(SpearFolder+n+".png");
-                actor.transform.position=new Vector3(i==0?-1.75f:1.75f,-3.25f,0);
-                actor.gameObject.AddComponent<Animator>().runtimeAnimatorController=ctrl;
-                var mark=Make("P"+(i+1),pointer,5,actor.transform);
-                mark.color=i==0?new Color32(255,186,82,255):new Color32(96,229,255,255);
-                rig.markers[i]=mark.transform;
-                mark.transform.localPosition=new Vector3(0,TrainingPlayground.MarkerHeight,0);
             }
             AssetDatabase.SaveAssets();
-            if(!EditorSceneManager.SaveScene(scene,ScenePath)) throw new Exception("Save failed");
-            EditorSceneManager.OpenScene(ScenePath);
-            var saved=UnityEngine.Object.FindFirstObjectByType<TrainingPlayground>();
-            foreach(var actor in saved.actors){
-                var clip=actor.GetComponent<Animator>().runtimeAnimatorController.animationClips.Single(c=>c.name==actor.name+"Idle");
-                if(!clip.isLooping || Math.Abs(clip.length-.7f)>.001f)throw new Exception("Clip timing "+clip.length);
-                for(int i=0;i<7;i++){
-                    clip.SampleAnimation(actor.gameObject,i*.1f+.01f);
-                    if(!actor.sprite || !actor.sprite.name.EndsWith((i+1).ToString("00"))) throw new Exception("Sprite key "+i);
-                }
-            }
-            Debug.Log("IDLE LAB VERIFIED");
         }
     }
 }

@@ -11,10 +11,6 @@ namespace Baekgyurok.Playground
         public bool Warding(int i)=>combat[i].move==WardMove;
         public bool WardGlide(int i)=>Warding(i) && combat[i].clock<.43f;
 
-        // 기존 보호막 흡수 경로도 개인 런타임의 잔량 사용
-        public float AbsorbWard(int i,float damage,float maxHp) =>
-            combat[i].fighter.AbsorbShield(damage,maxHp);
-
         bool StepWard(int i,bool tap,int dir,ref int facing,float x,float y,float dt){
             ref var c=ref combat[i];
             if(!Warding(i)){

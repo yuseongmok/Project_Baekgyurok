@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using Baekgyurok.Playground;
 using static UnityEngine.Mathf;
@@ -118,7 +117,7 @@ namespace Baekgyurok.Editor
             return t;
         }
 
-        static Sprite Dust(int key)
+        static void Dust(int key)
         {
             var tex=Read(Ref+"Sprites/FX/DashDust/DashDust"+key.ToString("00")+".png");
             var pixels=tex.GetPixels32();
@@ -129,7 +128,7 @@ namespace Baekgyurok.Editor
             }
             tex.SetPixels32(pixels);
             tex.Apply();
-            return Save(tex,"ShadeDust_"+key.ToString("00"));
+            Save(tex,"ShadeDust_"+key.ToString("00"));
         }
 
         public static void BuildDash()
@@ -170,13 +169,10 @@ namespace Baekgyurok.Editor
                 state.motion=clip;
                 EditorUtility.SetDirty(ctrl);
             }
-            var scene=EditorSceneManager.OpenScene(ScenePath);
-            var rig=UnityEngine.Object.FindFirstObjectByType<TrainingPlayground>();
-            rig.dashSmoke=Enumerable.Range(0,11).Select(k=>Save(SmokeFrame(k),"ShadeSmoke_"+(k+1).ToString("00"))).ToArray();
-            rig.dashDust=Enumerable.Range(1,7).Select(Dust).ToArray();
-            EditorUtility.SetDirty(rig);
+            // 공용 대시 효과의 누락된 프레임만 생성
+            for(int k=0;k<11;k++)Save(SmokeFrame(k),"ShadeSmoke_"+(k+1).ToString("00"));
+            for(int k=1;k<=7;k++)Dust(k);
             AssetDatabase.SaveAssets();
-            if(!EditorSceneManager.SaveScene(scene))throw new Exception("Dash scene save failed");
             Debug.Log("DASH CLIPS SAVED");
         }
     }

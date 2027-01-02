@@ -485,7 +485,6 @@ namespace Baekgyurok.Playground
             var rim=i==0?new Color(1,.71f,.24f,light):new Color(.28f,.94f,1,light);
             battleRims[i].SetColor(RimId,rim);
         }
-        internal Sprite BattleEffect(bool fire, int frame) => contacts[ContactMoves*2+(fire?1:0),frame];
     }
 
     public sealed partial class TrainingPlayground

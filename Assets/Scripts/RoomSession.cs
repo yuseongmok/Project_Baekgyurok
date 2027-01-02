@@ -128,10 +128,10 @@ namespace Baekgyurok
 
         // 캠페인 선택 여부에 따라 호스트 또는 참가자로 연결
         internal static async Task<ShutdownReason> Connect(string code, SaveFiles files, int slot, CampaignSave campaign,
-            bool training = false, bool resume = false)
+            bool resume)
         {
             // 참가자는 로컬 캠페인을 전달하지 않음
-            bool host = campaign != null || training;
+            bool host = campaign != null;
             var root = new GameObject("Room session");
             DontDestroyOnLoad(root);
             var session = root.AddComponent<RoomSession>();
@@ -176,8 +176,7 @@ namespace Baekgyurok
                 {
                     var scenes = new NetworkSceneInfo();
                     // 새 게임은 징집부터, 기존 슬롯은 저장된 본부 또는 전야제 방부터 시작
-                    string path = training ? "Assets/Scenes/BaekgyurokTraining.unity" :
-                        !resume ? "Assets/Scenes/BaekgyurokConscription.unity" :
+                    string path = !resume ? "Assets/Scenes/BaekgyurokConscription.unity" :
                         campaign.region == 1 && campaign.stage > 0 ? Playground.TrainingRoute.Festival :
                         Playground.TrainingRoute.Hall;
                     scenes.AddSceneRef(SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(path)), LoadSceneMode.Single);

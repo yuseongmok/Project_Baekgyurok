@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEditor;
-using UnityEditor.SceneManagement;
-using Baekgyurok.Playground;
 using System.IO;
 using static UnityEngine.Mathf;
 
@@ -109,16 +107,10 @@ namespace Baekgyurok.Editor
 
         }
 
-        [MenuItem("Baekgyurok/Rebuild Hwando in open training scene")]
+        // 기존 환도 시트 경로에 프레임을 다시 생성해 참조 유지
+        [MenuItem("Baekgyurok/Rebuild Hwando frames")]
         public static void BuildHwando()
         {
-            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if(scene.path!=ScenePath){
-                if(!Application.isBatchMode)throw new System.InvalidOperationException("Open "+ScenePath);
-                scene=EditorSceneManager.OpenScene(ScenePath);
-            }
-            var lab=Object.FindFirstObjectByType<TrainingPlayground>();
-            lab.hwando=new Texture2D[2];
             string folder=SwordFolder;
             Directory.CreateDirectory(folder);
             for(int i=0;i<2;i++){
@@ -154,11 +146,7 @@ namespace Baekgyurok.Editor
                 imp.textureCompression=TextureImporterCompression.Uncompressed;
                 imp.wrapMode=TextureWrapMode.Clamp;
                 imp.SaveAndReimport();
-                lab.hwando[i]=AssetDatabase.LoadAssetAtPath<Texture2D>(file);
             }
-            EditorUtility.SetDirty(lab);
-            if(Application.isBatchMode)EditorSceneManager.SaveScene(scene);
-            else EditorSceneManager.MarkSceneDirty(scene);
             Debug.Log("HWANDO generated");
         }
     }
